@@ -112,6 +112,9 @@ namespace cds {
         uint64_t j;
     } block_result;
 
+
+    block_result fwdblock_delta(const sdsl::bit_vector &bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit);
+
     /**
      *
      * @param bv An input bitvector with LOUDS signatures

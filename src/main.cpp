@@ -58,5 +58,17 @@ int main() {
 
     cds::rmM_tree m_rm_m_tree(&bv, 4);
     m_rm_m_tree.print();
+
+    std::cout << m_rm_m_tree.fwdsearch(0, -1, 3) << std::endl;
+    std::cout << m_rm_m_tree.fwdsearch(0, -1, 2) << std::endl;
+    std::cout << m_rm_m_tree.fwdsearch(0, -1, 1) << std::endl;
+
+    std::cout << m_rm_m_tree.fwdsearch(5, -1, 2) << std::endl;
+    std::cout << m_rm_m_tree.fwdsearch(5, -1, 1) << std::endl;
+
+    std::cout << m_rm_m_tree.fwdsearch(20, -1, 1) << std::endl;
+
+    std::cout << m_rm_m_tree.fwdsearch(30, -1, 2) << std::endl;
+    std::cout << m_rm_m_tree.fwdsearch(30, -1, 1) << std::endl;
     return 0;
 }

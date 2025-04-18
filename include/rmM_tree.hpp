@@ -42,9 +42,42 @@ namespace cds {
         //Given a position of a leaf in the rmM-tree, computes the left-to-right position of leaf i [0..r-1]
         inline size_type numleaf(size_type i) const{
             if (i >= (1 << m_h)-1) {
-                return i - (1 << m_h)-1;
+                return i - ((1 << m_h)-1);
             }
-            return i - (1 << m_h)-1 + m_r;
+            return (i+m_r) - ((1 << m_h)-1);
+        }
+
+        inline static size_type parent(size_type i) {
+            return (i-1)/2;
+        }
+
+        inline static bool is_left_child(size_type i) {
+            return i&0x1;
+        }
+
+        inline static bool is_right_child(size_type i) {
+            return !(i&0x1);
+        }
+
+        inline bool is_leaf(size_type i) const {
+            return (i >= m_r-1);
+        }
+
+        inline static size_type left_child(size_type i) {
+            return 2*i+1;
+        }
+
+        inline static size_type right_child(size_type i) {
+            return 2*i+2;
+        }
+
+        inline static size_type depth(size_type i) {
+            return sdsl::bits::hi(i+1)+1;
+        }
+
+        //leftmost position of the next depth
+        inline static size_type lmnd(size_type d) {
+            return (1 << d) - 1;
         }
 
         void update_leaf(uint16_t louds, size_type i, size_type d, bool first) {
@@ -81,7 +114,7 @@ namespace cds {
         }
 
         void update_internal(size_type i) {
-            size_type l = 2*i+1, r= 2*i+2;
+            size_type l = left_child(i), r= right_child(i);
             m_tree[i].e = m_tree[l].e + m_tree[r].e;
             if(m_tree[l].m < m_tree[l].e + m_tree[r].m) {
                 m_tree[i].m = m_tree[l].m;
@@ -107,7 +140,8 @@ namespace cds {
             m_h =  std::ceil(std::log2(m_r));
 
             //2. Allocate the tree
-            m_tree.resize(2*m_r-1);
+            m_tree.resize(2*m_r);
+            m_tree[2*m_r-1].m = UINT32_MAX; //to avoid checks
             //3. Building the leaves
             int64_t i;
             uint16_t louds;
@@ -194,6 +228,46 @@ namespace cds {
                 std::cout << e.e << " " << e.m << " " << e.M << " " << e.n << std::endl;
                 ++i;
             }
+        }
+
+        /**
+         * @param i Position of the LOUDS signature in the bitvector
+         * @param d Relative excess
+         * @param delta Skips delta open parentheses in the DFUDS representation of the LOUDS signature
+         * @return
+         */
+        size_type fwdsearch(size_type i, int64_t d, size_type delta = 0) {
+            auto node = i / excess::node_length;
+            auto k = node / m_b;
+            auto limit = std::min((k+1) * m_b * excess::node_length, m_ptr_bv_louds->size());
+            auto r = fwdblock_delta(*m_ptr_bv_louds, i, delta, d, limit);
+            if(r.d == d) {
+                return r.j;
+            }
+            auto v = leafnum(k); //position in the tree of the leaf
+            auto l = depth(v);
+            int64_t d_i = r.d;
+            while(v + 1 < lmnd(l) && d_i + m_tree[v+1].m > d) {
+                if (is_left_child(v)) {
+                    d_i += m_tree[v+1].e;
+                }
+                v = parent(v);
+                --l;
+            }
+            if (v+1 == lmnd(l)) return m_n*excess::node_length;
+            v = v + 1;
+            while (!is_leaf(v)) { //v is an internal node
+                if (d_i + m_tree[left_child(v)].m <= d) {
+                    v = left_child(v);
+                }else {
+                    d_i += m_tree[left_child(v)].e;
+                    v = right_child(v);
+                }
+            }
+            k = numleaf(v);
+            r = fwdblock_delta(*m_ptr_bv_louds, k * m_b * excess::node_length, 0, d - d_i,
+                (k+1) * m_b * excess::node_length);
+            return r.j;
         }
 
     };
