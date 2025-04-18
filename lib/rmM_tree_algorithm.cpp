@@ -17,7 +17,7 @@ namespace cds {
         uint64_t w_i = i >> 6;
         uint8_t off = i & 0x3F;
         const uint64_t* word = &(bv.data()[w_i]);
-        louds = sdsl::bits::read_int_and_move(word, off, excess::impl::node_length);
+        louds = sdsl::bits::read_int_and_move(word, off, excess::node_length);
         uint8_t delta = sdsl::bits::cnt(louds)-t+1;
         auto m = std::min(1, excess::data.table[louds].e-delta);
         if(m <= d) {
@@ -27,11 +27,11 @@ namespace cds {
             return result;
         }
         //2. Chunkwise scan in blocks of 15 bits
-        i = i +  excess::impl::node_length;
+        i = i +  excess::node_length;
         int64_t d_i = excess::data.table[louds].e-delta;
         uint8_t b_size, prev_off;
         const uint64_t* prev_word;
-        b_size = excess::impl::chunk_length;
+        b_size = excess::chunk_length;
         bool found = false;
         while(i + b_size < limit) {
             prev_word = word; prev_off = off;
@@ -60,15 +60,15 @@ namespace cds {
         //4. Find the position of the LOUDS signature with the looked excess
         word = prev_word; off = prev_off;
         uint64_t j = 0;
-        while(j < b_size - excess::impl::node_length) {
-            louds = sdsl::bits::read_int_and_move(word, off, excess::impl::node_length);
+        while(j < b_size - excess::node_length) {
+            louds = sdsl::bits::read_int_and_move(word, off, excess::node_length);
             if(d_i + excess::data.table[louds].m <= d) {
                 result.d = d;
                 result.j = i + j;
                 return result;
             }
             d_i = d_i + excess::data.table[louds].e;
-            j += excess::impl::node_length;
+            j += excess::node_length;
         }
         result.d = d;
         result.j = i + j;
@@ -81,15 +81,15 @@ namespace cds {
         block_result result;
 
         //1. Simulate the scan of the node starting from i
-        i = i - excess::impl::node_length; //previous LOUDS signature
+        i = i - excess::node_length; //previous LOUDS signature
         uint64_t w_i = i >> 6; //word index
         uint8_t off = i & 0x3F; //ofsset
         const uint64_t* word = &(bv.data()[w_i]); //word
-        louds = sdsl::bits::read_int(word, off, excess::impl::node_length);
+        louds = sdsl::bits::read_int(word, off, excess::node_length);
         int64_t d_i = -excess::data.table[louds].e;
 
 
-        uint8_t b_size = excess::impl::chunk_length; //block size
+        uint8_t b_size = excess::chunk_length; //block size
         //uint8_t b = i - b_size; //position to read block of b_size bits
         w_i = i >> 6;
         off = i & 0x3F; //ofsset of the first block
@@ -111,7 +111,11 @@ namespace cds {
             b_size = i - limit;
             sdsl::bits::move_left(word, off, b_size);
             louds = sdsl::bits::read_int(word, off, b_size);
-            if(d_i - (excess::data.table[louds].e+1)  + excess::data.table[louds].m <= d) {
+            //excess increases by 1, but the minimum depends on the current value
+            // if T[louds].m >= 0 => the minimum is 1
+            // otherwise => the minimum is T[louds].m+1
+            auto m = std::min(1, excess::data.table[louds].m+1);
+            if(d_i - (excess::data.table[louds].e+1)  + m <= d) {
                 found = true;
             }
         }
@@ -124,18 +128,18 @@ namespace cds {
         }
 
         //5. Find the position of the LOUDS signature with the looked excess
-        uint64_t j = b_size - excess::impl::node_length;
+        uint64_t j = b_size - excess::node_length;
         sdsl::bits::move_right(word, off, j);
         while(j > 0) {
-            louds = sdsl::bits::read_int(word, off, excess::impl::node_length);
+            louds = sdsl::bits::read_int(word, off, excess::node_length);
             if(d_i - excess::data.table[louds].e + excess::data.table[louds].m <= d) {
                 result.d = d;
                 result.j = i - (b_size - j);
                 return result;
             }
             d_i = d_i - excess::data.table[louds].e;
-            j -= excess::impl::node_length;
-            sdsl::bits::move_left(word, off, excess::impl::node_length);
+            j -= excess::node_length;
+            sdsl::bits::move_left(word, off, excess::node_length);
         }
         result.d = d;
         result.j = i - b_size;

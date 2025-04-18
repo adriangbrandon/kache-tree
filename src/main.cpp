@@ -1,5 +1,6 @@
 #include <iostream>
 #include <rmM_tree_algorithm.hpp>
+#include <rmM_tree.hpp>
 
 int main() {
 
@@ -54,5 +55,8 @@ int main() {
     std::cout << "Parent of 20" << std::endl;
     r = cds::bwdblock(bv, 20, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
+
+    cds::rmM_tree m_rm_m_tree(&bv, 4);
+    m_rm_m_tree.print();
     return 0;
 }

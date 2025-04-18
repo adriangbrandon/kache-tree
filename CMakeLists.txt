@@ -44,8 +44,8 @@ else()
 endif()
 
 set(srcs lib/rmM_tree_algorithm.cpp
-          include/rmM_tree_algorithm.hpp
-          include/rmM_tree.hpp
+         # include/rmM_tree_algorithm.hpp
+         # include/rmM_tree.hpp
 )
 
 include_directories(~/include

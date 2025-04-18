@@ -2,8 +2,8 @@
 // Created by adrian on 16/4/25.
 //
 
-#ifndef RMM_TREE_HPP
-#define RMM_TREE_HPP
+#ifndef RMM_TREE_ALGORITHM_HPP
+#define RMM_TREE_ALGORITHM_HPP
 
 #include <cstdint>
 #include <sdsl/bits.hpp>
@@ -13,6 +13,17 @@ namespace cds {
 
     struct excess {
 
+        typedef struct {
+            int8_t e;
+            int8_t m;
+            int8_t M;
+            uint8_t n;
+        } excess_info;
+        static constexpr uint16_t size = 1ULL<<15;
+        static constexpr uint8_t  max_nodes = 3;
+        static constexpr uint8_t  node_length = 5;
+        static constexpr uint8_t  chunk_length = 15;
+
        static struct impl {
 
            //Given three LOUDS signatures, this table contains the following information.
@@ -21,16 +32,7 @@ namespace cds {
            //* M: the maximum excess in the LOUDS signature
            //* n: the number of minimum excesses in the LOUDS signature
 
-           typedef struct {
-               int8_t e;
-               int8_t m;
-               int8_t M;
-               uint8_t n;
-           } excess_info;
-           static constexpr uint16_t size = 1ULL<<15;
-           static constexpr uint8_t  max_nodes = 3;
-           static constexpr uint8_t  node_length = 5;
-           static constexpr uint8_t  chunk_length = 15;
+
            excess_info table[size];
 
 
@@ -133,4 +135,4 @@ namespace cds {
 
 }
 
-#endif //RMM_TREE_HPP
+#endif //RMM_TREE_ALGORITHM_HPP
