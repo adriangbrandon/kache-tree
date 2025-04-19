@@ -80,7 +80,7 @@ namespace cds {
             return (1 << d) - 1;
         }
 
-        void update_leaf(uint16_t louds, size_type i, size_type d, bool first) {
+        /*void update_leaf(uint16_t louds, size_type i, size_type d, bool first) {
             if(d == 0) {
                 m_tree[i].e = excess::data.table[louds].e + first;
                 if(first) {
@@ -111,8 +111,28 @@ namespace cds {
                 }
                 m_tree[i].e = m_tree[i].e + excess::data.table[louds].e;
             }
-        }
+        }*/
 
+
+        void update_leaf(uint16_t louds, size_type i, size_type d) {
+            if(d == 0) {
+                m_tree[i].e = excess::data.table[louds].e;
+                m_tree[i].m = excess::data.table[louds].m;
+                m_tree[i].M = excess::data.table[louds].M;
+                m_tree[i].n = excess::data.table[louds].n;
+            }else {
+                if (m_tree[i].e + excess::data.table[louds].m < m_tree[i].m) {
+                    m_tree[i].m = m_tree[i].e + excess::data.table[louds].m;
+                    m_tree[i].n = excess::data.table[louds].n;
+                }else if (m_tree[i].e + excess::data.table[louds].m == m_tree[i].m) {
+                    m_tree[i].n += excess::data.table[louds].n;
+                }
+                if (m_tree[i].M < m_tree[i].e + excess::data.table[louds].M) {
+                    m_tree[i].M = m_tree[i].e + excess::data.table[louds].M;
+                }
+                m_tree[i].e = m_tree[i].e + excess::data.table[louds].e;
+            }
+        }
         void update_internal(size_type i) {
             size_type l = left_child(i), r= right_child(i);
             m_tree[i].e = m_tree[l].e + m_tree[r].e;
@@ -152,12 +172,12 @@ namespace cds {
                 size_type d = 0;
                 while(d + excess::chunk_length < m_b * excess::node_length) {
                     louds = sdsl::bits::read_int_and_move(word, off, excess::chunk_length);
-                    update_leaf(louds, i, d, k==0);
+                    update_leaf(louds, i, d);
                     d += excess::chunk_length;
                 }
                 if(d < m_b * excess::node_length) {
                     louds = sdsl::bits::read_int_and_move(word, off, m_b * excess::node_length - d);
-                    update_leaf(louds, i, d, k==0);
+                    update_leaf(louds, i, d);
                 }
             }
 
@@ -268,6 +288,45 @@ namespace cds {
             r = fwdblock_delta(*m_ptr_bv_louds, k * m_b * excess::node_length, 0, d - d_i,
                 (k+1) * m_b * excess::node_length);
             return r.j;
+        }
+
+        size_type bwdsearch(size_type i, int64_t d, bool &last_bit) {
+            auto node = i / excess::node_length;
+            auto k = node / m_b;
+            auto limit = k * m_b * excess::node_length;
+            auto r = bwdblock(*m_ptr_bv_louds, i, d, limit, true);
+            if(r.d == d) {
+                last_bit = r.last_bit;
+                return r.j;
+            }
+            auto v = leafnum(k); //position in the tree of the leaf
+            auto l = depth(v);
+            int64_t d_i = r.d;
+            while(v > lmnd(l-1) && d_i - m_tree[v-1].e + m_tree[v-1].m > d) {
+                if (is_right_child(v)) {
+                    d_i -= m_tree[v-1].e;
+                }
+                v = parent(v);
+                --l;
+            }
+            if(v == lmnd(l-1)) return 0;
+            std::cout << "v=" << v << " l=" << l << std::endl;
+            v = v - 1;
+            while (!is_leaf(v)) { //v is an internal node
+                if (d_i - m_tree[right_child(v)].e + m_tree[right_child(v)].m <= d) {
+                    v = right_child(v);
+                }else {
+                    d_i -= m_tree[right_child(v)].e;
+                    v = left_child(v);
+                }
+            }
+            k = numleaf(v);
+            r = bwdblock(*m_ptr_bv_louds, k * (m_b-1) * excess::node_length, d - d_i,
+                k*m_b * excess::node_length);
+            last_bit = r.last_bit;
+            return r.j;
+
+
         }
 
     };

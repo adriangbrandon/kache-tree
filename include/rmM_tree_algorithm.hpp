@@ -84,7 +84,7 @@ namespace cds {
                            sign_1 = (i << 5) | j;
                            sign = ((sign_1 << 5) | k);
                            table[sign].e = table[sign_1].e + table[k].e;
-                           table[sign].M = std::max((int8_t) (table[sign_1].M + table[k].e), table[j].M);
+                           table[sign].M = std::max((int8_t) (table[sign_1].M + table[k].e), table[k].M);
                            int8_t min_i = table[sign_1].m + table[k].e;
                            int8_t min_j = table[k].m;
                            if(min_i == min_j) {
@@ -110,6 +110,7 @@ namespace cds {
     typedef struct {
         int64_t d;
         uint64_t j;
+        bool last_bit;
     } block_result;
 
 
@@ -134,7 +135,7 @@ namespace cds {
      * @param limit The limit of the search
      * @return
      */
-    block_result bwdblock(const sdsl::bit_vector &bv, uint64_t i, int64_t d, uint64_t limit);
+    block_result bwdblock(const sdsl::bit_vector &bv, uint64_t i, int64_t d, uint64_t limit, bool first = false);
 
 }
 
