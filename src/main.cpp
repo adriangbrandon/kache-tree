@@ -101,6 +101,12 @@ int main() {
     std::cout << m_rm_m_tree.bwdsearch(30, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
     std::cout << "BWD 25" << std::endl;
     std::cout << m_rm_m_tree.bwdsearch(25, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << "BWD 20" << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(20, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << "BWD 15" << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(15, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << "BWD 10" << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(10, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
 
     return 0;
 }

@@ -321,12 +321,11 @@ namespace cds {
                 }
             }
             k = numleaf(v);
-            r = bwdblock(*m_ptr_bv_louds, k * (m_b-1) * excess::node_length, d - d_i,
+            std::cout << "k=" << k << std::endl;
+            r = bwdblock(*m_ptr_bv_louds, excess::node_length *(m_b *(k+1)-1), d - d_i,
                 k*m_b * excess::node_length);
             last_bit = r.last_bit;
             return r.j;
-
-
         }
 
     };

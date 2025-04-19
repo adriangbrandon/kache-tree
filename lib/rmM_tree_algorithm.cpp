@@ -116,6 +116,8 @@ namespace cds {
             louds = sdsl::bits::read_int_and_move(word, off, b_size);
             if(d_i  + excess::data.table[louds].m <= d) {
                 found = true;
+            }else {
+                d_i = d_i + excess::data.table[louds].e;
             }
         }
         //3. The excess is not in the block
@@ -189,6 +191,8 @@ namespace cds {
             louds = sdsl::bits::read_int(word, off, b_size);
             if(d_i - excess::data.table[louds].e  + excess::data.table[louds].m <= d) {
                 found = true;
+            }else {
+                d_i = d_i - excess::data.table[louds].e;
             }
         }
 
