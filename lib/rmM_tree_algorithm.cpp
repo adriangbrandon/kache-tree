@@ -7,11 +7,19 @@
 namespace cds {
     excess::impl excess::data;
 
-    //Skip delta open parentheses (delta has to be at most the number of children of the node [0..4])
-    //When i==0, it skips the fake node (we do not need it for child operation)
+    /**
+     * @param bv Bitvector with LOUDS signatures
+     * @param i Index of the LOUDS signature in the bitvector.
+     * @param delta Number of open parentheses to skip. Delta has to be at most the number of children of the node [0..4]
+     * @param d Relative excess
+     * @param limit Limit position to stop the search
+     * @return block_result with the excess and the position of the LOUDS signature.
+     * The position in the DFUDS representation of the LOUDS signature is always in the lat bit.
+     */
     block_result fwdblock_delta(const sdsl::bit_vector &bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
         uint16_t louds;
         block_result result;
+        result.last_bit = true;
         //1. Simulate the scan of the node starting from i with offset delta
         uint64_t w_i = i >> 6;
         uint8_t off = i & 0x3F;
@@ -74,77 +82,17 @@ namespace cds {
         return result;
     }
 
-    //TODO: in this function, works starting from the t-th child
-    //TODO: I think this works for the last block, setting t to the number of children (I'm not sure)
-    block_result fwdblock(const sdsl::bit_vector &bv, uint64_t i, uint8_t t, int64_t d, uint64_t limit) {
-        uint16_t louds;
-        block_result result;
-        //TODO: if I avoid the case where t=1 I don't need the first step
-        //1. Simulate the scan of the node starting from i
-        uint64_t w_i = i >> 6;
-        uint8_t off = i & 0x3F;
-        const uint64_t* word = &(bv.data()[w_i]);
-        louds = sdsl::bits::read_int_and_move(word, off, excess::node_length);
-        uint8_t delta = sdsl::bits::cnt(louds)-t+1;
-        auto m = std::min(1, excess::data.table[louds].e-delta);
-        if(m <= d) {
-            //If the excess is in the range, we can return the result
-            result.d = d;
-            result.j = i;
-            return result;
-        }
-        //2. Chunkwise scan in blocks of 15 bits
-        i = i +  excess::node_length;
-        int64_t d_i = excess::data.table[louds].e-delta;
-        uint8_t b_size, prev_off;
-        const uint64_t* prev_word;
-        b_size = excess::chunk_length;
-        bool found = false;
-        while(i + b_size < limit) {
-            prev_word = word; prev_off = off;
-            louds = sdsl::bits::read_int_and_move(word, off, b_size);
-            if(d_i + excess::data.table[louds].m <= d) {
-                found = true;
-                break;
-            }
-            d_i = d_i + excess::data.table[louds].e;
-            i += b_size;
-        }
-        if(!found && i < limit) {
-            b_size = i - limit;
-            prev_word = word; prev_off = off;
-            louds = sdsl::bits::read_int_and_move(word, off, b_size);
-            if(d_i  + excess::data.table[louds].m <= d) {
-                found = true;
-            }else {
-                d_i = d_i + excess::data.table[louds].e;
-            }
-        }
-        //3. The excess is not in the block
-        if(!found) {
-            result.d = d_i;
-            result.j = limit;
-            return result;
-        }
-        //4. Find the position of the LOUDS signature with the looked excess
-        word = prev_word; off = prev_off;
-        uint64_t j = 0;
-        while(j < b_size - excess::node_length) {
-            louds = sdsl::bits::read_int_and_move(word, off, excess::node_length);
-            if(d_i + excess::data.table[louds].m <= d) {
-                result.d = d;
-                result.j = i + j;
-                return result;
-            }
-            d_i = d_i + excess::data.table[louds].e;
-            j += excess::node_length;
-        }
-        result.d = d;
-        result.j = i + j;
-        return result;
-    }
 
-    //TODO: should work for the last block
+    /**
+     * @param bv Bitvector with LOUDS signatures
+     * @param i Index of the LOUDS signature in the bitvector.
+     * @param d Relative excess
+     * @param limit Limit position to stop the search
+     * @param first If first=true, we compute the excess in the signature at bv[i..i+node_length] and then scans
+     * to the left. Otherwise, it scans to the left, without checking the first signature.
+     * @return block_result with the excess, the position of the LOUDS signature.
+     * The last_bit field indicates when the position of the DFUDS representation is in the lat bit.
+     */
     block_result bwdblock(const sdsl::bit_vector &bv, uint64_t i, int64_t d, uint64_t limit, bool first) {
         uint16_t louds;
         block_result result;
@@ -165,9 +113,6 @@ namespace cds {
                 return result;
             }
             d_i = -excess::data.table[louds].e;
-        }else {
-            i = i + excess::node_length; //previous LOUDS signature
-            sdsl::bits::move_right(word, off, excess::node_length);
         }
 
         //int64_t d_i = 0;

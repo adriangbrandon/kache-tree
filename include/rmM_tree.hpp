@@ -80,40 +80,6 @@ namespace cds {
             return (1 << d) - 1;
         }
 
-        /*void update_leaf(uint16_t louds, size_type i, size_type d, bool first) {
-            if(d == 0) {
-                m_tree[i].e = excess::data.table[louds].e + first;
-                if(first) {
-                    m_tree[i].n = 2; // 2 minimum in the fake node
-                    m_tree[i].m = 1; // the minimum of the fake node
-                    if(1 == excess::data.table[louds].m+1) {
-                        m_tree[i].n += excess::data.table[louds].n;
-                    }else if (excess::data.table[louds].m+1 < 1){
-                        m_tree[i].n = excess::data.table[louds].n;
-                        m_tree[i].m = excess::data.table[louds].m+1;
-                    }
-                    m_tree[i].M = std::max(2, excess::data.table[louds].M+1);
-                }else {
-                    m_tree[i].m = excess::data.table[louds].m;
-                    m_tree[i].M = excess::data.table[louds].M;
-                    m_tree[i].n = excess::data.table[louds].n;
-                }
-
-            }else {
-                if (m_tree[i].e + excess::data.table[louds].m < m_tree[i].m) {
-                    m_tree[i].m = m_tree[i].e + excess::data.table[louds].m;
-                    m_tree[i].n = excess::data.table[louds].n;
-                }else if (m_tree[i].e + excess::data.table[louds].m == m_tree[i].m) {
-                    m_tree[i].n += excess::data.table[louds].n;
-                }
-                if (m_tree[i].M < m_tree[i].e + excess::data.table[louds].M) {
-                    m_tree[i].M = m_tree[i].e + excess::data.table[louds].M;
-                }
-                m_tree[i].e = m_tree[i].e + excess::data.table[louds].e;
-            }
-        }*/
-
-
         void update_leaf(uint16_t louds, size_type i, size_type d) {
             if(d == 0) {
                 m_tree[i].e = excess::data.table[louds].e;
@@ -254,7 +220,7 @@ namespace cds {
          * @param i Position of the LOUDS signature in the bitvector
          * @param d Relative excess
          * @param delta Skips delta open parentheses in the DFUDS representation of the LOUDS signature
-         * @return
+         * @return The position of the LOUDS signature in the bitvector with the excess d
          */
         size_type fwdsearch(size_type i, int64_t d, size_type delta = 0) {
             auto node = i / excess::node_length;
@@ -290,13 +256,20 @@ namespace cds {
             return r.j;
         }
 
-        size_type bwdsearch(size_type i, int64_t d, bool &last_bit) {
+        /**
+         * @param i Position of the LOUDS signature in the bitvector
+         * @param d Relative excess
+         * @param mv_next Moves to the next bit in the DFUDS representation. In some cases, that means
+         * moving to the next LOUDS signature
+         * @return The position of the LOUDS signature in the bitvector with the excess d or the next one, if mv_next=true.
+         */
+        size_type bwdsearch(size_type i, int64_t d, bool mv_next = false) {
             auto node = i / excess::node_length;
             auto k = node / m_b;
             auto limit = k * m_b * excess::node_length;
             auto r = bwdblock(*m_ptr_bv_louds, i, d, limit, true);
             if(r.d == d) {
-                last_bit = r.last_bit;
+                if(mv_next && r.last_bit) return r.j + excess::node_length;
                 return r.j;
             }
             auto v = leafnum(k); //position in the tree of the leaf
@@ -310,7 +283,6 @@ namespace cds {
                 --l;
             }
             if(v == lmnd(l-1)) return 0;
-            std::cout << "v=" << v << " l=" << l << std::endl;
             v = v - 1;
             while (!is_leaf(v)) { //v is an internal node
                 if (d_i - m_tree[right_child(v)].e + m_tree[right_child(v)].m <= d) {
@@ -321,10 +293,9 @@ namespace cds {
                 }
             }
             k = numleaf(v);
-            std::cout << "k=" << k << std::endl;
-            r = bwdblock(*m_ptr_bv_louds, excess::node_length *(m_b *(k+1)-1), d - d_i,
+            r = bwdblock(*m_ptr_bv_louds, (k+1)*m_b*excess::node_length, d - d_i,
                 k*m_b * excess::node_length);
-            last_bit = r.last_bit;
+            if(mv_next && r.last_bit) return r.j + excess::node_length;
             return r.j;
         }
 

@@ -14,25 +14,25 @@ int main() {
     bv[46] = 1; bv[49] = 1;
 
     std::cout << "Children of 5" << std::endl;
-    auto r = cds::fwdblock(bv, 5, 1, -1, 50);
+    auto r = cds::fwdblock_delta(bv, 5, 3, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
-    r = cds::fwdblock(bv, 5, 2, -1, 50);
+    r = cds::fwdblock_delta(bv, 5, 2, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
-    r = cds::fwdblock(bv, 5, 3, -1, 50);
+    r = cds::fwdblock_delta(bv, 5, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "Children of 10" << std::endl;
-    r = cds::fwdblock(bv, 10, 1, -1, 50);
+    r = cds::fwdblock_delta(bv, 10, 2, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
-    r = cds::fwdblock(bv, 10, 2, -1, 50);
+    r = cds::fwdblock_delta(bv, 10, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "Children of 25" << std::endl;
-    r = cds::fwdblock(bv, 25, 1, -1, 50);
+    r = cds::fwdblock_delta(bv, 25, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "Children of 35" << std::endl;
-    r = cds::fwdblock(bv, 35, 1, -1, 50);
+    r = cds::fwdblock_delta(bv, 35, 2, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
     r = cds::fwdblock_delta(bv, 35, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
@@ -90,23 +90,25 @@ int main() {
 
 
     std::cout << "BWD" << std::endl;
-    bool lastbit = false;
+    bool next = true;
     std::cout << "BWD 45" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(45, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(45, 0, next) <<  " lastbit=" << next << std::endl;
     std::cout << "BWD 40" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(40, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(40, 0, next) <<  " lastbit=" << next << std::endl;
     std::cout << "BWD 35" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(35, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(35, 0, next) <<  " lastbit=" << next << std::endl;
     std::cout << "BWD 30" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(30, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(30, 0, next) <<  " lastbit=" << next << std::endl;
     std::cout << "BWD 25" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(25, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(25, 0, next) <<  " lastbit=" << next << std::endl;
     std::cout << "BWD 20" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(20, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(20, 0, next) <<  " lastbit=" << next << std::endl;
     std::cout << "BWD 15" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(15, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(15, 0, next) <<  " lastbit=" << next << std::endl;
     std::cout << "BWD 10" << std::endl;
-    std::cout << m_rm_m_tree.bwdsearch(10, 0, lastbit) <<  " lastbit=" << lastbit << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(10, 0, next) <<  " lastbit=" << next << std::endl;
+    std::cout << "BWD 5" << std::endl;
+    std::cout << m_rm_m_tree.bwdsearch(5, 0, next) <<  " lastbit=" << next << std::endl;
 
     return 0;
 }
