@@ -227,7 +227,7 @@ namespace cds {
          * @param delta Skips delta open parentheses in the DFUDS representation of the LOUDS signature
          * @return The position of the LOUDS signature in the bitvector with the excess d
          */
-        size_type fwdsearch(size_type i, int64_t d, size_type delta = 0) {
+        size_type fwdsearch(size_type i, int64_t d, size_type delta = 1) {
             auto node = i / excess::node_length;
             auto k = node / m_b;
             auto limit = std::min((k+1) * m_b * excess::node_length, m_ptr_bv_louds->size());

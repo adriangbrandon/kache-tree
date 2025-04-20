@@ -309,7 +309,8 @@ namespace cds {
 
         std::pair<size_type, size_type> range_leaves(uint8_t louds, size_type v) {
             if (is_last_internal(louds)) return {v, v+node_length-1};
-            auto l = m_rmM_tree.fwdsearch(v, -1);
+            //delta=0 to consider the first open parenthesis
+            auto l = m_rmM_tree.fwdsearch(v, -1, 0);
             return {v, l+node_length-1};
         }
 
