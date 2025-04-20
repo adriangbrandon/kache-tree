@@ -166,6 +166,8 @@ namespace cds {
 
     public:
 
+        rmM_tree() = default;
+
         rmM_tree(const sdsl::bit_vector* bv_louds, size_type b) {
             build(bv_louds, b);
         }
@@ -206,6 +208,9 @@ namespace cds {
             std::swap(m_h, other.m_h);
         }
 
+        void set_vector(const sdsl::bit_vector* bp) {
+            m_ptr_bv_louds = bp;
+        }
 
         void print() {
             size_type i = 0;
@@ -298,6 +303,27 @@ namespace cds {
             if(mv_next && r.last_bit) return r.j + excess::node_length;
             return r.j;
         }
+
+        size_type serialize(std::ostream& out, sdsl::structure_tree_node* v=nullptr, const std::string name="")const{
+            sdsl::structure_tree_node* child = sdsl::structure_tree::add_child(v, name, sdsl::util::class_name(*this));
+            size_type written_bytes = 0;
+            written_bytes += sdsl::write_member(m_n, out, child, "n");
+            written_bytes += sdsl::write_member(m_b, out, child, "b");
+            written_bytes += sdsl::write_member(m_r, out, child, "r");
+            written_bytes += sdsl::write_member(m_h, out, child, "h");
+            written_bytes += sdsl::serialize_vector(m_tree, out, child, "tree");
+            return written_bytes;
+        }
+
+        void load(std::istream& in, const sdsl::bit_vector* v=nullptr){
+            sdsl::read_member(m_n, in);
+            sdsl::read_member(m_b, in);
+            sdsl::read_member(m_r, in);
+            sdsl::read_member(m_h, in);
+            m_tree.resize(2*m_r);
+            sdsl::load_vector(m_tree, in);
+            m_ptr_bv_louds = v;
+        };
 
     };
 

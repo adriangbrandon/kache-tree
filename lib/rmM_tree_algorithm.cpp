@@ -56,6 +56,8 @@ namespace cds {
             louds = sdsl::bits::read_int_and_move(word, off, b_size);
             if(d_i  + excess::data.table[louds].m <= d) {
                 found = true;
+            }else {
+                d_i = d_i + excess::data.table[louds].e;
             }
         }
         //3. The excess is not in the block
@@ -89,7 +91,7 @@ namespace cds {
      * @param d Relative excess
      * @param limit Limit position to stop the search
      * @param first If first=true, we compute the excess in the signature at bv[i..i+node_length] and then scans
-     * to the left. Otherwise, it scans to the left, without checking the first signature.
+     * from i to the left. Otherwise, it scans to the left, without checking the first signature.
      * @return block_result with the excess, the position of the LOUDS signature.
      * The last_bit field indicates when the position of the DFUDS representation is in the lat bit.
      */
@@ -167,77 +169,6 @@ namespace cds {
         result.d = d;
         result.j = i - b_size;
         result.last_bit = (d_i == d);
-        return result;
-    }
-
-     //TODO: should work for the last block
-    block_result bwdblock_old(const sdsl::bit_vector &bv, uint64_t i, int64_t d, uint64_t limit) {
-        uint16_t louds;
-        block_result result;
-
-        //1. Simulate the scan of the node starting from i
-        i = i - excess::node_length; //previous LOUDS signature
-        uint64_t w_i = i >> 6; //word index
-        uint8_t off = i & 0x3F; //ofsset
-        const uint64_t* word = &(bv.data()[w_i]); //word
-        louds = sdsl::bits::read_int(word, off, excess::node_length);
-        int64_t d_i = -excess::data.table[louds].e;
-
-
-        uint8_t b_size = excess::chunk_length; //block size
-        //uint8_t b = i - b_size; //position to read block of b_size bits
-        w_i = i >> 6;
-        off = i & 0x3F; //ofsset of the first block
-        word = &(bv.data()[w_i]); //word of the first block
-        //2. Scan in chunks of 15 bits
-        bool found = false;
-        while(i >= limit+b_size) {
-            sdsl::bits::move_left(word, off, b_size);
-            louds = sdsl::bits::read_int(word, off,  b_size);
-            if(d_i - excess::data.table[louds].e + excess::data.table[louds].m <= d) {
-                found = true;
-                break;
-            }
-            d_i = d_i - excess::data.table[louds].e;
-            i -= b_size;
-        }
-        //3. Check the last chunk
-        if(!found && i > limit) {
-            b_size = i - limit;
-            sdsl::bits::move_left(word, off, b_size);
-            louds = sdsl::bits::read_int(word, off, b_size);
-            //excess increases by 1, but the minimum depends on the current value
-            // if T[louds].m >= 0 => the minimum is 1
-            // otherwise => the minimum is T[louds].m+1
-            auto m = std::min(1, excess::data.table[louds].m+1);
-            if(d_i - (excess::data.table[louds].e+1)  + m <= d) {
-                found = true;
-            }
-        }
-
-        //4. The excess is not in the block
-        if(!found) {
-            result.d = d_i;
-            result.j = limit;
-            return result;
-        }
-
-        //5. Find the position of the LOUDS signature with the looked excess
-        uint64_t j = b_size - excess::node_length;
-        sdsl::bits::move_right(word, off, j);
-        while(j > 0) {
-            louds = sdsl::bits::read_int(word, off, excess::node_length);
-            if(d_i - excess::data.table[louds].e + excess::data.table[louds].m <= d) {
-                result.d = d;
-                result.j = i - (b_size - j);
-                return result;
-            }
-            d_i = d_i - excess::data.table[louds].e;
-            j -= excess::node_length;
-            sdsl::bits::move_left(word, off, excess::node_length);
-        }
-        result.d = d;
-        result.j = i - b_size;
         return result;
     }
 

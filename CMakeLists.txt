@@ -55,3 +55,6 @@ include_directories(~/include
 #BENCH EXECUTABLES
 add_executable(main ${srcs} src/main.cpp)
 target_link_libraries(main sdsl divsufsort divsufsort64)
+
+add_executable(test-k2tree ${srcs} src/test-k2tree.cpp)
+target_link_libraries(test-k2tree sdsl divsufsort divsufsort64)
