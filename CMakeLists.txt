@@ -45,7 +45,7 @@ endif()
 
 set(srcs lib/rmM_tree_algorithm.cpp
          # include/rmM_tree_algorithm.hpp
-         # include/rmM_tree.hpp
+         include/k2_tree_operations.hpp
 )
 
 include_directories(~/include
@@ -58,3 +58,9 @@ target_link_libraries(main sdsl divsufsort divsufsort64)
 
 add_executable(test-k2tree ${srcs} src/test-k2tree.cpp)
 target_link_libraries(test-k2tree sdsl divsufsort divsufsort64)
+
+add_executable(test-sum ${srcs} src/test-sum.cpp)
+target_link_libraries(test-sum sdsl divsufsort divsufsort64)
+
+add_executable(test-mult ${srcs} src/test-mult.cpp)
+target_link_libraries(test-mult sdsl divsufsort divsufsort64)

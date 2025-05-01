@@ -19,6 +19,11 @@ int main() {
 
     cds::k2_tree<> k2(adjacency_lists, 4);
 
+    auto points = k2.get_points();
+    for(auto & p : points) {
+        std::cout << "Point: (" << p.first << ", " << p.second << ")" << std::endl;
+    }
+
     std::stack<uint64_t> nodes;
     nodes.emplace(k2.root());
 

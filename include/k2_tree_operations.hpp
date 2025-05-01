@@ -1,0 +1,230 @@
+//
+// Created by adrian on 23/4/25.
+//
+
+#ifndef K2_TREE_OPERATIONS_HPP
+#define K2_TREE_OPERATIONS_HPP
+
+#include <bitmap.hpp>
+#include <k2_tree.hpp>
+#include <rmM_tree_algorithm.hpp>
+
+#define VERBOSE 0
+
+namespace cds {
+    class op {
+    private:
+        static uint8_t read_louds(const bitmap &bv, uint64_t v) {
+            return sdsl::bits::read_int(bv.data() + (v >> 6), v & 0x3F, 5);
+        }
+
+
+        static void add_sign(bitmap &r, uint64_t i, uint8_t sign) {
+            sdsl::bits::write_int(r.data() + (i >> 6), sign, i & 0x3F, 5);
+        }
+
+
+
+        static void copy_subtree(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
+            auto br = cds::fwdblock_delta(src, p_src, 0, -1, src.size()); //the position is br.j
+            auto e_src = br.j + excess::node_length; //is the last position + 1
+            tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+            p_tgt += e_src-p_src;
+            p_src = e_src;
+        }
+
+        static void rec_sum(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            uint8_t sign_a, sign_b, sign, mask;
+            sign_a = read_louds(a, p_a);
+            sign_b = read_louds(b, p_b);
+            sign = sign_a | sign_b;
+            add_sign(tgt, p_tgt, sign);
+            //Update to the next signature
+            p_a += 5; p_b += 5; p_tgt += 5;
+            if(!(sign & 0x1)) { //If the node is not the last internal node
+                for (uint8_t c = 1; c <= 4; ++c) { //Check each possible child
+                    mask = (1 << c);
+                    if (sign & mask) {
+                        if ((sign_a & mask) && (sign_b & mask)) { //Both signatures have the bit active
+                            rec_sum(tgt, p_tgt, a, p_a, b, p_b);
+                        } else if (sign_a & mask) { //Only a has the bit active
+                            copy_subtree(tgt, p_tgt, a, p_a);
+                        } else { //Only b has the bit active
+                            copy_subtree(tgt, p_tgt, b, p_b);
+                        }
+                    }
+                }
+            }
+        }
+
+        inline static bool get_value(uint8_t sign, uint8_t i) {
+            return (sign >> (i+1)) & 0x1;
+        }
+
+        inline static void check_resize(uint64_t pos, bitmap &bv) {
+            if(pos + 64 >= bv.size()) {
+                //TODO: review this
+                bv.resize(std::max(128UL, bv.size()*2));
+            }
+        }
+
+        static void prepare(uint8_t i1, uint8_t j1, uint8_t i2, uint8_t j2,
+                            const uint8_t sign_a, const uint8_t sign_b,
+                            bitmap &part_1, bitmap &part_2,
+                            k2_tree<> &a, uint64_t &p_a,
+                            k2_tree<> &b, uint64_t &p_b) {
+
+            if(get_value(sign_a, i1) && get_value(sign_b, j1)) {
+#if VERBOSE
+                std::cout << "i1:" << (uint64_t) i1 << " j1:" << (uint64_t) j1 << std::endl;
+                std::cout << "ith i1: " << (uint64_t) util::louds::get_ith(sign_a, i1) << std::endl;
+                std::cout << "ith j1: " <<(uint64_t) util::louds::get_ith(sign_b, j1) << std::endl;
+#endif
+                auto c_a = a.child(sign_a, p_a, util::louds::get_ith(sign_a, i1), a.children(sign_a));
+                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j1), a.children(sign_b));
+                rec_mult(part_1, 5, a, c_a, b, c_b);
+            }
+            if(get_value(sign_a, i2) && get_value(sign_b, j2)) {
+#if VERBOSE
+                std::cout << "i2:" << (uint64_t) i2 << " j2:" << (uint64_t) j2 << std::endl;
+                std::cout << "ith i2: " << (uint64_t) util::louds::get_ith(sign_a, i2) << std::endl;
+                std::cout << "ith j2: " <<(uint64_t) util::louds::get_ith(sign_b, j2) << std::endl;
+#endif
+                auto c_a = a.child(sign_a, p_a, util::louds::get_ith(sign_a, i2), a.children(sign_a));
+                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j2), a.children(sign_b));
+                rec_mult(part_2, 5, a, c_a, b, c_b);
+            }
+        };
+
+        static bool combine(const bitmap &part_1, const bitmap &part_2,
+                            bitmap &tgt, uint64_t &p_tgt) {
+
+            uint64_t p_1 = 0, p_2 = 0;
+            if(!part_1.empty() && !part_2.empty()) {
+                check_resize(p_tgt + part_1.size() + part_2.size(), tgt);
+                rec_sum(tgt, p_tgt, part_1, p_1, part_2, p_2);
+                //p_tgt += part_1.size() + part_2.size();
+                tgt.resize(p_tgt);
+                return true;
+            }
+            if (!part_1.empty() && part_2.empty()) {
+                check_resize(p_tgt + part_1.size(), tgt);
+                tgt.copy_bits(p_tgt, part_1, p_1, part_1.size());
+                p_tgt += part_1.size();
+                tgt.resize(p_tgt);
+                return true;
+            }
+            if (part_1.empty() && !part_2.empty()) {
+                check_resize(p_tgt + part_2.size(), tgt);
+                tgt.copy_bits(p_tgt, part_2, p_2, part_2.size());
+                p_tgt += part_2.size();
+                tgt.resize(p_tgt);
+                return true;
+            }
+            return false;
+        }
+
+        static bool rec_mult(bitmap &tgt, uint64_t gap, k2_tree<> &a, uint64_t &p_a, k2_tree<> &b, uint64_t &p_b) {
+            uint8_t sign_a, sign_b, sign, mask;
+            sign_a = read_louds(a.bv, p_a);
+            sign_b = read_louds(b.bv, p_b);
+#if VERBOSE
+            std::cout << "In A: Position= " <<  p_a << " Sign=" << (uint64_t) sign_a << std::endl;
+            std::cout << "In B: Position= " <<  p_b << " Sign=" << (uint64_t) sign_b << std::endl;
+#endif
+
+            if(sign_a & 0x1) {
+                sign = (((get_value(sign_a, 0) & get_value(sign_b, 0)) | (get_value(sign_a,1) & get_value(sign_b, 2))) << 1) +
+                (((get_value(sign_a, 0) & get_value(sign_b,1)) | (get_value(sign_a, 1) & get_value(sign_b, 3))) << 2) +
+                (((get_value(sign_a, 2) & get_value(sign_b, 0)) | (get_value(sign_a, 3) & get_value(sign_b, 2))) << 3) +
+                (((get_value(sign_a, 2) & get_value(sign_b, 1)) | (get_value(sign_a, 3) & get_value(sign_b, 3))) << 4);
+                if(sign > 0) {
+                    ++sign; //add the 1bit of the last interanal node
+                    tgt.from_sign(sign);
+#if VERBOSE
+                    std::cout << "Sign in last internal node: " << (uint64_t) sign << std::endl;
+#endif
+                    return true;
+                }
+#if VERBOSE
+                std::cout << "No solution in last internal node" << std::endl;
+#endif
+                return false;
+            }
+
+            uint8_t sol[4];
+            uint64_t p_tgt = gap; //reserve the first 5 bits for the signature of the root
+
+            //A0 * B0 + A1 * B2
+            {
+                bitmap part_1, part_2;
+                prepare(0, 0, 1, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[0] = combine(part_1, part_2, tgt, p_tgt);
+            }
+
+            //A0 * B1 + A1 * B3
+            {
+                bitmap part_1, part_2;
+                prepare(0, 1, 1, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[1] = combine(part_1, part_2, tgt, p_tgt);
+            }
+
+            //A2 * B0 + A3 * B2
+            {
+                bitmap part_1, part_2;
+                prepare(2, 0, 3, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[2] = combine(part_1, part_2, tgt, p_tgt);
+            }
+            //A2 * B1 + A3 * B3
+            {
+                bitmap part_1, part_2;
+                prepare(2, 1, 3, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[3] = combine(part_1, part_2, tgt, p_tgt);
+            }
+
+            if(p_tgt == gap) return false; //If the tree is empty, we return false
+            //if(!sol[0] && !sol[1] && !sol[2] && !sol[3]) return false;
+
+            sign = (sol[0] << 1) + (sol[1] << 2) + (sol[2] << 3) + (sol[3] << 4);
+            sdsl::bits::write_int(tgt.data(), sign, gap - 5, 5);
+            return true;
+        }
+
+    public:
+        static void sum(k2_tree<> &r, k2_tree<> &a, k2_tree<> &b) {
+            auto bv = bitmap(a.bv.size() + b.bv.size() + 64); //+64 to avoid problems with copybits
+            sdsl::bits::write_int(bv.data(), 6, 0, 5);
+            uint64_t i = 5, j = 5, k = 5;
+            rec_sum(bv, k, a.bv, i, b.bv, j);
+            bv.resize(k);
+            r = k2_tree<>(bv, a.dimensions, a.b);
+        }
+
+        //TODO: const k2_tree<> parameters
+        static void mult(k2_tree<> &r, k2_tree<> &a, k2_tree<> &b) {
+            bitmap bv (64);
+            sdsl::bits::write_int(bv.data(), 6, 0, 5);
+            uint64_t i = 5, j = 5, k = 5;
+            rec_mult(bv, 10, a, i, b, j);
+            r = k2_tree<>(bv, a.dimensions, a.b);
+        }
+    };
+}
+
+#endif //K2_TREE_OPERATIONS_HPP

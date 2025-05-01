@@ -5,7 +5,6 @@
 #ifndef RMM_TREE_HPP
 #define RMM_TREE_HPP
 #include <cstdint>
-#include <sdsl/bit_vectors.hpp>
 #include <rmM_tree_algorithm.hpp>
 
 
@@ -23,7 +22,7 @@ namespace cds {
         } info_type;
 
     private:
-        const sdsl::bit_vector* m_ptr_bv_louds = nullptr;
+        const bitmap* m_ptr_bv_louds = nullptr;
         std::vector<info_type> m_tree;
         size_type m_n; //number of LOUDS nodes
         size_type m_b; //size of block in number of LOUDS nodes
@@ -116,7 +115,7 @@ namespace cds {
             m_tree[i].M = std::max(m_tree[l].M, m_tree[l].e + m_tree[r].M);
         }
 
-        void build(const sdsl::bit_vector* bv_louds, size_type b) {
+        void build(const bitmap* bv_louds, size_type b) {
 
             //1. Init varaibles
             m_ptr_bv_louds = bv_louds;
@@ -127,7 +126,7 @@ namespace cds {
 
             //2. Allocate the tree
             m_tree.resize(2*m_r);
-            m_tree[2*m_r-1].m = UINT32_MAX; //to avoid checks
+            m_tree[2*m_r-1].m = INT32_MAX; //TODO: cambiar to avoid checks
             //3. Building the leaves
             int64_t i;
             uint16_t louds;
@@ -168,7 +167,7 @@ namespace cds {
 
         rmM_tree() = default;
 
-        rmM_tree(const sdsl::bit_vector* bv_louds, size_type b) {
+        rmM_tree(const bitmap* bv_louds, size_type b) {
             build(bv_louds, b);
         }
 
@@ -189,8 +188,8 @@ namespace cds {
 
         rmM_tree& operator=(rmM_tree&& other) {
             if(this != &other) {
-                m_ptr_bv_louds = other.m_ptr_bv_louds;
                 m_tree = std::move(other.m_tree);
+                m_ptr_bv_louds = other.m_ptr_bv_louds;
                 m_n = other.m_n;
                 m_b = other.m_b;
                 m_r = other.m_r;
@@ -208,7 +207,7 @@ namespace cds {
             std::swap(m_h, other.m_h);
         }
 
-        void set_vector(const sdsl::bit_vector* bp) {
+        void set_vector(const bitmap* bp) {
             m_ptr_bv_louds = bp;
         }
 
@@ -315,7 +314,7 @@ namespace cds {
             return written_bytes;
         }
 
-        void load(std::istream& in, const sdsl::bit_vector* v=nullptr){
+        void load(std::istream& in, const bitmap* v=nullptr){
             sdsl::read_member(m_n, in);
             sdsl::read_member(m_b, in);
             sdsl::read_member(m_r, in);

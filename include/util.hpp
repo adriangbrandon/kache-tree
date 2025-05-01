@@ -38,6 +38,33 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 namespace util {
 
+    namespace louds {
+
+        static const uint8_t child[64] = {
+                1, 0, 0, 0, //1000
+                0, 1, 0, 0, //0100
+                1, 2, 0, 0, //1100
+                0, 0, 1, 0, //0010
+                1, 0, 2, 0, //1010
+                0, 1, 2, 0, //0110
+                1, 2, 3, 0, //1110
+                0, 0, 0, 1, //0001
+                1, 0, 0, 2, //1001
+                0, 1 ,0, 2, //0101
+                1, 2, 0, 3, //1101
+                0, 0, 1, 2, //0011
+                1, 0, 2, 3, //1011
+                0, 1, 2, 3, //0111
+                1, 0, 2, 3, //1011
+                1, 2, 3, 4 //1111
+        };
+
+        static uint8_t get_ith(uint8_t sign, uint8_t i) {
+            return child[4*((sign>>1) - 1) + i];
+        }
+
+    }
+
     namespace search {
 
         /**

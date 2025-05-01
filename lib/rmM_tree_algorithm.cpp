@@ -16,7 +16,7 @@ namespace cds {
      * @return block_result with the excess and the position of the LOUDS signature.
      * The position in the DFUDS representation of the LOUDS signature is always in the lat bit.
      */
-    block_result fwdblock_delta(const sdsl::bit_vector &bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+    block_result fwdblock_delta(const bitmap &bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
         uint16_t louds;
         block_result result;
         result.last_bit = true;
@@ -95,7 +95,7 @@ namespace cds {
      * @return block_result with the excess, the position of the LOUDS signature.
      * The last_bit field indicates when the position of the DFUDS representation is in the lat bit.
      */
-    block_result bwdblock(const sdsl::bit_vector &bv, uint64_t i, int64_t d, uint64_t limit, bool first) {
+    block_result bwdblock(const bitmap &bv, uint64_t i, int64_t d, uint64_t limit, bool first) {
         uint16_t louds;
         block_result result;
 

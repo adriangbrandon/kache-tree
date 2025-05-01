@@ -4,7 +4,10 @@
 
 int main() {
 
-    sdsl::bit_vector bv(50, 0);
+    cds::bitmap bv(50);
+    for(uint i = 0; i < 50; ++i) {
+        bv[i] = 0;
+    }
     bv[1] = 1; bv[2] = 1;
     bv[6] = 1; bv[7]=1; bv[9]=1; bv[12] = 1; bv[13] = 1;
     bv[15] = 1; bv[18] = 1; bv[19] = 1; bv[20] = 1;

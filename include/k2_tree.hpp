@@ -64,13 +64,15 @@ namespace cds {
 
         size_type m_dimensions;
         size_type m_height;
-        sdsl::bit_vector m_bv;
+        bitmap m_bv;
+        size_type m_b;
         rmM_tree m_rmM_tree;
 
         void copy(const k2_tree &p){
             m_height = p.m_height;
             m_dimensions = p.m_dimensions;
             m_bv = p.m_bv;
+            m_b = p.m_b;
             m_rmM_tree = p.m_rmM_tree;
         }
 
@@ -92,7 +94,7 @@ namespace cds {
         }
 
         void init_structure(){
-            m_bv = sdsl::bit_vector(BITMAP_RESIZE, 0);
+            m_bv = bitmap(BITMAP_RESIZE);
         }
 
         template <class input_type>
@@ -116,6 +118,8 @@ namespace cds {
             m_bv[0] = 0;
             m_bv[1] = 1;
             m_bv[2] = 1;
+            m_bv[3] = 0;
+            m_bv[4] = 0;
 
             size_type bsize = adjacent_lists.size();
             std::stack<t_part_tuple> q;
@@ -143,14 +147,9 @@ namespace cds {
                 t+=5;
             }
             m_bv.resize(t);
-
-            for(i = 0; i < m_bv.size(); ++i){
-                std::cout << m_bv[i];
-                if((i+1) % 5 == 0) std::cout << " | ";
-            }
-            std::cout << std::endl;
-
+            m_b = b;
             m_rmM_tree = rmM_tree(&m_bv, b);
+            print();
 
         }
 
@@ -159,6 +158,8 @@ namespace cds {
 
         const size_type &height = m_height;
         const size_type &dimensions = m_dimensions;
+        const bitmap &bv = m_bv;
+        const size_type &b = m_b;
 
         k2_tree() = default;
 
@@ -168,6 +169,14 @@ namespace cds {
             init_structure();
             init_construction(total_size, adjacency_lists);
             construction(adjacency_lists, b);
+        }
+
+        k2_tree(bitmap &bv, const size_type dimensions, const size_type b){
+            m_dimensions = dimensions;
+            m_height = (size_type) std::ceil(std::log(m_dimensions)/std::log(k));
+            m_bv = std::move(bv);
+            m_b = b;
+            m_rmM_tree = rmM_tree(&m_bv, b);
         }
 
         //! Copy constructor
@@ -186,7 +195,9 @@ namespace cds {
                 m_height = std::move(p.m_height);
                 m_dimensions = std::move(p.m_dimensions);
                 m_bv = std::move(p.m_bv);
+                m_b = std::move(p.m_b);
                 m_rmM_tree = std::move(p.m_rmM_tree);
+                m_rmM_tree.set_vector(&m_bv);
             }
             return *this;
         }
@@ -207,7 +218,8 @@ namespace cds {
         void swap(k2_tree &p) {
             std::swap(m_dimensions, p.m_dimensions);
             std::swap(m_height, p.m_height);
-            m_bv.swap(p.m_bv);
+            std::swap(m_bv, p.m_bv);
+            std::swap(m_b, p.m_b);
             sdsl::util::swap_support(m_rmM_tree, p.m_rmM_tree, &m_bv, &p.m_bv);
         }
 
@@ -224,16 +236,17 @@ namespace cds {
         }
 
          inline size_type children(uint8_t louds) {
-            if(is_last_internal(louds)) return 4;
-            return sdsl::bits::cnt(louds);
+            //if(is_last_internal(louds)) return 4;
+            return sdsl::bits::cnt(louds) - is_last_internal(louds);
         }
+
 
          bool is_leaf(size_type v) {
             return (v % 5);
         }
 
         size_type child(uint8_t louds, size_type v, uint8_t t, uint8_t c) {
-            if(is_last_internal(louds)) return v + t;
+            if(is_last_internal(louds)) return v + sdsl::bits::sel(louds, t+1);
             if(t == 1) return v + node_length;
             return m_rmM_tree.fwdsearch(v, -1, c-(t-1)) + node_length;
         }
@@ -245,13 +258,50 @@ namespace cds {
 
         std::pair<size_type, size_type> range_leaves(uint8_t louds, size_type v) {
             if (is_last_internal(louds)) return {v, v+node_length-1};
-            //delta=0 to consider the first open parenthesis
+            //delta=0 to consider all the open parenthesis
             auto l = m_rmM_tree.fwdsearch(v, -1, 0);
             return {v, l+node_length-1};
         }
 
+        void print() {
+            for(size_type i = 0; i < m_bv.size(); ++i){
+                std::cout << m_bv[i];
+                if((i+1) % 5 == 0) std::cout << " | ";
+            }
+            std::cout << std::endl;
+        }
+
+        void rec_get_points(std::vector<std::pair<uint32_t, uint32_t>> &r, uint64_t v, uint64_t side_size,
+                            uint32_t x, uint32_t y) {
+
+            auto sign = read_louds(v);
+            if(is_leaf(v)) {
+                r.emplace_back(x, y);
+            }else {
+                uint8_t t = 1;
+                uint8_t c = children(sign);
+                for(uint8_t i = 1; i <= 4; ++i) {
+                    if(sign & (1 << i)) {
+                        auto v_i = child(sign, v, t, c);
+                        auto x_i = x + ((i-1) % 2) * side_size;
+                        auto y_i = y + ((i-1) / 2) * side_size;
+                        rec_get_points(r, v_i, side_size/2, x_i, y_i);
+                        ++t;
+                    }
+                }
+            }
+
+        }
+
+        std::vector<std::pair<uint32_t, uint32_t>> get_points() {
+            std::vector<std::pair<uint32_t, uint32_t>> r;
+            rec_get_points(r, 5, 1 << (height-1), 0, 0);
+            return r;
+
+        }
+
         //! Serializes the data structure into the given ostream
-        virtual size_type serialize(std::ostream& out, sdsl::structure_tree_node* v=nullptr, const std::string name="")const
+        size_type serialize(std::ostream& out, sdsl::structure_tree_node* v=nullptr, const std::string name="")const
         {
             sdsl::structure_tree_node* child = sdsl::structure_tree::add_child(
                     v, name, sdsl::util::class_name(*this));
@@ -264,7 +314,7 @@ namespace cds {
         }
 
         //! Loads the data structure from the given istream.
-        virtual void load(std::istream& in)
+        void load(std::istream& in)
         {
             sdsl::read_member(m_height, in);
             sdsl::read_member(m_dimensions, in);
