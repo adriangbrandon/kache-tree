@@ -7,7 +7,7 @@ project(Kdtree-DFUDS)
 set(CMAKE_PROJECT_NAME "Kdtree-DFUDS")
 
 #Change to "Debug" when you need it
-set(CMAKE_BUILD_TYPE "Debug")
+set(CMAKE_BUILD_TYPE "Release")
 
 # C++11 compiler Check
 if(NOT CMAKE_CXX_COMPILER_VERSION) # work around for cmake versions smaller than 2.8.10
@@ -64,3 +64,6 @@ target_link_libraries(test-sum sdsl divsufsort divsufsort64)
 
 add_executable(test-mult ${srcs} src/test-mult.cpp)
 target_link_libraries(test-mult sdsl divsufsort divsufsort64)
+
+add_executable(test-operations ${srcs} src/test-operations.cpp)
+target_link_libraries(test-operations sdsl divsufsort divsufsort64)

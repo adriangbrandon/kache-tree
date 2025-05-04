@@ -126,13 +126,36 @@ namespace cds {
 
             //2. Allocate the tree
             m_tree.resize(2*m_r);
-            m_tree[2*m_r-1].m = INT32_MAX; //TODO: cambiar to avoid checks
+            m_tree[2*m_r-1].m = INT32_MAX;
             //3. Building the leaves
             int64_t i;
             uint16_t louds;
             uint8_t off = 0;
             const uint64_t* word = m_ptr_bv_louds->data();
+
+            size_type p = 0, beg, end;
             for(size_type k = 0; k < m_r; ++k) {
+                i = leafnum(k);
+                beg = p;
+                end =  std::min(beg + m_b * excess::node_length, m_ptr_bv_louds->size());
+                while(p + excess::chunk_length < end) {
+                    louds = sdsl::bits::read_int_and_move(word, off, excess::chunk_length);
+                    update_leaf(louds, i, p-beg);
+                    p += excess::chunk_length;
+                }
+                if(p < end) {
+                    if(k == m_r-1) {
+                        louds = sdsl::bits::read_int(word, off, end - p);
+                    }else {
+                        louds = sdsl::bits::read_int_and_move(word, off, end - p);
+                    }
+                    update_leaf(louds, i, p-beg);
+                    p = end;
+                }
+            }
+
+
+            /*for(size_type k = 0; k < m_r; ++k) {
                 i = leafnum(k);
                 size_type d = 0;
                 while(d + excess::chunk_length < m_b * excess::node_length) {
@@ -141,10 +164,14 @@ namespace cds {
                     d += excess::chunk_length;
                 }
                 if(d < m_b * excess::node_length) {
-                    louds = sdsl::bits::read_int_and_move(word, off, m_b * excess::node_length - d);
+                    if(k == m_r-1) {
+                        louds = sdsl::bits::read_int(word, off, m_b * excess::node_length - d);
+                    }else {
+                        louds = sdsl::bits::read_int_and_move(word, off, m_b * excess::node_length - d);
+                    }
                     update_leaf(louds, i, d);
                 }
-            }
+            }*/
 
             //4. Building internal nodes
             for(i = m_r-2; i >= 0; --i) {

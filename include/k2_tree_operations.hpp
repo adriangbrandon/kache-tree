@@ -29,6 +29,11 @@ namespace cds {
             auto br = cds::fwdblock_delta(src, p_src, 0, -1, src.size()); //the position is br.j
             auto e_src = br.j + excess::node_length; //is the last position + 1
             tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+            /*for(uint64_t i = p_src; i < e_src; ++i) {
+                std::cout << (src[i] ? "1" : "0");
+            }
+            std::cout << std::endl;
+            std::cout << "total_bits=" << e_src-p_src << std::endl;*/
             p_tgt += e_src-p_src;
             p_src = e_src;
         }
@@ -62,9 +67,8 @@ namespace cds {
         }
 
         inline static void check_resize(uint64_t pos, bitmap &bv) {
-            if(pos + 64 >= bv.size()) {
-                //TODO: review this
-                bv.resize(std::max(128UL, bv.size()*2));
+            if(pos >= bv.size()) {
+                bv.resize(std::max(64UL, pos));
             }
         }
 
@@ -76,22 +80,24 @@ namespace cds {
 
             if(get_value(sign_a, i1) && get_value(sign_b, j1)) {
 #if VERBOSE
+                /*std::cout << "p_b: " << p_b << " p_a: " << p_a << std::endl;
                 std::cout << "i1:" << (uint64_t) i1 << " j1:" << (uint64_t) j1 << std::endl;
                 std::cout << "ith i1: " << (uint64_t) util::louds::get_ith(sign_a, i1) << std::endl;
-                std::cout << "ith j1: " <<(uint64_t) util::louds::get_ith(sign_b, j1) << std::endl;
+                std::cout << "ith j1: " << (uint64_t) util::louds::get_ith(sign_b, j1) << std::endl;*/
 #endif
                 auto c_a = a.child(sign_a, p_a, util::louds::get_ith(sign_a, i1), a.children(sign_a));
-                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j1), a.children(sign_b));
+                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j1), b.children(sign_b));
                 rec_mult(part_1, 5, a, c_a, b, c_b);
             }
             if(get_value(sign_a, i2) && get_value(sign_b, j2)) {
 #if VERBOSE
+               /* std::cout << "p_b: " << p_b << " p_a: " << p_a << std::endl;
                 std::cout << "i2:" << (uint64_t) i2 << " j2:" << (uint64_t) j2 << std::endl;
                 std::cout << "ith i2: " << (uint64_t) util::louds::get_ith(sign_a, i2) << std::endl;
-                std::cout << "ith j2: " <<(uint64_t) util::louds::get_ith(sign_b, j2) << std::endl;
+                std::cout << "ith j2: " <<(uint64_t) util::louds::get_ith(sign_b, j2) << std::endl;*/
 #endif
                 auto c_a = a.child(sign_a, p_a, util::louds::get_ith(sign_a, i2), a.children(sign_a));
-                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j2), a.children(sign_b));
+                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j2), b.children(sign_b));
                 rec_mult(part_2, 5, a, c_a, b, c_b);
             }
         };
@@ -156,6 +162,9 @@ namespace cds {
             uint64_t p_tgt = gap; //reserve the first 5 bits for the signature of the root
 
             //A0 * B0 + A1 * B2
+#if VERBOSE
+            std::cout << "A0 * B0 + A1 * B2" << std::endl;
+#endif
             {
                 bitmap part_1, part_2;
                 prepare(0, 0, 1, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
@@ -167,6 +176,9 @@ namespace cds {
             }
 
             //A0 * B1 + A1 * B3
+#if VERBOSE
+            std::cout << "A0 * B1 + A1 * B3" << std::endl;
+#endif
             {
                 bitmap part_1, part_2;
                 prepare(0, 1, 1, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
@@ -178,6 +190,9 @@ namespace cds {
             }
 
             //A2 * B0 + A3 * B2
+#if VERBOSE
+            std::cout << "A2 * B0 + A3 * B2" << std::endl;
+#endif
             {
                 bitmap part_1, part_2;
                 prepare(2, 0, 3, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
@@ -188,6 +203,9 @@ namespace cds {
                 sol[2] = combine(part_1, part_2, tgt, p_tgt);
             }
             //A2 * B1 + A3 * B3
+#if VERBOSE
+            std::cout << "A2 * B1 + A3 * B3" << std::endl;
+#endif
             {
                 bitmap part_1, part_2;
                 prepare(2, 1, 3, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
@@ -208,7 +226,7 @@ namespace cds {
 
     public:
         static void sum(k2_tree<> &r, k2_tree<> &a, k2_tree<> &b) {
-            auto bv = bitmap(a.bv.size() + b.bv.size() + 64); //+64 to avoid problems with copybits
+            auto bv = bitmap(a.bv.size() + b.bv.size());
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
             rec_sum(bv, k, a.bv, i, b.bv, j);

@@ -72,9 +72,11 @@ namespace cds {
 
         void copy(const bitmap &p) {
             m_size = p.m_size;
+            m_data = nullptr;
             if(m_size > 0) {
-                m_data = (uint64_t*) std::malloc(((m_size + 63) / 64) * sizeof(uint64_t));
-                if(std::memcpy(m_data, p.data(), ((m_size + 63) / 64) * sizeof(uint64_t))==nullptr) {
+                size_type allocate_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
+                m_data = (uint64_t*) std::malloc(allocate_bytes);
+                if(std::memcpy(m_data, p.data(), allocate_bytes) == nullptr) {
                     throw std::bad_alloc();
                 }
             }
@@ -87,12 +89,18 @@ namespace cds {
 
         bitmap(uint64_t size) {
             m_size = size;
-            m_data = (uint64_t*) std::malloc(((m_size + 63) / 64) * sizeof(uint64_t));
+            size_type allocate_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
+            m_data = (uint64_t*) std::malloc(allocate_bytes);
         }
 
         void from_sign(uint8_t sign) {
             m_size = 5;
-            m_data = (uint64_t*) std::malloc(((m_size + 63) / 64) * sizeof(uint64_t));
+            size_type allocate_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
+            if(m_data == nullptr) {
+                m_data = (uint64_t*) std::malloc(allocate_bytes);
+            }else {
+                m_data = (uint64_t*) std::realloc(m_data, allocate_bytes);
+            }
             m_data[0] = sign;
         }
 
@@ -131,8 +139,17 @@ namespace cds {
         }
 
         void resize(size_type new_size) {
+            uint64_t old_size_in_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
+            uint64_t new_size_in_bytes = (((new_size + 63) >> 6)+1) * sizeof(uint64_t);
+            bool do_realloc = old_size_in_bytes != new_size_in_bytes;
             m_size = new_size;
-            m_data = (uint64_t*) std::realloc(m_data, ((m_size + 63) / 64) * sizeof(uint64_t));
+            if (do_realloc) {
+                if(m_data == nullptr) {
+                    m_data = (uint64_t*) std::malloc(new_size_in_bytes);
+                }else {
+                    m_data = (uint64_t*) std::realloc(m_data, new_size_in_bytes);
+                }
+            }
         }
 
         //! Copy constructor
@@ -164,7 +181,9 @@ namespace cds {
             return *this;
         }
 
+
          void copy_bits(uint64_t ptgt, const bitmap &src, uint64_t psrc, uint64_t len) {
+            //std::cout << "copy_bits " << ptgt << " " << psrc << " " << len << std::endl;
             uint64_t old, mask, shift;
             const uint64_t *word_src;
             uint64_t *word_tgt;
@@ -188,28 +207,34 @@ namespace cds {
             }
             // general case, we first align the source
             //mask = (((uint64_t)1) << ptgt)-1;
+            uint64_t last = ptgt + len -1;
             if (off_tgt < off_src) // first word from src fits in ptgt
             {
+                // from [off_src..63] to [off_tgt..off_tgt+(63-off_src)]
                 *word_tgt = (*word_tgt & mask) | ((*word_src++ >> (off_src - off_tgt)) & ~mask);
-                ptgt += 64 - psrc;
+                ptgt += (64-off_src);
             } else {
-                *word_tgt = (*word_tgt & mask) | ((*word_src << (ptgt - psrc)) & ~mask);
-                ptgt -= psrc;
-                *(++word_tgt) = *word_src++ >> (64 - ptgt);
+                //two parts
+                // part 1: from [off_src..off_src+l-1] to [off_tgt..63] in w1 (l=64-off_tgt)
+                *word_tgt = (*word_tgt & mask) | ((*word_src << (off_tgt - off_src)) & ~mask);
+                // part 2: from [off_src+l..63] to [0..] in w2 (l=64-off_tgt)
+                *(++word_tgt) = (*word_src++ >> (off_src + (64 - off_tgt)));
+                ptgt += (64-off_src);
             }
-            if (len <= 64 - psrc) return;
-            len -= 64 - psrc;
-            off_tgt = ptgt & 0x3F;
-            // now src is aligned, copy all the rest
-            mask = sdsl::bits::lo_set[off_tgt];
-            old = *word_tgt & mask;
-            len += 64;
-            while (len >= 64) {
-                *word_tgt++ = old | (*word_src << off_tgt);
-                old = *word_src++ >> (64 - off_tgt);
-                len -= 64;
+            off_tgt = ptgt & 0x3F; off_src = 0;
+            while(ptgt + 63 <= last) { //copy full words from the source
+                //std::cout << "ptgt: " << ptgt << " last:" << last << std::endl;
+                *word_tgt++ = (*word_tgt & sdsl::bits::lo_set[off_tgt]) | (*word_src << off_tgt);
+                *word_tgt = *word_src >> (64 - off_tgt);
+                ptgt += 64;
+                ++word_src;
             }
-            *word_tgt = old;
+            if(ptgt <= last) { //last bits from the source
+                uint64_t l = last - ptgt + 1;
+                uint64_t x = (*word_src & sdsl::bits::lo_set[l]);
+                //using the sdsl implementation to check if we need to move to the next word
+                sdsl::bits::write_int(word_tgt, x, off_tgt,l);
+            }
         }
 
         inline reference operator[](const size_type& i) {
@@ -233,17 +258,11 @@ namespace cds {
         void load(std::istream& in)
         {
             sdsl::read_member(m_size, in);
+            m_data = (uint64_t*) std::malloc((((m_size + 63) >> 6)+1) * sizeof(uint64_t));
             in.read((char*) m_data, ((m_size+63)/64)*sizeof(uint64_t));
         }
 
-        void from(uint64_t at, bitmap &o, uint64_t i, uint64_t len) {
-            if(m_data == nullptr) {
-                m_data = (uint64_t*) std::malloc(((m_size + 63) / 64) * sizeof(uint64_t));
-            }else {
-                m_data = (uint64_t*) std::realloc(m_data, ((m_size + 63) / 64) * sizeof(uint64_t));
-            }
-            copy_bits( at, o, i, len);
-        }
+
     };
 }
 

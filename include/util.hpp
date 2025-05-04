@@ -40,7 +40,7 @@ namespace util {
 
     namespace louds {
 
-        static const uint8_t child[64] = {
+        static const uint8_t child[60] = {
                 1, 0, 0, 0, //1000
                 0, 1, 0, 0, //0100
                 1, 2, 0, 0, //1100
@@ -55,7 +55,6 @@ namespace util {
                 0, 0, 1, 2, //0011
                 1, 0, 2, 3, //1011
                 0, 1, 2, 3, //0111
-                1, 0, 2, 3, //1011
                 1, 2, 3, 4 //1111
         };
 

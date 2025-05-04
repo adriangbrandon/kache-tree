@@ -149,7 +149,7 @@ namespace cds {
             m_bv.resize(t);
             m_b = b;
             m_rmM_tree = rmM_tree(&m_bv, b);
-            print();
+            //print();
 
         }
 
@@ -264,9 +264,10 @@ namespace cds {
         }
 
         void print() {
+            std::cout << "[pos=0] ";
             for(size_type i = 0; i < m_bv.size(); ++i){
                 std::cout << m_bv[i];
-                if((i+1) % 5 == 0) std::cout << " | ";
+                if((i+1) % 5 == 0) std::cout << " | [pos=" << i+1 << "] ";
             }
             std::cout << std::endl;
         }
@@ -295,6 +296,7 @@ namespace cds {
 
         std::vector<std::pair<uint32_t, uint32_t>> get_points() {
             std::vector<std::pair<uint32_t, uint32_t>> r;
+            if(m_bv.size() == 5) return r;
             rec_get_points(r, 5, 1 << (height-1), 0, 0);
             return r;
 

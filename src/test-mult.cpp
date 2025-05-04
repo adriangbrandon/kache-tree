@@ -8,29 +8,29 @@
 int main() {
 
     std::vector<std::vector<int64_t>> adj_1 = {
-        {0, 2},
-        {0, 3},
-        {2},
-        {},
+        {2, 3},
+        {6, 7},
+        {0},
         {7},
         {},
         {7},
-        {0,1}
+        {0},
+        {}
     };
 
     std::vector<std::vector<int64_t>> adj_2 = {
-        {0},
-        {1},
-        {2},
-        {3},
-        {4},
+        {1,2,5},
+        {1,3},
+        {},
         {5},
-        {6},
-        {7}
+        {},
+        {},
+        {},
+        {0,6}
     };
 
-    cds::k2_tree<> k2_1(adj_1, 4);
-    cds::k2_tree<> k2_2(adj_2, 4);
+    cds::k2_tree<> k2_1(adj_1, 8);
+    cds::k2_tree<> k2_2(adj_2, 8);
     k2_1.print(); k2_2.print();
 
     /*auto points = k2_1.get_points();

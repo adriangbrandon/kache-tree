@@ -1,0 +1,209 @@
+//
+// Created by adrian on 2/5/25.
+//
+
+
+#include <vector>
+#include <cstdint>
+#include <random>
+#include <k2_tree.hpp>
+#include <k2_tree_operations.hpp>
+
+typedef std::vector<std::vector<bool>> matrix_type;
+typedef std::vector<std::vector<int64_t>> adjlist_type;
+
+
+std::pair<uint32_t, uint32_t> random_point(uint32_t size){
+    uint32_t y = rand() % size;
+    uint32_t x = rand() % size;
+    return {x, y};
+}
+
+void print(matrix_type &m) {
+    for(uint64_t i = 0; i < m.size(); ++i) {
+        for(uint64_t j = 0; j < m[i].size(); ++j) {
+            std::cout << m[i][j] << " ";
+        }
+        std::cout << std::endl;
+    }
+}
+
+void mult(matrix_type &r, matrix_type &a, matrix_type &b){
+    auto n = a.size();
+    auto m = a[0].size();
+    auto p = b[0].size();
+    r.resize(n);
+    for(auto & row : r) {
+        row.resize(p);
+    }
+    for(auto i = 0; i < n; ++i) {
+        for(auto j = 0; j < p; ++j) {
+            r[i][j] = false;
+            for(auto k = 0; k < m; ++k) {
+                r[i][j] = r[i][j] || (a[i][k] && b[k][j]);
+            }
+        }
+    }
+}
+
+
+void sum(matrix_type &r, matrix_type &a, matrix_type &b){
+    auto n = a.size();
+    auto m = a[0].size();
+    r.resize(n);
+    for(auto & row : r) {
+        row.resize(m);
+    }
+    for(auto i = 0; i < n; ++i) {
+        for(auto j = 0; j < m; ++j) {
+            r[i][j] = a[i][j] || b[i][j];
+        }
+    }
+}
+
+void matrix2list(matrix_type &m, adjlist_type &l){
+    auto n = m.size();
+    l.resize(n);
+    for(auto i = 0; i < n; ++i) {
+        for(auto j = 0; j < n; ++j) {
+            if(m[i][j]) {
+                l[i].push_back(j);
+            }
+        }
+    }
+}
+
+void points2matrix(std::vector<std::pair<uint32_t, uint32_t>> &points, matrix_type &m) {
+    for(auto &p : points) {
+        m[p.second][p.first] = true;
+    }
+}
+
+bool test_sum(uint32_t size, uint64_t m){
+    matrix_type a(size, std::vector<bool>(size, false));
+    matrix_type b(size, std::vector<bool>(size, false));
+    matrix_type r(size, std::vector<bool>(size, false));
+    std::pair<uint32_t, uint32_t> p;
+    for(auto i = 0; i < m; ++i) {
+        do {
+            p = random_point(size);
+        }while(a[p.second][p.first]);
+        a[p.second][p.first] = true;
+        do {
+            p = random_point(size);
+        }while(b[p.second][p.first]);
+        b[p.second][p.first] = true;
+    }
+    sum(r, a, b);
+    //print(a);
+    //std::cout << "=================" << std::endl;
+    //print(b);
+    adjlist_type la, lb;
+    matrix2list(a, la);
+    matrix2list(b, lb);
+    a.clear(); b.clear();
+    a.shrink_to_fit(); b.shrink_to_fit();
+    cds::k2_tree<> k2_a(la, 8); //TODO: check block size
+    cds::k2_tree<> k2_b(lb, 8);
+    cds::k2_tree<> k2_r;
+    //k2_a.print(); k2_b.print();
+    cds::op::sum(k2_r, k2_a, k2_b);
+    //k2_r.print();
+
+    auto points = k2_r.get_points();
+    for(auto i = 0; i < points.size(); ++i) {
+        auto x = points[i].first;
+        auto y = points[i].second;
+        if(!r[y][x]) {
+            std::cout << "Error in sum: (" << x << ", " << y << ")" << std::endl;
+            std::cout << "Expected: " << r[y][x] << std::endl;
+            print(r);
+            return false;
+        }
+    }
+    std::cout << "Everything is OK!" << std::endl;
+    return true;
+}
+
+bool test_mult(uint32_t size, uint64_t m){
+    matrix_type a(size, std::vector<bool>(size, false));
+    matrix_type b(size, std::vector<bool>(size, false));
+    matrix_type r(size, std::vector<bool>(size, false));
+    std::pair<uint32_t, uint32_t> p;
+    for(auto i = 0; i < m; ++i) {
+        do {
+            p = random_point(size);
+        }while(a[p.second][p.first]);
+        a[p.second][p.first] = true;
+        do {
+            p = random_point(size);
+        }while(b[p.second][p.first]);
+        b[p.second][p.first] = true;
+    }
+    mult(r, a, b);
+    /*std::cout << "=================" << std::endl;
+    print(a);
+    std::cout << "=================" << std::endl;
+    print(b);*/
+    adjlist_type la, lb;
+    matrix2list(a, la);
+    /*std::cout << "========LA=========" << std::endl;
+    for(auto &e : la) {
+        for(auto &ee : e) {
+            std::cout << ee << " ";
+        }
+        std::cout << std::endl;
+    }*/
+    matrix2list(b, lb);
+    /*std::cout << "========LB=========" << std::endl;
+    for(auto &e : lb) {
+        for(auto &ee : e) {
+            std::cout << ee << " ";
+        }
+        std::cout << std::endl;
+    }*/
+    a.clear(); b.clear();
+    a.shrink_to_fit(); b.shrink_to_fit();
+    cds::k2_tree<> k2_a(la, 8); //TODO: check block size
+    cds::k2_tree<> k2_b(lb, 8);
+    cds::k2_tree<> k2_r;
+    //k2_a.print(); k2_b.print();
+    cds::op::mult(k2_r, k2_a, k2_b);
+    //k2_r.print();
+
+    auto points = k2_r.get_points();
+    for(auto i = 0; i < points.size(); ++i) {
+        auto x = points[i].first;
+        auto y = points[i].second;
+        if(!r[y][x]) {
+            std::cout << "Error in mult: (" << x << ", " << y << ")" << std::endl;
+            std::cout << "Expected: " << r[y][x] << std::endl;
+            std::cout << "Matrix Expected"  << std::endl;
+            print(r);
+            matrix_type k2_m(r.size(), std::vector<bool>(r[0].size(), false));
+            points2matrix(points, k2_m);
+            std::cout << "Matrix Obtained" << std::endl;
+            print(k2_m);
+            return false;
+        }
+    }
+    std::cout << "Everything is OK!" << std::endl;
+    return true;
+}
+
+int main(){
+    /*for(auto i = 0; i < 100; ++i) {
+        if(!test_sum(1000, 10000)) {
+            exit(0);
+        }
+    }*/
+    for(auto i = 0; i < 100; ++i) {
+        if(!test_mult(1000, 10000)){
+            exit(0);
+        }
+    }
+    return 0;
+}
+
+
+
