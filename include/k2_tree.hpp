@@ -334,6 +334,7 @@ namespace cds {
             size_type written_bytes = 0;
             written_bytes += sdsl::write_member(m_height, out, child, "height");
             written_bytes += sdsl::write_member(m_dimensions, out, child, "dimensions");
+            written_bytes += sdsl::write_member(m_b, out, child, "b");
             written_bytes += m_bv.serialize(out, child, "bv");
             written_bytes += m_rmM_tree.serialize(out, child, "rmM_tree");
             return written_bytes;
@@ -344,6 +345,7 @@ namespace cds {
         {
             sdsl::read_member(m_height, in);
             sdsl::read_member(m_dimensions, in);
+            sdsl::read_member(m_b, in);
             m_bv.load(in);
             m_rmM_tree.load(in, &m_bv);
         }
