@@ -48,6 +48,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 namespace cds {
 
+    //TODO: quitar esto de template
     template <class input_t = std::vector<std::vector<int64_t>>>
     class k2_tree {
     public:

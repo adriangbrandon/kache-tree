@@ -71,3 +71,6 @@ target_link_libraries(test-operations sdsl divsufsort divsufsort64)
 
 add_executable(build-k2tree ${srcs} src/build-k2tree.cpp)
 target_link_libraries(build-k2tree sdsl divsufsort divsufsort64)
+
+add_executable(exp-mult-k2tree ${srcs} src/exp-mult-k2tree.cpp)
+target_link_libraries(exp-mult-k2tree sdsl divsufsort divsufsort64)
