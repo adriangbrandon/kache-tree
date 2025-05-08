@@ -25,6 +25,7 @@ int main(int argc, char **argv) {
         uint logside = atoi(argv[3]);
 
         auto files = util::file::read_directory(pairs_dir);
+        util::file::create_directory(matrices_dir);
         for(auto & file : files) {
             std::vector<uint32_t> coords;
             std::string file_path = pairs_dir + "/" + file;
