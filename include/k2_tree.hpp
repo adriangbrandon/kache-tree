@@ -98,9 +98,9 @@ namespace cds {
 
         void to_zorder(input_type &adjacency_lists, std::vector<size_type> &edges_z_order) {
             //1. Edges z-order
-            for(size_type y = 0; y < adjacency_lists.size(); ++y){
-                for(size_type x : adjacency_lists[y]){
-                    edges_z_order.push_back(codes::zeta_order::encode(x, y));
+            for(size_type r = 0; r < adjacency_lists.size(); ++r){
+                for(size_type c : adjacency_lists[r]){
+                    edges_z_order.push_back(codes::zeta_order::encode(c, r));
                 }
             }
             //2. Sort edges z-order
@@ -111,7 +111,7 @@ namespace cds {
         void to_zorder(std::vector<uint32_t> &coords, std::vector<size_type> &edges_z_order) {
             //1. Edges z-order
             for(size_type i = 0; i < coords.size(); i += 2){
-                edges_z_order.push_back(codes::zeta_order::encode(coords[i], coords[i+1]));
+                edges_z_order.push_back(codes::zeta_order::encode(coords[i+1], coords[i]));
             }
             //2. Sort edges z-order
             std::sort(edges_z_order.begin(), edges_z_order.end());
@@ -297,19 +297,19 @@ namespace cds {
         }
 
         void rec_get_points(std::vector<std::pair<uint32_t, uint32_t>> &r, uint64_t v, uint64_t side_size,
-                            uint32_t x, uint32_t y) {
+                            uint32_t row, uint32_t col) {
 
             auto sign = read_louds(v);
             if(is_leaf(v)) {
-                r.emplace_back(x, y);
+                r.emplace_back(col, row);
             }else {
                 uint8_t t = 1;
                 uint8_t c = children(sign);
                 for(uint8_t i = 1; i <= 4; ++i) {
                     if(sign & (1 << i)) {
                         auto v_i = child(sign, v, t, c);
-                        auto x_i = x + ((i-1) % 2) * side_size;
-                        auto y_i = y + ((i-1) / 2) * side_size;
+                        auto x_i = row + ((i-1) % 2) * side_size;
+                        auto y_i = col + ((i-1) / 2) * side_size;
                         rec_get_points(r, v_i, side_size/2, x_i, y_i);
                         ++t;
                     }

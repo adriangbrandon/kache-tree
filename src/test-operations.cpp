@@ -75,7 +75,7 @@ void matrix2list(matrix_type &m, adjlist_type &l){
 
 void points2matrix(std::vector<std::pair<uint32_t, uint32_t>> &points, matrix_type &m) {
     for(auto &p : points) {
-        m[p.second][p.first] = true;
+        m[p.first][p.second] = true;
     }
 }
 
@@ -87,12 +87,12 @@ bool test_sum(uint32_t size, uint64_t m){
     for(auto i = 0; i < m; ++i) {
         do {
             p = random_point(size);
-        }while(a[p.second][p.first]);
-        a[p.second][p.first] = true;
+        }while(a[p.first][p.second]);
+        a[p.first][p.second] = true;
         do {
             p = random_point(size);
-        }while(b[p.second][p.first]);
-        b[p.second][p.first] = true;
+        }while(b[p.first][p.second]);
+        b[p.first][p.second] = true;
     }
     sum(r, a, b);
     //print(a);
@@ -112,11 +112,11 @@ bool test_sum(uint32_t size, uint64_t m){
 
     auto points = k2_r.get_points();
     for(auto i = 0; i < points.size(); ++i) {
-        auto x = points[i].first;
-        auto y = points[i].second;
-        if(!r[y][x]) {
-            std::cout << "Error in sum: (" << x << ", " << y << ")" << std::endl;
-            std::cout << "Expected: " << r[y][x] << std::endl;
+        auto row = points[i].first;
+        auto col = points[i].second;
+        if(!r[row][col]) {
+            std::cout << "Error in sum: (" << row << ", " << col << ")" << std::endl;
+            std::cout << "Expected: " << r[row][col] << std::endl;
             print(r);
             return false;
         }
@@ -133,12 +133,12 @@ bool test_mult(uint32_t size, uint64_t m){
     for(auto i = 0; i < m; ++i) {
         do {
             p = random_point(size);
-        }while(a[p.second][p.first]);
-        a[p.second][p.first] = true;
+        }while(a[p.first][p.second]);
+        a[p.first][p.second] = true;
         do {
             p = random_point(size);
-        }while(b[p.second][p.first]);
-        b[p.second][p.first] = true;
+        }while(b[p.first][p.second]);
+        b[p.first][p.second] = true;
     }
     mult(r, a, b);
     /*std::cout << "=================" << std::endl;
@@ -173,11 +173,11 @@ bool test_mult(uint32_t size, uint64_t m){
 
     auto points = k2_r.get_points();
     for(auto i = 0; i < points.size(); ++i) {
-        auto x = points[i].first;
-        auto y = points[i].second;
-        if(!r[y][x]) {
-            std::cout << "Error in mult: (" << x << ", " << y << ")" << std::endl;
-            std::cout << "Expected: " << r[y][x] << std::endl;
+        auto row = points[i].first;
+        auto col = points[i].second;
+        if(!r[row][col]) {
+            std::cout << "Error in mult: (" << row << ", " << col << ")" << std::endl;
+            std::cout << "Expected: " << r[row][col] << std::endl;
             std::cout << "Matrix Expected"  << std::endl;
             print(r);
             matrix_type k2_m(r.size(), std::vector<bool>(r[0].size(), false));
