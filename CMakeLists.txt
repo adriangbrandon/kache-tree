@@ -51,6 +51,7 @@ set(srcs lib/rmM_tree_algorithm.cpp
 include_directories(~/include
         ${CMAKE_HOME_DIRECTORY}/include)
 
+link_directories(~/lib)
 
 #BENCH EXECUTABLES
 add_executable(main ${srcs} src/main.cpp)
