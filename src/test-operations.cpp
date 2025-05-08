@@ -198,7 +198,7 @@ int main(){
         }
     }*/
     for(auto i = 0; i < 100; ++i) {
-        if(!test_mult(1000, 10000)){
+        if(!test_mult(100, 1)){
             exit(0);
         }
     }

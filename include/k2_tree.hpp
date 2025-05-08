@@ -84,35 +84,47 @@ namespace cds {
             }
         }
 
-        void init_construction(size_type &total_size, input_type &adjacency_lists){
+
+        void init_construction(size_type dim){
+            m_dimensions = dim;
+            m_height = (size_type) std::ceil(std::log(m_dimensions)/std::log(k));
+        }
+
+        void init_construction( input_type &adjacency_lists){
             m_dimensions = adjacency_lists.size();
             m_height = (size_type) std::ceil(std::log(m_dimensions)/std::log(k));
-            total_size = (size_type) std::pow(k, m_height);
-            if(adjacency_lists.size() < total_size){
-                adjacency_lists.resize(total_size);
+        }
+
+        void to_zorder(input_type &adjacency_lists, std::vector<size_type> &edges_z_order) {
+            //1. Edges z-order
+            for(size_type y = 0; y < adjacency_lists.size(); ++y){
+                for(size_type x : adjacency_lists[y]){
+                    edges_z_order.push_back(codes::zeta_order::encode(x, y));
+                }
             }
+            //2. Sort edges z-order
+            std::sort(edges_z_order.begin(), edges_z_order.end());
+        }
+
+
+        void to_zorder(std::vector<uint32_t> &coords, std::vector<size_type> &edges_z_order) {
+            //1. Edges z-order
+            for(size_type i = 0; i < coords.size(); i += 2){
+                edges_z_order.push_back(codes::zeta_order::encode(coords[i], coords[i+1]));
+            }
+            //2. Sort edges z-order
+            std::sort(edges_z_order.begin(), edges_z_order.end());
         }
 
         void init_structure(){
             m_bv = bitmap(BITMAP_RESIZE);
         }
 
-        template <class input_type>
-        void construction(const input_type &adjacent_lists, const size_type b){
+        void construction(const std::vector<size_type> &edges_z_order, const size_type b){
 
 
             typedef std::tuple<size_type , size_type, size_type,size_type> t_part_tuple;
 
-            //1. Edges z-order
-            std::vector<size_type> edges_z_order;
-            for(size_type y = 0; y < adjacent_lists.size(); ++y){
-                for(size_type x : adjacent_lists[y]){
-                    edges_z_order.push_back(codes::zeta_order::encode(x, y));
-                }
-            }
-
-            //2. Sort edges z-order
-            std::sort(edges_z_order.begin(), edges_z_order.end());
 
             //4. Init bitmap
             m_bv[0] = 0;
@@ -121,7 +133,7 @@ namespace cds {
             m_bv[3] = 0;
             m_bv[4] = 0;
 
-            size_type bsize = adjacent_lists.size();
+            size_type bsize = 1ULL << m_height;
             std::stack<t_part_tuple> q;
             q.push(t_part_tuple(0, edges_z_order.size()-1, bsize/k , 0));
 
@@ -165,10 +177,21 @@ namespace cds {
 
         //Pre: adjacency_lists have to contain at least one element
         k2_tree(input_type &adjacency_lists, const size_type b) {
+            init_structure();
+            init_construction(adjacency_lists);
+            std::vector<size_type> edges_z_order;
+            to_zorder(adjacency_lists, edges_z_order);
+            construction(edges_z_order, b);
+        }
+
+        //Pre: adjacency_lists have to contain at least one element
+        k2_tree(std::vector<uint32_t> &coords, const size_type dim, const size_type b) {
             size_type h, total_size;
             init_structure();
-            init_construction(total_size, adjacency_lists);
-            construction(adjacency_lists, b);
+            init_construction(dim);
+            std::vector<size_type> edges_z_order;
+            to_zorder(coords, edges_z_order);
+            construction(edges_z_order, b);
         }
 
         k2_tree(bitmap &bv, const size_type dimensions, const size_type b){

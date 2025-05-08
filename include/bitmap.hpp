@@ -69,11 +69,13 @@ namespace cds {
     private:
         uint64_t m_size = 0;
         uint64_t *m_data = nullptr;
+        //TODO: penso que vale a pena implementar o de capacity
 
         void copy(const bitmap &p) {
             m_size = p.m_size;
             m_data = nullptr;
             if(m_size > 0) {
+                //TODO: revisar o de +1
                 size_type allocate_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
                 m_data = (uint64_t*) std::malloc(allocate_bytes);
                 if(std::memcpy(m_data, p.data(), allocate_bytes) == nullptr) {

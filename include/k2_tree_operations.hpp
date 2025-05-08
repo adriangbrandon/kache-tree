@@ -239,7 +239,8 @@ namespace cds {
             bitmap bv (64);
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
-            rec_mult(bv, 10, a, i, b, j);
+            bool ne = rec_mult(bv, 10, a, i, b, j);
+            if(!ne) bv.resize(5);
             r = k2_tree<>(bv, a.dimensions, a.b);
         }
     };
