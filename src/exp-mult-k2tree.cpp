@@ -36,7 +36,7 @@ int main(int argc, char **argv) {
     std::cout << "Mult..." << std::flush;
     sum = 0;
     auto t1 = std::chrono::high_resolution_clock::now();
-    for(uint i = 1; i < 20; ++i){
+    for(uint i = 1; i < 2; ++i){
         cds::op::mult(tmp, m_matrices[i-1], m_matrices[i]);
     }
     auto t2 =  std::chrono::high_resolution_clock::now();

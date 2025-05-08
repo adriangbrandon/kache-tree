@@ -1,3 +1,5 @@
 /cmake-build-asan-debug/
 /cmake-build-debug/
 /cmake-build-release/
+/exp/
+.idea
