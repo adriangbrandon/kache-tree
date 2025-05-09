@@ -88,7 +88,8 @@ namespace cds {
 
         inline size_type size2capacity(size_type size) const {
             //max(1024, 2^\ceil(log_2(size)))
-            return std::max(1024UL, (1UL << (sdsl::bits::hi(size)+1)) << 6);
+            //return std::max(1024UL, (1UL << (sdsl::bits::hi(size)+1)) << 6);
+            return std::max(1024UL, 1UL << (sdsl::bits::hi(size)+1));
         }
 
     public:
@@ -163,12 +164,11 @@ namespace cds {
             return m_data;
         }
 
-        void resize(size_type new_size) {
+        void resize(const size_type new_size) {
             m_size = new_size;
-            if(new_size < m_capacity) return;
-
-           // uint64_t old_size_in_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
-            uint64_t bytes = (((new_size + 63) >> 6)+1) * sizeof(uint64_t);
+            if(m_size < m_capacity) return;
+            m_capacity = size2capacity(m_size);
+            uint64_t bytes = (((m_capacity + 63) >> 6)+1) * sizeof(uint64_t);
             m_data = (uint64_t*) std::realloc(m_data, bytes);
         }
 

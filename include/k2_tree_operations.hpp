@@ -67,9 +67,10 @@ namespace cds {
         }
 
         inline static void check_resize(uint64_t pos, bitmap &bv) {
-            if(pos >= bv.size()) {
-                bv.resize(std::max(64UL, pos));
-            }
+            //if(pos >= bv.size()) {
+            //    bv.resize(std::max(64UL, pos));
+            //}
+            bv.resize(pos);
         }
 
         static void prepare(uint8_t i1, uint8_t j1, uint8_t i2, uint8_t j2,
