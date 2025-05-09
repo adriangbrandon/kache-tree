@@ -165,7 +165,7 @@ namespace cds {
 #if VERBOSE
             std::cout << "A0 * B0 + A1 * B2" << std::endl;
 #endif
-            {
+            //{
                 bitmap part_1, part_2;
                 prepare(0, 0, 1, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
 #if VERBOSE
@@ -173,48 +173,51 @@ namespace cds {
                 std::cout << "Part 2: " << part_2.size() << std::endl;
 #endif
                 sol[0] = combine(part_1, part_2, tgt, p_tgt);
-            }
+            //}
 
             //A0 * B1 + A1 * B3
 #if VERBOSE
             std::cout << "A0 * B1 + A1 * B3" << std::endl;
 #endif
-            {
-                bitmap part_1, part_2;
+            //{
+            //    bitmap part_1, part_2;
+                part_1.clear(); part_2.clear();
                 prepare(0, 1, 1, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
 #if VERBOSE
                 std::cout << "Part 1: " << part_1.size() << std::endl;
                 std::cout << "Part 2: " << part_2.size() << std::endl;
 #endif
                 sol[1] = combine(part_1, part_2, tgt, p_tgt);
-            }
+            //}
 
             //A2 * B0 + A3 * B2
 #if VERBOSE
             std::cout << "A2 * B0 + A3 * B2" << std::endl;
 #endif
-            {
-                bitmap part_1, part_2;
+            //{
+            //    bitmap part_1, part_2;
+                part_1.clear(); part_2.clear();
                 prepare(2, 0, 3, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
 #if VERBOSE
                 std::cout << "Part 1: " << part_1.size() << std::endl;
                 std::cout << "Part 2: " << part_2.size() << std::endl;
 #endif
                 sol[2] = combine(part_1, part_2, tgt, p_tgt);
-            }
+            //}
             //A2 * B1 + A3 * B3
 #if VERBOSE
             std::cout << "A2 * B1 + A3 * B3" << std::endl;
 #endif
-            {
-                bitmap part_1, part_2;
+            //{
+            //    bitmap part_1, part_2;
+                part_1.clear(); part_2.clear();
                 prepare(2, 1, 3, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b);
 #if VERBOSE
                 std::cout << "Part 1: " << part_1.size() << std::endl;
                 std::cout << "Part 2: " << part_2.size() << std::endl;
 #endif
                 sol[3] = combine(part_1, part_2, tgt, p_tgt);
-            }
+            //}
 
             if(p_tgt == gap) return false; //If the tree is empty, we return false
             //if(!sol[0] && !sol[1] && !sol[2] && !sol[3]) return false;
@@ -236,7 +239,7 @@ namespace cds {
 
         //TODO: const k2_tree<> parameters
         static void mult(k2_tree<> &r, k2_tree<> &a, k2_tree<> &b) {
-            bitmap bv (64);
+            bitmap bv (5);
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
             bool ne = rec_mult(bv, 10, a, i, b, j);

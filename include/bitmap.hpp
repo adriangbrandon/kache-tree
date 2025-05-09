@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <sdsl/int_vector.hpp>
 
+
 namespace cds {
 
     //Similar to sdsl implementation of bitvector but without initialization
@@ -69,20 +70,25 @@ namespace cds {
     private:
         uint64_t m_size = 0;
         uint64_t *m_data = nullptr;
-        //TODO: penso que vale a pena implementar o de capacity
+        uint64_t m_capacity = 0; //capacity in bits
 
         void copy(const bitmap &p) {
             m_size = p.m_size;
+            m_capacity = p.m_capacity;
             m_data = nullptr;
-            if(m_size > 0) {
+            if(m_capacity > 0) {
                 //TODO: revisar o de +1
-                size_type allocate_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
+                size_type allocate_bytes = (((m_capacity + 63) >> 6)+1) * sizeof(uint64_t);
                 m_data = (uint64_t*) std::malloc(allocate_bytes);
                 if(std::memcpy(m_data, p.data(), allocate_bytes) == nullptr) {
                     throw std::bad_alloc();
                 }
             }
+        }
 
+        inline size_type size2capacity(size_type size) const {
+            //max(1024, 2^\ceil(log_2(size)))
+            return std::max(1024UL, (1UL << (sdsl::bits::hi(size)+1)) << 6);
         }
 
     public:
@@ -91,17 +97,16 @@ namespace cds {
 
         bitmap(uint64_t size) {
             m_size = size;
-            size_type allocate_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
+            m_capacity = size2capacity(m_size);
+            size_type allocate_bytes = (((m_capacity + 63) >> 6)+1) * sizeof(uint64_t);
             m_data = (uint64_t*) std::malloc(allocate_bytes);
         }
 
         void from_sign(uint8_t sign) {
             m_size = 5;
-            size_type allocate_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
-            if(m_data == nullptr) {
-                m_data = (uint64_t*) std::malloc(allocate_bytes);
-            }else {
-                m_data = (uint64_t*) std::realloc(m_data, allocate_bytes);
+            if(m_capacity < m_size) {
+                m_capacity = size2capacity(m_size);
+                m_data = (uint64_t*) std::realloc(m_data, (((m_capacity + 63) >> 6)+1) * sizeof(uint64_t));
             }
             m_data[0] = sign;
         }
@@ -128,6 +133,24 @@ namespace cds {
             return m_size;
         }
 
+        size_type capacity() const {
+            return m_capacity;
+        }
+
+        void clear() {
+            m_size = 0;
+        }
+
+        void shrink_to_fit() {
+            if(m_size) {
+                m_data = (uint64_t*) std::realloc(m_data, (((m_size + 63) >> 6)+1) * sizeof(uint64_t));
+            }else{
+                std::free(m_data);
+                m_data = nullptr;
+            }
+            m_capacity = ((m_size + 63) >> 6) << 6;
+        }
+
         bool empty() const {
             return m_size == 0;
         }
@@ -141,17 +164,12 @@ namespace cds {
         }
 
         void resize(size_type new_size) {
-            uint64_t old_size_in_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
-            uint64_t new_size_in_bytes = (((new_size + 63) >> 6)+1) * sizeof(uint64_t);
-            bool do_realloc = old_size_in_bytes != new_size_in_bytes;
             m_size = new_size;
-            if (do_realloc) {
-                if(m_data == nullptr) {
-                    m_data = (uint64_t*) std::malloc(new_size_in_bytes);
-                }else {
-                    m_data = (uint64_t*) std::realloc(m_data, new_size_in_bytes);
-                }
-            }
+            if(new_size < m_capacity) return;
+
+           // uint64_t old_size_in_bytes = (((m_size + 63) >> 6)+1) * sizeof(uint64_t);
+            uint64_t bytes = (((new_size + 63) >> 6)+1) * sizeof(uint64_t);
+            m_data = (uint64_t*) std::realloc(m_data, bytes);
         }
 
         //! Copy constructor
@@ -168,6 +186,7 @@ namespace cds {
         bitmap &operator=(bitmap &&p) {
             if (this != &p) {
                 m_size = p.m_size;
+                m_capacity = p.m_capacity;
                 m_data = p.m_data;
                 p.m_size = 0;
                 p.m_data = nullptr;
@@ -260,6 +279,7 @@ namespace cds {
         void load(std::istream& in)
         {
             sdsl::read_member(m_size, in);
+            m_capacity = ((m_size + 63) >> 6) << 6;
             m_data = (uint64_t*) std::malloc((((m_size + 63) >> 6)+1) * sizeof(uint64_t));
             in.read((char*) m_data, ((m_size+63)/64)*sizeof(uint64_t));
         }

@@ -31,7 +31,7 @@ int main(int argc, char **argv) {
             std::string file_path = pairs_dir + "/" + file;
             std::cout << "[" << file_path << "]" << std::endl;
             util::file::read_from_file(file_path, coords);
-            cds::k2_tree<> k2tree(coords, (1 << logside),  8);
+            cds::k2_tree<> k2tree(coords, (1 << logside),  100);
             sdsl::store_to_file(k2tree, matrices_dir + "/" + util::file::remove_extension(file) + ".kache");
         }
         return 0;
