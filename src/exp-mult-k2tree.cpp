@@ -62,7 +62,7 @@ int main(int argc, char **argv) {
         sdsl::load_from_file(m_matrices[i], file);
         space += sdsl::size_in_bytes(m_matrices[i]);
     }
-
+    std::cout << " done. [" << space << " B]" << std::endl;
 
     cds::k2_tree<> tmp;
     uint64_t sum = 0;
@@ -99,7 +99,7 @@ int main(int argc, char **argv) {
     }
     auto t2 =  std::chrono::high_resolution_clock::now();
     auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(t2-t1).count();
-    std::cerr << ns / (double) (19*NANO_TO_MILLI) << std::endl;
+    std::cerr << space << ";" << ns / (double) (19*NANO_TO_MILLI) << std::endl;
     std::cout << " done. [" << sum << "]" << std::endl;
 
 
