@@ -1,6 +1,6 @@
 #include <iostream>
-#include <rmM_tree_algorithm.hpp>
-#include <rmM_tree.hpp>
+#include <rmM_tree_algorithm_lite.hpp>
+#include <rmM_tree_lite.hpp>
 
 int main() {
 
@@ -77,7 +77,7 @@ int main() {
     r = cds::bwdblock(bv, 5, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
-    cds::rmM_tree m_rm_m_tree(&bv, 4);
+    cds::rmM_tree_lite m_rm_m_tree(&bv, 4);
     m_rm_m_tree.print();
 
     std::cout << m_rm_m_tree.fwdsearch(5, -1, 3) << std::endl;
