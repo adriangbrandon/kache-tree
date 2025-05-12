@@ -78,8 +78,8 @@ int main(int argc, char **argv) {
         std::cout << "Matrix " << (i) << " [" << b.size() << "]" << std::endl;
         print_points(b);*/
         cds::op::mult(tmp, m_matrices[i-1], m_matrices[i]);
-        /*auto v = tmp.get_points();
-        std::cout << v.size() << std::endl;*/
+        auto v = tmp.get_points();
+        std::cout << v.size() << std::endl;
         /*std::cout << "Matrix TMP" << std::endl;
         print_points(v);
         matrix_type r(1024, std::vector<bool>(1024, false));
@@ -95,7 +95,7 @@ int main(int argc, char **argv) {
                 std::cout << "OK: (" << v[j].first << ", " << v[j].second << ")" << std::endl;
             }
         }*/
-        //sum += v.size();
+        sum += tmp.get_elems();
     }
     auto t2 =  std::chrono::high_resolution_clock::now();
     auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(t2-t1).count();

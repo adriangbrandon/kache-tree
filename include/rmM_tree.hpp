@@ -4,8 +4,10 @@
 
 #ifndef RMM_TREE_HPP
 #define RMM_TREE_HPP
+
 #include <cstdint>
 #include <rmM_tree_algorithm.hpp>
+#include <tables.hpp>
 
 
 namespace cds {
@@ -28,6 +30,8 @@ namespace cds {
         size_type m_b; //size of block in number of LOUDS nodes
         size_type m_r; //r leaves and r-1 internal nodes of the rmM-tree
         size_type m_h; //height of the rmM-tree
+
+        size_type m_elems; //number of ones in the leaves.
 
 
         //Given a leaf number k [0..r-1], computes the position of the leaf in the rmM-tree
@@ -85,6 +89,7 @@ namespace cds {
                 m_tree[i].m = excess::data.table[louds].m;
                 m_tree[i].M = excess::data.table[louds].M;
                 m_tree[i].n = excess::data.table[louds].n;
+                m_elems += excess::data.table[louds].elems;
             }else {
                 if (m_tree[i].e + excess::data.table[louds].m < m_tree[i].m) {
                     m_tree[i].m = m_tree[i].e + excess::data.table[louds].m;
@@ -96,6 +101,7 @@ namespace cds {
                     m_tree[i].M = m_tree[i].e + excess::data.table[louds].M;
                 }
                 m_tree[i].e = m_tree[i].e + excess::data.table[louds].e;
+                m_elems += excess::data.table[louds].elems;
             }
         }
         void update_internal(size_type i) {
@@ -123,6 +129,7 @@ namespace cds {
             m_n = m_ptr_bv_louds->size()/excess::node_length;
             m_r = (m_n + m_b - 1) / m_b; //ceil of n/b
             m_h =  std::ceil(std::log2(m_r));
+            m_elems = 0;
 
             //2. Allocate the tree
             m_tree.resize(2*m_r);
@@ -187,6 +194,7 @@ namespace cds {
             m_b = other.m_b;
             m_r = other.m_r;
             m_h = other.m_h;
+            m_elems = other.m_elems;
         }
 
 
@@ -221,6 +229,7 @@ namespace cds {
                 m_b = other.m_b;
                 m_r = other.m_r;
                 m_h = other.m_h;
+                m_elems = other.m_elems;
             }
             return *this;
         }
@@ -232,6 +241,7 @@ namespace cds {
             std::swap(m_b, other.m_b);
             std::swap(m_r, other.m_r);
             std::swap(m_h, other.m_h);
+            std::swap(m_elems, other.m_elems);
         }
 
         void set_vector(const bitmap* bp) {
@@ -337,6 +347,7 @@ namespace cds {
             written_bytes += sdsl::write_member(m_b, out, child, "b");
             written_bytes += sdsl::write_member(m_r, out, child, "r");
             written_bytes += sdsl::write_member(m_h, out, child, "h");
+            written_bytes += sdsl::write_member(m_elems, out, child, "elems");
             written_bytes += sdsl::serialize_vector(m_tree, out, child, "tree");
             return written_bytes;
         }
@@ -346,11 +357,16 @@ namespace cds {
             sdsl::read_member(m_b, in);
             sdsl::read_member(m_r, in);
             sdsl::read_member(m_h, in);
+            sdsl::read_member(m_elems, in);
             m_tree.resize(2*m_r);
             sdsl::load_vector(m_tree, in);
             m_ptr_bv_louds = v;
         };
 
+        //returns the number of points in the louds of the leaves of the tree
+        size_type get_elems() {
+            return m_elems;
+        }
     };
 
 }

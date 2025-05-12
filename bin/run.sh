@@ -7,3 +7,5 @@ do
   ./dfs-kdtree/build/exp-mult-k2tree kache-$b/uniform.1000 2>> result-$b.txt
   ./dfs-kdtree/build/exp-mult-k2tree kache-$b/uniform.100 2>> result-$b.txt
 done
+
+./dfs-kdtree/build/exp-mult-k2tree kache-128/uniform.100000 2>> result-128.txt

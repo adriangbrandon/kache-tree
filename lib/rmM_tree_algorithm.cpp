@@ -2,11 +2,12 @@
 // Created by adrian on 16/4/25.
 //
 
+#include <tables.hpp>
 #include <rmM_tree_algorithm.hpp>
 
 namespace cds {
-    excess::impl excess::data;
 
+    excess::impl excess::data;
     /**
      * @param bv Bitvector with LOUDS signatures
      * @param i Index of the LOUDS signature in the bitvector.
@@ -106,7 +107,7 @@ namespace cds {
         int64_t d_i = 0;
         if(first) {
             louds = sdsl::bits::read_int(word, off, excess::node_length);
-            auto m = std::min(1, -excess::data.table[louds].e+1);
+            auto m = std::min(1, - excess::data.table[louds].e+1);
             if(m <= d) {
                 //If the excess is in the range, we can return the result
                 result.d = d;

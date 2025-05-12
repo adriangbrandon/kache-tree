@@ -13,13 +13,14 @@
 
 namespace cds {
 
-    struct excess {
+    /*struct excess {
 
         typedef struct {
             int8_t e;
             int8_t m;
             int8_t M;
             uint8_t n;
+            uint8_t elems;
         } excess_info;
         static constexpr uint16_t size = 1ULL<<15;
         static constexpr uint8_t  max_nodes = 3;
@@ -40,7 +41,7 @@ namespace cds {
             impl() {
                 //Just with one node
                 int8_t e, m, M;
-                uint8_t n;
+                uint8_t n, elems;
                 for (uint16_t i = 1; i < 32; ++i) {
                     if (i & 0x1) {
                         //Leaf
@@ -49,6 +50,7 @@ namespace cds {
                         m = -1;
                         M = ones;
                         n = 1;
+                        elems = ones;
                     } else {
                         //Internal node
                         uint8_t ones = sdsl::bits::cnt(i);
@@ -56,11 +58,13 @@ namespace cds {
                         m = (ones > 0) ? 1 : 0;
                         M = ones;
                         n = (ones == 2) ? 2 : 1;
+                        elems = ones;
                     }
                     table[i].e = e;
                     table[i].m = m;
                     table[i].M = M;
                     table[i].n = n;
+                    table[i].elems = elems;
                 };
 
                 uint16_t sign;
@@ -69,6 +73,7 @@ namespace cds {
                         sign = (i << 5) | j;
                         table[sign].e = table[i].e + table[j].e;
                         table[sign].M = std::max((int8_t) (table[i].M + table[j].e), table[j].M);
+                        table[sign].elems = table[i].elems + table[j].elems;
                         int8_t min_i = table[i].m + table[j].e;
                         int8_t min_j = table[j].m;
                         if (min_i == min_j) {
@@ -92,6 +97,7 @@ namespace cds {
                             sign = ((sign_1 << 5) | k);
                             table[sign].e = table[sign_1].e + table[k].e;
                             table[sign].M = std::max((int8_t) (table[sign_1].M + table[k].e), table[k].M);
+                            table[sign].elems = table[sign_1].elems + table[k].elems;
                             int8_t min_i = table[sign_1].m + table[k].e;
                             int8_t min_j = table[k].m;
                             if (min_i == min_j) {
@@ -109,7 +115,7 @@ namespace cds {
                 };
             }
         } data;
-    };
+    };*/
 
     typedef struct {
         int64_t d;

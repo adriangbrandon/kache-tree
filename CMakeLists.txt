@@ -43,9 +43,10 @@ else()
     message(STATUS "CPU does NOT support SSE4.2")
 endif()
 
-set(srcs lib/rmM_tree_algorithm.cpp
+set(srcs #lib/rmM_tree_algorithm.cpp
+         lib/rmM_tree_algorithm_lite.cpp
          # include/rmM_tree_algorithm.hpp
-         include/k2_tree_operations.hpp
+         #include/k2_tree_operations.hpp
 )
 
 include_directories(~/include
@@ -74,6 +75,9 @@ target_link_libraries(build-k2tree sdsl divsufsort divsufsort64)
 
 add_executable(exp-mult-k2tree ${srcs} src/exp-mult-k2tree.cpp)
 target_link_libraries(exp-mult-k2tree sdsl divsufsort divsufsort64)
+
+add_executable(exp-sum-k2tree ${srcs} src/exp-sum-k2tree.cpp)
+target_link_libraries(exp-sum-k2tree sdsl divsufsort divsufsort64)
 
 add_executable(read_pairs ${srcs} src/read_pairs.cpp)
 target_link_libraries(read_pairs sdsl divsufsort divsufsort64)

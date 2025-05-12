@@ -44,18 +44,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <util.hpp>
 #include <stack>
 #include <rmM_tree.hpp>
+#include <rmM_tree_lite.hpp>
 
 
 namespace cds {
 
-    //TODO: quitar esto de template
-    template <class input_t = std::vector<std::vector<int64_t>>>
+    template <class rmM_tree_t = rmM_tree_lite>
     class k2_tree {
     public:
 
         typedef int64_t value_type;
         typedef uint64_t size_type;
-        typedef input_t input_type;
+        typedef  std::vector<std::vector<int64_t>> input_type;
+        typedef rmM_tree_t rmM_tree_type;
 
         const static size_type node_length = 5;
         const static size_type k = 2;
@@ -67,7 +68,7 @@ namespace cds {
         size_type m_height;
         bitmap m_bv;
         size_type m_b;
-        rmM_tree m_rmM_tree;
+        rmM_tree_type m_rmM_tree;
 
         void copy(const k2_tree &p){
             m_height = p.m_height;
@@ -161,7 +162,7 @@ namespace cds {
             }
             m_bv.resize(t);
             m_b = b;
-            m_rmM_tree = rmM_tree(&m_bv, b);
+            m_rmM_tree = rmM_tree_type(&m_bv, b);
             //print();
 
         }
@@ -200,7 +201,7 @@ namespace cds {
             m_height = (size_type) std::ceil(std::log(m_dimensions)/std::log(k));
             m_bv = std::move(bv);
             m_b = b;
-            m_rmM_tree = rmM_tree(&m_bv, b);
+            m_rmM_tree = rmM_tree_type(&m_bv, b);
         }
 
         //! Copy constructor
@@ -216,10 +217,10 @@ namespace cds {
         //! Assignment move operation
         k2_tree &operator=(k2_tree &&p) {
             if (this != &p) {
-                m_height = std::move(p.m_height);
-                m_dimensions = std::move(p.m_dimensions);
+                m_height = p.m_height;
+                m_dimensions = p.m_dimensions;
                 m_bv = std::move(p.m_bv);
-                m_b = std::move(p.m_b);
+                m_b = p.m_b;
                 m_rmM_tree = std::move(p.m_rmM_tree);
                 m_rmM_tree.set_vector(&m_bv);
             }
@@ -350,6 +351,9 @@ namespace cds {
             m_rmM_tree.load(in, &m_bv);
         }
 
+        inline uint64_t get_elems() {
+            return m_rmM_tree.get_elems();
+        }
 
     };
 }
