@@ -71,6 +71,7 @@ namespace cds {
         rmM_tree_type m_rmM_tree;
 
         void copy(const k2_tree &p){
+            std::cout << "copy" << std::endl;
             m_height = p.m_height;
             m_dimensions = p.m_dimensions;
             m_bv = p.m_bv;
@@ -260,7 +261,7 @@ namespace cds {
             return (louds & 0x1);
         }
 
-         inline size_type children(uint8_t louds) {
+         inline size_type children(uint8_t louds) const {
             //if(is_last_internal(louds)) return 4;
             return sdsl::bits::cnt(louds) - is_last_internal(louds);
         }
@@ -270,7 +271,7 @@ namespace cds {
             return (v % 5);
         }
 
-        size_type child(uint8_t louds, size_type v, uint8_t t, uint8_t c) {
+        size_type child(uint8_t louds, size_type v, uint8_t t, uint8_t c) const {
             if(is_last_internal(louds)) return v + sdsl::bits::sel(louds, t+1);
             if(t == 1) return v + node_length;
             return m_rmM_tree.fwdsearch(v, -1, c-(t-1)) + node_length;
@@ -281,7 +282,7 @@ namespace cds {
             return m_rmM_tree.bwdsearch(v-node_length, 0, true);
         }
 
-        std::pair<size_type, size_type> range_leaves(uint8_t louds, size_type v) {
+        std::pair<size_type, size_type> range_leaves(uint8_t louds, size_type v) const  {
             if (is_last_internal(louds)) return {v, v+node_length-1};
             //delta=0 to consider all the open parenthesis
             auto l = m_rmM_tree.fwdsearch(v, -1, 0);

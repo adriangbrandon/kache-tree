@@ -77,7 +77,6 @@ namespace cds {
             m_capacity = p.m_capacity;
             m_data = nullptr;
             if(m_capacity > 0) {
-                //TODO: revisar o de +1
                 size_type allocate_bytes = (((m_capacity + 63) >> 6)+1) * sizeof(uint64_t);
                 m_data = (uint64_t*) std::malloc(allocate_bytes);
                 if(std::memcpy(m_data, p.data(), allocate_bytes) == nullptr) {
@@ -89,7 +88,7 @@ namespace cds {
         inline size_type size2capacity(size_type size) const {
             //max(1024, 2^\ceil(log_2(size)))
             //return std::max(1024UL, (1UL << (sdsl::bits::hi(size)+1)) << 6);
-            return std::max(1024UL, 1UL << (sdsl::bits::hi(size)+1));
+            return std::max(128UL, 1UL << (sdsl::bits::hi(size)+1));
         }
 
     public:
@@ -189,6 +188,7 @@ namespace cds {
                 m_capacity = p.m_capacity;
                 m_data = p.m_data;
                 p.m_size = 0;
+                p.m_capacity = 0;
                 p.m_data = nullptr;
             }
             return *this;
@@ -243,7 +243,7 @@ namespace cds {
                 ptgt += (64-off_src);
             }
             off_tgt = ptgt & 0x3F; off_src = 0;
-            while(ptgt + 63 <= last) { //copy full words from the source
+            /*while(ptgt + 63 <= last) { //copy full words from the source
                 //std::cout << "ptgt: " << ptgt << " last:" << last << std::endl;
                 *word_tgt++ = (*word_tgt & sdsl::bits::lo_set[off_tgt]) | (*word_src << off_tgt);
                 *word_tgt = *word_src >> (64 - off_tgt);
@@ -255,6 +255,13 @@ namespace cds {
                 uint64_t x = (*word_src & sdsl::bits::lo_set[l]);
                 //using the sdsl implementation to check if we need to move to the next word
                 sdsl::bits::write_int(word_tgt, x, off_tgt,l);
+            }*/
+            while(ptgt <= last) { //copy full words from the source
+                //std::cout << "ptgt: " << ptgt << " last:" << last << std::endl;
+                *word_tgt++ = (*word_tgt & sdsl::bits::lo_set[off_tgt]) | (*word_src << off_tgt);
+                *word_tgt = *word_src >> (64 - off_tgt);
+                ptgt += 64;
+                ++word_src;
             }
         }
 
