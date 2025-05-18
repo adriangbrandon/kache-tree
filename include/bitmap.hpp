@@ -88,7 +88,7 @@ namespace cds {
         inline size_type size2capacity(size_type size) const {
             //max(1024, 2^\ceil(log_2(size)))
             //return std::max(1024UL, (1UL << (sdsl::bits::hi(size)+1)) << 6);
-            return std::max(128UL, 1UL << (sdsl::bits::hi(size)+1));
+            return std::max(256UL, 1UL << (sdsl::bits::hi(size)+1));
         }
 
     public:
@@ -164,11 +164,13 @@ namespace cds {
         }
 
         void resize(const size_type new_size) {
+            //std::cout << "resize: " << new_size << " capacity: " << m_capacity << std::endl;
             m_size = new_size;
-            if(m_size < m_capacity) return;
+            if(m_size <= m_capacity) return;
             m_capacity = size2capacity(m_size);
             uint64_t bytes = (((m_capacity + 63) >> 6)+1) * sizeof(uint64_t);
             m_data = (uint64_t*) std::realloc(m_data, bytes);
+            //std::cout << "done resize" << std::endl;
         }
 
         //! Copy constructor
@@ -256,7 +258,7 @@ namespace cds {
                 //using the sdsl implementation to check if we need to move to the next word
                 sdsl::bits::write_int(word_tgt, x, off_tgt,l);
             }*/
-            while(ptgt <= last) { //copy full words from the source
+           while(ptgt <= last) { //copy full words from the source
                 //std::cout << "ptgt: " << ptgt << " last:" << last << std::endl;
                 *word_tgt++ = (*word_tgt & sdsl::bits::lo_set[off_tgt]) | (*word_src << off_tgt);
                 *word_tgt = *word_src >> (64 - off_tgt);

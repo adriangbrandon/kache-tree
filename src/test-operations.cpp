@@ -28,7 +28,7 @@ void print(matrix_type &m) {
     }
 }
 
-void mult(matrix_type &r, matrix_type &a, matrix_type &b){
+uint mult(matrix_type &r, matrix_type &a, matrix_type &b){
     auto n = a.size();
     auto m = a[0].size();
     auto p = b[0].size();
@@ -44,6 +44,13 @@ void mult(matrix_type &r, matrix_type &a, matrix_type &b){
             }
         }
     }
+    uint points = 0;
+    for(auto i = 0; i < n; ++i) {
+        for(auto j = 0; j < p; ++j) {
+            if (r[i][j]) ++points;
+        }
+    }
+    return points;
 }
 
 
@@ -140,7 +147,7 @@ bool test_mult(uint32_t size, uint64_t m){
         }while(b[p.first][p.second]);
         b[p.first][p.second] = true;
     }
-    mult(r, a, b);
+    uint ps = mult(r, a, b);
     /*std::cout << "=================" << std::endl;
     print(a);
     std::cout << "=================" << std::endl;
@@ -168,10 +175,20 @@ bool test_mult(uint32_t size, uint64_t m){
     cds::k2_tree<> k2_b(lb, 8);
     cds::k2_tree<> k2_r;
     //k2_a.print(); k2_b.print();
-    cds::op::mult(k2_r, k2_a, k2_b);
-    //k2_r.print();
+    cds::op::mult2(k2_r, k2_a, k2_b);
+    //k2_r.print()
 
     auto points = k2_r.get_points();
+    if (ps != points.size()) {
+        std::cout << "Error in mult: expected " << ps << " points, got " << points.size() << std::endl;
+        std::cout << "Matrix Expected"  << std::endl;
+        print(r);
+        matrix_type k2_m(r.size(), std::vector<bool>(r[0].size(), false));
+        points2matrix(points, k2_m);
+        std::cout << "Matrix Obtained" << std::endl;
+        print(k2_m);
+        return false;
+    }
     for(auto i = 0; i < points.size(); ++i) {
         auto row = points[i].first;
         auto col = points[i].second;
@@ -197,8 +214,8 @@ int main(){
             exit(0);
         }
     }*/
-    for(auto i = 0; i < 100; ++i) {
-        if(!test_mult(100, 1)){
+    for(auto i = 0; i < 1000; ++i) {
+        if(!test_mult(32, 12)){
             exit(0);
         }
     }

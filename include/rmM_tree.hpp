@@ -122,7 +122,7 @@ namespace cds {
         }
 
         void build(const bitmap* bv_louds, size_type b) {
-
+            if (bv_louds->empty()) return;
             //1. Init varaibles
             m_ptr_bv_louds = bv_louds;
             m_b = b;
@@ -203,6 +203,10 @@ namespace cds {
         rmM_tree() = default;
 
         rmM_tree(const bitmap* bv_louds, size_type b) {
+            build(bv_louds, b);
+        }
+
+        void rebuild(const bitmap* bv_louds, size_type b) {
             build(bv_louds, b);
         }
 

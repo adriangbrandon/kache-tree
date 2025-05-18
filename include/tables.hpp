@@ -8,9 +8,12 @@
 #include <algorithm>
 #include <cstdint>
 #include <sdsl/bits.hpp>
+#include <vector>
 
 namespace cds {
 
+    static std::vector<uint8_t> mult_col = {6, 24, 6, 24};
+    static std::vector<uint8_t> mult_row = {10, 10, 20, 20};
     struct excess {
 
         typedef struct {

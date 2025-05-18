@@ -6,6 +6,7 @@
 #define K2_TREE_OPERATIONS_HPP
 
 #include <bitmap.hpp>
+#include <array.hpp>
 #include <k2_tree.hpp>
 #include <rmM_tree_algorithm.hpp>
 
@@ -38,20 +39,22 @@ namespace cds {
             p_src = e_src;
         }
 
-        static void rec_sum(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+
+        static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask;
             sign_a = read_louds(a, p_a);
             sign_b = read_louds(b, p_b);
             sign = sign_a | sign_b;
             add_sign(tgt, p_tgt, sign);
             //Update to the next signature
+            uint64_t l = p_tgt;
             p_a += 5; p_b += 5; p_tgt += 5;
             if(!(sign & 0x1)) { //If the node is not the last internal node
                 for (uint8_t c = 1; c <= 4; ++c) { //Check each possible child
                     mask = (1 << c);
                     if (sign & mask) {
                         if ((sign_a & mask) && (sign_b & mask)) { //Both signatures have the bit active
-                            rec_sum(tgt, p_tgt, a, p_a, b, p_b);
+                            rec_merge(tgt, p_tgt, a, p_a, b, p_b);
                         } else if (sign_a & mask) { //Only a has the bit active
                             copy_subtree(tgt, p_tgt, a, p_a);
                         } else { //Only b has the bit active
@@ -60,7 +63,11 @@ namespace cds {
                     }
                 }
             }
+            l = p_tgt - l; //number of bits copied
         }
+
+
+
 
         static void rec_msum(bitmap &tgt, uint64_t &p_tgt, const k2_tree<> &a, uint64_t &p_a, const k2_tree<> &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask;
@@ -128,6 +135,8 @@ namespace cds {
             }
         };
 
+
+
         static void prepare_old(uint8_t i1, uint8_t j1, uint8_t i2, uint8_t j2,
                             const uint8_t sign_a, const uint8_t sign_b,
                             bitmap &part_1, bitmap &part_2,
@@ -158,6 +167,291 @@ namespace cds {
             }
         };
 
+        struct partition {
+            bitmap bv;
+            array<uint> children;
+
+        };
+
+        static void prepare2(uint64_t c_a1, uint64_t c_b1, uint64_t c_a2, uint64_t c_b2,
+                            partition &part_1, partition &part_2,
+                            const k2_tree<> &a,
+                            const k2_tree<> &b) {
+
+            if(c_a1 && c_b1) {
+#if VERBOSE
+                /*std::cout << "p_b: " << p_b << " p_a: " << p_a << std::endl;
+                std::cout << "i1:" << (uint64_t) i1 << " j1:" << (uint64_t) j1 << std::endl;
+                std::cout << "ith i1: " << (uint64_t) util::louds::get_ith(sign_a, i1) << std::endl;
+                std::cout << "ith j1: " << (uint64_t) util::louds::get_ith(sign_b, j1) << std::endl;*/
+#endif
+                rec_mult2(part_1, 5, a, c_a1, b, c_b1);
+            }
+            if(c_a2 && c_b2) {
+#if VERBOSE
+                /* std::cout << "p_b: " << p_b << " p_a: " << p_a << std::endl;
+                 std::cout << "i2:" << (uint64_t) i2 << " j2:" << (uint64_t) j2 << std::endl;
+                 std::cout << "ith i2: " << (uint64_t) util::louds::get_ith(sign_a, i2) << std::endl;
+                 std::cout << "ith j2: " <<(uint64_t) util::louds::get_ith(sign_b, j2) << std::endl;*/
+#endif
+                rec_mult2(part_2, 5, a, c_a2, b, c_b2);
+            }
+        };
+
+        static void copy_subtree2(partition &tgt, uint64_t &p_tgt, const partition &src, uint64_t &p_src) {
+            auto i = p_src / 5; //position of the node
+            auto length = 5 + src.children[i] * 5;
+            tgt.bv.copy_bits(p_tgt, src.bv, p_src, length);
+            tgt.children.push_back(src.children, i, src.children[i]+1);
+            /*tgt.children.push_back(src.children[i]);
+            for(uint j = 0; j < src.children[i]; ++j) {
+                tgt.children.push_back(src.children[i+1+j]);
+            }*/
+            //std::move(src.children.begin()+i, src.children.begin()+i+src.children[i], tgt.children.end());
+            /*for(uint64_t i = p_src; i < e_src; ++i) {
+                std::cout << (src[i] ? "1" : "0");
+            }
+            std::cout << std::endl;
+            std::cout << "total_bits=" << e_src-p_src << std::endl;*/
+            p_tgt += length;
+            p_src += length;
+        }
+
+        static void copy_partition(const partition &src, partition &tgt, uint64_t &p_tgt) {
+            tgt.bv.resize(p_tgt + src.bv.size());
+            tgt.bv.copy_bits(p_tgt, src.bv, 0, src.bv.size());
+            tgt.children.push_back(src.children, 0, src.children.size());
+            p_tgt += src.bv.size();
+            //TODO improve this
+            /*for(uint64_t i = 0; i < src.children.size(); ++i) {
+                tgt.children.push_back(src.children[i]);
+            }*/
+        }
+
+        static uint rec_merge2(partition &tgt, uint64_t &p_tgt, const partition &a, uint64_t &p_a, const partition &b, uint64_t &p_b) {
+            uint8_t sign_a, sign_b, sign, mask;
+            sign_a = read_louds(a.bv, p_a);
+            sign_b = read_louds(b.bv, p_b);
+            sign = sign_a | sign_b;
+            add_sign(tgt.bv, p_tgt, sign);
+            tgt.children.push_back(0);
+            uint64_t node_info = tgt.children.size()-1;
+            //std::cout << "Pos: " << tgt.children.size()-1  << "P_tgt: " << p_tgt << std::endl;
+            //Update to the next signature
+            p_a += 5;
+            p_b += 5;
+            p_tgt += 5;
+            uint64_t l = p_tgt;
+            if(!(sign & 0x1)) { //If the node is not the last internal node
+                for (uint8_t c = 1; c <= 4; ++c) { //Check each possible child
+                    mask = (1 << c);
+                    if (sign & mask) {
+                        if ((sign_a & mask) && (sign_b & mask)) { //Both signatures have the bit active
+                            rec_merge2(tgt, p_tgt, a, p_a, b, p_b);
+                        } else if (sign_a & mask) { //Only a has the bit active
+                            copy_subtree2(tgt, p_tgt, a, p_a);
+                        } else { //Only b has the bit active
+                            copy_subtree2(tgt, p_tgt, b, p_b);
+                        }
+                    }
+                }
+            }
+            l = p_tgt - l; //number of bits
+            tgt.children[node_info] = l/5; //number of children
+            return l/5;
+        }
+
+
+        static uint combine2(const partition &part_1, const partition &part_2,
+                             partition &tgt, uint64_t &p_tgt) {
+
+            if (part_1.bv.empty() && part_2.bv.empty()) return 0;
+
+            uint64_t p_1 = 0, p_2 = 0;
+            if (part_2.bv.empty()) {
+                copy_partition(part_1, tgt, p_tgt);
+                return part_1.children[0]+1;
+            }
+            if (part_1.bv.empty()) {
+                copy_partition(part_2, tgt, p_tgt);
+                return part_2.children[0]+1;
+            }
+            check_resize(p_tgt + part_1.bv.size() + part_2.bv.size(), tgt.bv);
+            auto n = rec_merge2(tgt, p_tgt, part_1, p_1, part_2, p_2);
+            //p_tgt += part_1.size() + part_2.size();
+            tgt.bv.resize(p_tgt);
+            return n+1;
+        }
+
+        static bool rec_mult2(partition &tgt, uint64_t gap, const k2_tree<> &a, uint64_t &p_a, const k2_tree<> &b, uint64_t &p_b) {
+            uint8_t sign_a, sign_b, sign, mask;
+            sign_a = read_louds(a.bv, p_a);
+            sign_b = read_louds(b.bv, p_b);
+#if VERBOSE
+            std::cout << "In A: Position= " <<  p_a << " Sign=" << (uint64_t) sign_a << std::endl;
+            std::cout << "In B: Position= " <<  p_b << " Sign=" << (uint64_t) sign_b << std::endl;
+#endif
+
+            if(sign_a & 0x1) {
+                sign = (((get_value(sign_a, 0) & get_value(sign_b, 0)) | (get_value(sign_a,1) & get_value(sign_b, 2))) << 1) +
+                (((get_value(sign_a, 0) & get_value(sign_b,1)) | (get_value(sign_a, 1) & get_value(sign_b, 3))) << 2) +
+                (((get_value(sign_a, 2) & get_value(sign_b, 0)) | (get_value(sign_a, 3) & get_value(sign_b, 2))) << 3) +
+                (((get_value(sign_a, 2) & get_value(sign_b, 1)) | (get_value(sign_a, 3) & get_value(sign_b, 3))) << 4);
+                if(sign > 0) {
+                    ++sign; //add the 1bit of the last interanal node
+                    tgt.bv.from_sign(sign);
+                    tgt.children.push_back(0);
+#if VERBOSE
+                    std::cout << "Sign in last internal node: " << (uint64_t) sign << std::endl;
+#endif
+                    return true;
+                }
+#if VERBOSE
+                std::cout << "No solution in last internal node" << std::endl;
+#endif
+                return false;
+            }
+
+
+            uint sol[4];
+            uint64_t p_tgt = gap; //reserve the first 5 bits for the signature of the root
+
+            uint64_t c_a[4], c_b[4];
+            uint64_t n_a = a.children(sign_a);
+            uint64_t n_b = b.children(sign_b);
+
+            //avoid some child calls
+            //A0 * B0 + A1 * B2
+            //A0 * B1 + A1 * B3
+            //A2 * B0 + A3 * B2
+            //A2 * B1 + A3 * B3
+            uint8_t t = 1;
+            for (uint8_t i = 1; i <= 4; ++i) {
+                c_a[i-1] = 0;
+                if (sign_a & (0x1 << i)) {
+                    if (sign_b & mult_col[i-1]) {
+                        c_a[i-1] = a.child(sign_a, p_a, t, n_a);
+                    }
+                    ++t;
+                }else {
+                    c_a[i-1] = 0;
+                }
+            }
+            t = 1;
+            for (uint8_t i = 1; i <= 4; ++i) {
+                if (sign_b & (0x1 << i)) {
+                    if (sign_a & mult_row[i-1]) {
+                        c_b[i-1] = b.child(sign_b, p_b, t, n_b);
+                    }
+                    ++t;
+                }else {
+                    c_b[i-1] = 0;
+                }
+            }
+
+
+            /*for (uint8_t i = 1; i <= 4; ++i) {
+                if (sign_a & (0x1 << i)){
+                    c_a[i-1] = a.child(sign_a, p_a, t++, n_a);
+                } else {
+                    c_a[i-1] = 0;
+                }
+            }
+            t = 1;
+            //A0 * B0 + A1 * B2
+            //A0 * B1 + A1 * B3
+            //A2 * B0 + A3 * B2
+            //A2 * B1 + A3 * B3
+            for (uint8_t i = 1; i <= 4; ++i) {
+                if (sign_b & (0x1 << i)){
+                    c_b[i-1] = b.child(sign_b, p_b, t++, n_b);
+                } else {
+                    c_b[i-1] = 0;
+                }
+            }*/
+
+            tgt.children.push_back(0); //first element
+            uint children = 0;
+            //A0 * B0 + A1 * B2
+#if VERBOSE
+            std::cout << "A0 * B0 + A1 * B2" << std::endl;
+#endif
+            //{
+                partition part_1, part_2;
+                prepare2(c_a[0], c_b[0], c_a[1], c_b[2], part_1, part_2, a, b);
+                //prepare_old(0, 0, 1, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b, aux);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[0] = combine2(part_1, part_2, tgt, p_tgt);
+                children += sol[0];
+            //}
+
+            //A0 * B1 + A1 * B3
+#if VERBOSE
+            std::cout << "A0 * B1 + A1 * B3" << std::endl;
+#endif
+            //{
+            //    bitmap part_1, part_2;
+                part_1.bv.clear(); part_2.bv.clear();
+                part_1.children.clear(); part_2.children.clear();
+                prepare2(c_a[0], c_b[1], c_a[1], c_b[3], part_1, part_2, a, b);
+                //prepare_old(0, 1, 1, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b, aux);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[1] = combine2(part_1, part_2, tgt, p_tgt);
+                children += sol[1];
+            //}
+
+            //A2 * B0 + A3 * B2
+#if VERBOSE
+            std::cout << "A2 * B0 + A3 * B2" << std::endl;
+#endif
+            //{
+            //    bitmap part_1, part_2;
+                part_1.bv.clear(); part_2.bv.clear();
+                part_1.children.clear(); part_2.children.clear();
+                prepare2(c_a[2], c_b[0], c_a[3], c_b[2], part_1, part_2, a, b);
+                //prepare_old(2, 0, 3, 2, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b, aux);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[2] = combine2(part_1, part_2, tgt, p_tgt);
+                children += sol[2];
+            //}
+            //A2 * B1 + A3 * B3
+#if VERBOSE
+            std::cout << "A2 * B1 + A3 * B3" << std::endl;
+#endif
+            //{
+            //    bitmap part_1, part_2;
+                part_1.bv.clear(); part_2.bv.clear();
+                part_1.children.clear(); part_2.children.clear();
+                prepare2(c_a[2], c_b[1], c_a[3], c_b[3], part_1, part_2, a, b);
+                //prepare_old(2, 1, 3, 3, sign_a, sign_b, part_1, part_2, a, p_a, b, p_b, aux);
+#if VERBOSE
+                std::cout << "Part 1: " << part_1.size() << std::endl;
+                std::cout << "Part 2: " << part_2.size() << std::endl;
+#endif
+                sol[3] = combine2(part_1, part_2, tgt, p_tgt);
+                children += sol[3];
+            //}
+
+            if(p_tgt == gap) return false; //If the tree is empty, we return false
+
+            //if(!sol[0] && !sol[1] && !sol[2] && !sol[3]) return false;
+
+            sign = ((sol[0]>0) << 1) + ((sol[1]>0) << 2) + ((sol[2]>0) << 3) + ((sol[3]>0) << 4);
+            sdsl::bits::write_int(tgt.bv.data(), sign, gap - 5, 5);
+            tgt.children[0] = children; //number of children
+            return true;
+        }
+
+
         static bool combine(const bitmap &part_1, const bitmap &part_2,
                             bitmap &tgt, uint64_t &p_tgt) {
 
@@ -176,7 +470,7 @@ namespace cds {
                 tgt.resize(p_tgt);
             }else {
                 check_resize(p_tgt + part_1.size() + part_2.size(), tgt);
-                rec_sum(tgt, p_tgt, part_1, p_1, part_2, p_2);
+                rec_merge(tgt, p_tgt, part_1, p_1, part_2, p_2);
                 //p_tgt += part_1.size() + part_2.size();
                 tgt.resize(p_tgt);
             }
@@ -218,7 +512,31 @@ namespace cds {
             uint64_t c_a[4], c_b[4];
             uint64_t n_a = a.children(sign_a);
             uint64_t n_b = b.children(sign_b);
+
             uint8_t t = 1;
+            for (uint8_t i = 1; i <= 4; ++i) {
+                c_a[i-1] = 0;
+                if (sign_a & (0x1 << i)) {
+                    if (sign_b & mult_col[i-1]) {
+                        c_a[i-1] = a.child(sign_a, p_a, t, n_a);
+                    }
+                    ++t;
+                }else {
+                    c_a[i-1] = 0;
+                }
+            }
+            t = 1;
+            for (uint8_t i = 1; i <= 4; ++i) {
+                if (sign_b & (0x1 << i)) {
+                    if (sign_a & mult_row[i-1]) {
+                        c_b[i-1] = b.child(sign_b, p_b, t, n_b);
+                    }
+                    ++t;
+                }else {
+                    c_b[i-1] = 0;
+                }
+            }
+            /*uint8_t t = 1;
             for (uint8_t i = 1; i <= 4; ++i) {
                 if (sign_a & (0x1 << i)){
                     c_a[i-1] = a.child(sign_a, p_a, t++, n_a);
@@ -233,7 +551,7 @@ namespace cds {
                 } else {
                     c_b[i-1] = 0;
                 }
-            }
+            }*/
 
             //A0 * B0 + A1 * B2
 #if VERBOSE
@@ -323,6 +641,18 @@ namespace cds {
             bool ne = rec_mult(bv, 10, a, i, b, j);
             if(!ne) bv.resize(5);
             r = k2_tree<>(bv, a.dimensions, a.b);
+        }
+
+        //TODO: const k2_tree<> parameters
+        static void mult2(k2_tree<> &r, k2_tree<> &a, k2_tree<> &b) {
+            partition tgt;
+            tgt.bv.resize(5);
+            tgt.children.push_back(0); //mock
+            sdsl::bits::write_int(tgt.bv.data(), 6, 0, 5);
+            uint64_t i = 5, j = 5, k = 5;
+            bool ne = rec_mult2(tgt, 10, a, i, b, j);
+            if(!ne) tgt.bv.resize(5);
+            r = k2_tree<>(tgt.bv, a.dimensions, a.b);
         }
     };
 }
