@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
         std::cout << "[" << file_path << "]" << std::endl;
         sdsl::load_from_file(m_matrices[nmatrices], file_path);
         space += sdsl::size_in_bytes(m_matrices[nmatrices]);
-        nmatrices ++;
+        nmatrices++;
     }
     std::cout << " done. [" << space << " B]" << std::endl;
 

@@ -6,7 +6,7 @@
 #define RMM_TREE_LITE_HPP
 
 #include <cstdint>
-#include <rmM_tree_algorithm.hpp>
+#include <rmM_tree_algorithm_lite.hpp>
 #include <tables.hpp>
 
 namespace cds {

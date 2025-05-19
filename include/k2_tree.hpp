@@ -43,7 +43,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <result.hpp>
 #include <util.hpp>
 #include <stack>
-#include <rmM_tree.hpp>
 #include <rmM_tree_lite.hpp>
 
 

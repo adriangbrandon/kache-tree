@@ -148,10 +148,10 @@ bool test_mult(uint32_t size, uint64_t m){
         b[p.first][p.second] = true;
     }
     uint ps = mult(r, a, b);
-    /*std::cout << "=================" << std::endl;
+    std::cout << "=================" << std::endl;
     print(a);
     std::cout << "=================" << std::endl;
-    print(b);*/
+    print(b);
     adjlist_type la, lb;
     matrix2list(a, la);
     /*std::cout << "========LA=========" << std::endl;
@@ -174,8 +174,8 @@ bool test_mult(uint32_t size, uint64_t m){
     cds::k2_tree<> k2_a(la, 8); //TODO: check block size
     cds::k2_tree<> k2_b(lb, 8);
     cds::k2_tree<> k2_r;
-    //k2_a.print(); k2_b.print();
-    cds::op::mult2(k2_r, k2_a, k2_b);
+    k2_a.print(); k2_b.print();
+    cds::op::mult4(k2_r, k2_a, k2_b);
     //k2_r.print()
 
     auto points = k2_r.get_points();
@@ -215,7 +215,7 @@ int main(){
         }
     }*/
     for(auto i = 0; i < 1000; ++i) {
-        if(!test_mult(32, 12)){
+        if(!test_mult(8, 12)){
             exit(0);
         }
     }

@@ -8,25 +8,25 @@
 int main() {
 
     std::vector<std::vector<int64_t>> adj_1 = {
-        {2, 3},
-        {6, 7},
+        {3},
         {0},
-        {7},
+        {3,4,6},
+        {2},
         {},
-        {7},
-        {0},
-        {}
+        {1},
+        {5,7},
+        {1,3,5}
     };
 
     std::vector<std::vector<int64_t>> adj_2 = {
-        {1,2,5},
-        {1,3},
+        {1,4},
         {},
-        {5},
-        {},
-        {},
-        {},
-        {0,6}
+        {1},
+        {1,2,6},
+        {2,3,6},
+        {5,7},
+        {3},
+        {}
     };
 
     cds::k2_tree<> k2_1(adj_1, 8);
@@ -46,7 +46,7 @@ int main() {
     }*/
 
     cds::k2_tree<> k2_r;
-    cds::op::mult(k2_r, k2_1, k2_2);
+    cds::op::mult4(k2_r, k2_1, k2_2);
     k2_r.print();
 
     auto points = k2_r.get_points();
