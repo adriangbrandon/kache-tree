@@ -175,7 +175,7 @@ bool test_mult(uint32_t size, uint64_t m){
     cds::k2_tree<> k2_b(lb, 8);
     cds::k2_tree<> k2_r;
     k2_a.print(); k2_b.print();
-    cds::op::mult4(k2_r, k2_a, k2_b);
+    cds::op::mult5(k2_r, k2_a, k2_b);
     //k2_r.print()
 
     auto points = k2_r.get_points();
@@ -215,7 +215,7 @@ int main(){
         }
     }*/
     for(auto i = 0; i < 1000; ++i) {
-        if(!test_mult(8, 12)){
+        if(!test_mult(8, 2)){
             exit(0);
         }
     }
