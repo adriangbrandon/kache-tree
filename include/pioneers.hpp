@@ -18,7 +18,7 @@ namespace cds {
     public:
         typedef uint64_t size_type;
         typedef uint64_t value_type;
-        typedef sdsl::rrr_vector<128> rrr_type;
+        typedef sdsl::rrr_vector<> rrr_type;
         typedef typename rrr_type::rank_1_type rrr_rank_type;
 
     private:
