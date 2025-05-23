@@ -145,6 +145,22 @@ namespace cds {
             return r.j;
         }
 
+        size_type fwdsearch20(size_type i, int32_t d, size_type delta = 1) const {
+            d = -1; //IMPORTANT: just works with d=-1
+            auto node = i / excess_lite::node_length;
+            auto k = node / m_b;
+            auto limit = std::min((k+1) * m_b * excess_lite::node_length, m_ptr_bv_louds->size());
+            auto r = cds::fwdblock20_delta(m_ptr_bv_louds, i, delta, d, limit);
+            if(r.d == d) {
+                return r.j;
+            }
+            auto d_i = m_excess[k+1] - r.d;
+            k = m_close[m_rank(i/excess_lite::node_length*4+delta)-1];
+            r = fwdblock20_delta(m_ptr_bv_louds, k * m_b * excess_lite::node_length, 0, d_i-m_excess[k]-1,
+                (k+1) * m_b * excess_lite::node_length);
+            return r.j;
+        }
+
 
         //! Copy constructor
         pioneers(const pioneers &o) {

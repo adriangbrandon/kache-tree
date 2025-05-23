@@ -7,6 +7,7 @@
 
 namespace cds {
     excess_lite::impl excess_lite::data;
+    excess_20_lite::impl excess_20_lite::data;
    // pioneer_info::impl pioneer_info::data;
 
     /**
@@ -86,17 +87,17 @@ namespace cds {
         return result;
     }
 
-    block_result fwdblock_delta2(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
-        uint16_t louds;
+    block_result fwdblock20_delta(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+        uint32_t louds;
         block_result result;
         result.last_bit = true;
         //1. Simulate the scan of the node starting from i with offset delta
         uint64_t w_i = i >> 6;
         uint8_t off = i & 0x3F;
         const uint64_t* word = &(bv->data()[w_i]);
-        louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+        louds = sdsl::bits::read_int_and_move(word, off, excess_20_lite::node_length);
         //The minimum of a node in DFUDS is 1 or at the last position
-        auto m = std::min(1, excess_lite::data.table[louds].e-delta);
+        auto m = std::min(1, excess_20_lite::data.table[louds].e-delta);
         if(m <= d) {
             //If the excess is in the range, we can return the result
             result.d = d;
@@ -104,30 +105,30 @@ namespace cds {
             return result;
         }
         //2. Chunkwise scan in blocks of 15 bits
-        i = i + excess_lite::node_length;
-        int64_t d_i = excess_lite::data.table[louds].e-delta;
+        i = i + excess_20_lite::node_length;
+        int64_t d_i = excess_20_lite::data.table[louds].e-delta;
         uint8_t b_size, prev_off;
         const uint64_t* prev_word;
-        b_size = excess_lite::chunk_length;
+        b_size = excess_20_lite::chunk_length;
         bool found = false;
         while(i+b_size-1 < limit) {
             prev_word = word; prev_off = off;
             louds = sdsl::bits::read_int_and_move(word, off, b_size);
-            if(d_i + excess_lite::data.table[louds].m <= d) {
+            if(d_i + excess_20_lite::data.table[louds].m <= d) {
                 found = true;
                 break;
             }
-            d_i = d_i + excess_lite::data.table[louds].e;
+            d_i = d_i + excess_20_lite::data.table[louds].e;
             i += b_size;
         }
         if(!found && i < limit) {
             b_size = limit - i;
             prev_word = word; prev_off = off;
             louds = sdsl::bits::read_int_and_move(word, off, b_size);
-            if(d_i  + excess_lite::data.table[louds].m <= d) {
+            if(d_i  + excess_20_lite::data.table[louds].m <= d) {
                 found = true;
             }else {
-                d_i = d_i + excess_lite::data.table[louds].e;
+                d_i = d_i + excess_20_lite::data.table[louds].e;
             }
         }
         //3. The excess is not in the block
@@ -139,15 +140,15 @@ namespace cds {
         //4. Find the position of the LOUDS signature with the looked excess
         word = prev_word; off = prev_off;
         uint64_t j = 0;
-        while(j < b_size - excess_lite::node_length) {
+        while(j < b_size - excess_20_lite::node_length) {
             louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
-            if(d_i + excess_lite::data.table[louds].m <= d) {
+            if(d_i + excess_20_lite::data.table[louds].m <= d) {
                 result.d = d;
                 result.j = i + j;
                 return result;
             }
-            d_i = d_i + excess_lite::data.table[louds].e;
-            j += excess_lite::node_length;
+            d_i = d_i + excess_20_lite::data.table[louds].e;
+            j += excess_20_lite::node_length;
         }
         result.d = d;
         result.j = i + j;

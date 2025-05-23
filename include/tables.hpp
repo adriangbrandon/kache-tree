@@ -189,6 +189,91 @@ namespace cds {
         } data;
     };
 
+    struct excess_20_lite {
+
+        typedef struct {
+            int8_t e;
+            int8_t m;
+            uint32_t elems; //number of elements
+        } excess_info;
+        static constexpr uint32_t size = 1ULL<<20;
+        static constexpr uint8_t  max_nodes = 4;
+        static constexpr uint8_t  node_length = 5;
+        static constexpr uint8_t  chunk_length = 20;
+
+        static struct impl {
+            //Given three LOUDS signatures, this table contains the following information.
+            //* e: the excess of the LOUDS signatures
+            //* m: the minimum excess in the LOUDS signature
+            //* M: the maximum excess in the LOUDS signature
+            //* n: the number of minimum excesses in the LOUDS signature
+
+
+            excess_info table[size];
+
+
+            impl() {
+                //Just with one node
+                int8_t e, m;
+                uint8_t elems;
+                for (uint16_t i = 1; i < 32; ++i) {
+                    if (i & 0x1) {
+                        //Leaf
+                        elems = sdsl::bits::cnt(i) - 1;
+                        e = -1;
+                        m = -1;
+                    } else {
+                        //Internal node
+                        uint8_t ones = sdsl::bits::cnt(i);
+                        e = ones - 1;
+                        m = (ones > 0) ? 1 : 0;
+                        elems = 0;
+                    }
+                    table[i].e = e;
+                    table[i].m = m;
+                    table[i].elems = elems;
+                };
+
+                uint32_t sign;
+                for (uint32_t i = 1; i < 32; ++i) {
+                    for (uint32_t j = 1; j < 32; ++j) {
+                        sign = (i << 5) | j;
+                        table[sign].e = table[i].e + table[j].e;
+                        table[sign].m = std::min((int8_t) (table[i].m + table[j].e), table[j].m);
+                        table[sign].elems = table[i].elems + table[j].elems;
+                    };
+                };
+
+                uint32_t sign_1;
+                for (uint32_t i = 1; i < 32; ++i) {
+                    for (uint32_t j = 1; j < 32; ++j) {
+                        for (uint32_t k = 1; k < 32; ++k) {
+                            sign_1 = (i << 5) | j;
+                            sign = ((sign_1 << 5) | k);
+                            table[sign].e = table[sign_1].e + table[k].e;
+                            table[sign].m = std::min((int8_t) (table[sign_1].m + table[k].e), table[k].m);
+                            table[sign].elems = table[sign_1].elems + table[k].elems;
+                        };
+                    };
+                };
+
+                for (uint32_t i = 1; i < 32; ++i) {
+                    for (uint32_t j = 1; j < 32; ++j) {
+                        for (uint32_t k = 1; k < 32; ++k) {
+                            for (uint32_t v = 1; v < 32; ++v) {
+                                sign_1 = (i << 10) | (j << 5) | k;
+                                sign = ((sign_1 << 5) | v);
+                                table[sign].e = table[sign_1].e + table[v].e;
+                                table[sign].m = std::min((int8_t) (table[sign_1].m + table[v].e), table[v].m);
+                                table[sign].elems = table[sign_1].elems + table[v].elems;
+                            };
+                        };
+                    };
+                };
+            }
+        } data;
+    };
+
     /*struct pioneer_info {
         static constexpr uint8_t  max_nodes = 3;
         static constexpr uint8_t  node_length = 5;
