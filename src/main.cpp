@@ -18,63 +18,63 @@ int main() {
     bv[46] = 1; bv[49] = 1;
 
     std::cout << "Children of 5" << std::endl;
-    auto r = cds::fwdblock_delta(bv, 5, 3, -1, 50);
+    auto r = cds::fwdblock_delta(&bv, 5, 3, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
-    r = cds::fwdblock_delta(bv, 5, 2, -1, 50);
+    r = cds::fwdblock_delta(&bv, 5, 2, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
-    r = cds::fwdblock_delta(bv, 5, 1, -1, 50);
+    r = cds::fwdblock_delta(&bv, 5, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "Children of 10" << std::endl;
-    r = cds::fwdblock_delta(bv, 10, 2, -1, 50);
+    r = cds::fwdblock_delta(&bv, 10, 2, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
-    r = cds::fwdblock_delta(bv, 10, 1, -1, 50);
+    r = cds::fwdblock_delta(&bv, 10, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "Children of 25" << std::endl;
-    r = cds::fwdblock_delta(bv, 25, 1, -1, 50);
+    r = cds::fwdblock_delta(&bv, 25, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "Children of 35" << std::endl;
-    r = cds::fwdblock_delta(bv, 35, 2, -1, 50);
+    r = cds::fwdblock_delta(&bv, 35, 2, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
-    r = cds::fwdblock_delta(bv, 35, 1, -1, 50);
+    r = cds::fwdblock_delta(&bv, 35, 1, -1, 50);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 45" << std::endl;
-    r = cds::bwdblock(bv, 45, 0, 0);
+    r = cds::bwdblock(&bv, 45, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 40" << std::endl;
-    r = cds::bwdblock(bv, 40, 0, 0);
+    r = cds::bwdblock(&bv, 40, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 35" << std::endl;
-    r = cds::bwdblock(bv, 35, 0, 0);
+    r = cds::bwdblock(&bv, 35, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 30" << std::endl;
-    r = cds::bwdblock(bv, 30, 0, 0);
+    r = cds::bwdblock(&bv, 30, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 25" << std::endl;
-    r = cds::bwdblock(bv, 25, 0, 0);
+    r = cds::bwdblock(&bv, 25, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 20" << std::endl;
-    r = cds::bwdblock(bv, 20, 0, 0);
+    r = cds::bwdblock(&bv, 20, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 15" << std::endl;
-    r = cds::bwdblock(bv, 15, 0, 0);
+    r = cds::bwdblock(&bv, 15, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 10" << std::endl;
-    r = cds::bwdblock(bv, 10, 0, 0);
+    r = cds::bwdblock(&bv, 10, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     std::cout << "BWD of 5" << std::endl;
-    r = cds::bwdblock(bv, 5, 0, 0);
+    r = cds::bwdblock(&bv, 5, 0, 0);
     std::cout << "d=" << r.d << " j=" << r.j << std::endl;
 
     cds::rmM_tree_lite m_rm_m_tree(&bv, 4);
