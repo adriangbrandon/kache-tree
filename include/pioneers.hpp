@@ -13,13 +13,14 @@
 
 namespace cds {
 
+    template<class bitmap_t = sdsl::rrr_vector<127>>
     class pioneers {
 
     public:
         typedef uint64_t size_type;
         typedef uint64_t value_type;
-        typedef sdsl::rrr_vector<> rrr_type;
-        typedef typename rrr_type::rank_1_type rrr_rank_type;
+        typedef bitmap_t bitmap_type;
+        typedef typename bitmap_type::rank_1_type rank_type;
 
     private:
         const bitmap* m_ptr_bv_louds = nullptr;
@@ -30,8 +31,8 @@ namespace cds {
         //the i-th node starts at 4i
         //to get the position of the pioneer previous to t-th child in the i-th node, we do:
         //4*i+(c-t); where c is the number of children
-        rrr_type m_pioneers;
-        rrr_rank_type m_rank;
+        bitmap_type m_pioneers;
+        rank_type m_rank;
         sdsl::int_vector<> m_close;
         std::vector<int8_t> m_excess;
 
@@ -87,7 +88,7 @@ namespace cds {
             for (const auto &block : blocks) {
                 m_close[b_beg++] = block.second;
             }
-            m_pioneers = rrr_type(pioneer_bitmap);
+            m_pioneers = bitmap_type(pioneer_bitmap);
             sdsl::util::init_support(m_rank, &m_pioneers);
 
             /*std::cout << "======= RRR =======" << std::endl;

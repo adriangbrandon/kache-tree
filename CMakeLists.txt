@@ -73,8 +73,11 @@ target_link_libraries(test-operations sdsl divsufsort divsufsort64)
 add_executable(build-k2tree ${srcs} src/build-k2tree.cpp)
 target_link_libraries(build-k2tree sdsl divsufsort divsufsort64)
 
-add_executable(build-k2tree-pio ${srcs} src/build-k2tree-pio.cpp)
-target_link_libraries(build-k2tree-pio sdsl divsufsort divsufsort64)
+add_executable(build-k2tree-pio-rrr ${srcs} src/build-k2tree-pio-rrr.cpp)
+target_link_libraries(build-k2tree-pio-rrr sdsl divsufsort divsufsort64)
+
+add_executable(build-k2tree-pio-sd ${srcs} src/build-k2tree-pio-sd.cpp)
+target_link_libraries(build-k2tree-pio-sd sdsl divsufsort divsufsort64)
 
 add_executable(exp-mult-k2tree ${srcs} src/exp-mult-k2tree.cpp)
 target_link_libraries(exp-mult-k2tree sdsl divsufsort divsufsort64)
@@ -100,8 +103,11 @@ target_link_libraries(exp-mult-k2tree-D-v4 sdsl divsufsort divsufsort64)
 add_executable(exp-sum-k2tree-D ${srcs} src/exp-sum-k2tree-D.cpp)
 target_link_libraries(exp-sum-k2tree-D sdsl divsufsort divsufsort64)
 
-add_executable(exp-mult-k2tree-D-pio ${srcs} src/exp-mult-k2tree-D-pio.cpp)
-target_link_libraries(exp-mult-k2tree-D-pio sdsl divsufsort divsufsort64)
+add_executable(exp-mult-k2tree-D-pio-rrr ${srcs} src/exp-mult-k2tree-D-pio-rrr.cpp)
+target_link_libraries(exp-mult-k2tree-D-pio-rrr sdsl divsufsort divsufsort64)
+
+add_executable(exp-mult-k2tree-D-pio-sd ${srcs} src/exp-mult-k2tree-D-pio-sd.cpp)
+target_link_libraries(exp-mult-k2tree-D-pio-sd sdsl divsufsort divsufsort64)
 
 add_executable(generate.cpp src/generate.cpp)
 

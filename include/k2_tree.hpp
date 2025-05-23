@@ -358,7 +358,8 @@ namespace cds {
 
     };
 
-    typedef k2_tree<pioneers> k2_tree_pioneers_type;
+    typedef k2_tree<pioneers<>> k2_tree_pioneers_type;
+    typedef k2_tree<pioneers<sdsl::sd_vector<>>> k2_tree_pioneers_sd_type;
 }
 
 
