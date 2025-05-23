@@ -28,7 +28,7 @@ int main() {
     bv[65] = 1; bv[66] = 1;
     bv[70] = 1; bv[71] = 1;
 
-    cds::pioneers pios(&bv, 2);
+    cds::pioneers<> pios(&bv, 2);
     pios.print();
 
     auto r = pios.fwdsearch(5, 3); //c=3, t=1 = 3
