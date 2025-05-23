@@ -28,7 +28,7 @@ namespace cds {
 
 
         static void copy_subtree(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
-            auto br = cds::fwdblock_delta2(src, p_src, 0, -1, src.size()); //the position is br.j
+            auto br = cds::fwdblock_delta2(&src, p_src, 0, -1, src.size()); //the position is br.j
             auto e_src = br.j + 5; //is the last position + 1
             tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
             /*for(uint64_t i = p_src; i < e_src; ++i) {
@@ -70,7 +70,8 @@ namespace cds {
 
 
 
-        static void rec_msum(bitmap &tgt, uint64_t &p_tgt, const k2_tree<> &a, uint64_t &p_a, const k2_tree<> &b, uint64_t &p_b) {
+        template<class Matrix>
+        static void rec_msum(bitmap &tgt, uint64_t &p_tgt, const Matrix &a, uint64_t &p_a, const Matrix &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask;
             sign_a = read_louds(a.bv, p_a);
             sign_b = read_louds(b.bv, p_b);
@@ -111,10 +112,11 @@ namespace cds {
             bv.resize(pos);
         }
 
+        template<class Matrix>
         static void prepare(uint64_t c_a1, uint64_t c_b1, uint64_t c_a2, uint64_t c_b2,
                             bitmap &part_1, bitmap &part_2,
-                            const k2_tree<> &a,
-                            const k2_tree<> &b) {
+                            const Matrix &a,
+                            const Matrix &b) {
 
             if(c_a1 && c_b1) {
 #if VERBOSE
@@ -138,10 +140,11 @@ namespace cds {
 
 
 
+        template<class Matrix>
         static void prepare3(uint64_t c_a1, uint64_t c_b1, uint64_t c_a2, uint64_t c_b2,
                             bitmap &part_1, bitmap &part_2,
-                            const k2_tree<> &a,
-                            const k2_tree<> &b) {
+                            const Matrix &a,
+                            const Matrix &b) {
 
             if(c_a1 && c_b1) {
 #if VERBOSE
@@ -165,46 +168,17 @@ namespace cds {
 
 
 
-        static void prepare_old(uint8_t i1, uint8_t j1, uint8_t i2, uint8_t j2,
-                            const uint8_t sign_a, const uint8_t sign_b,
-                            bitmap &part_1, bitmap &part_2,
-                            k2_tree<> &a, uint64_t &p_a,
-                            k2_tree<> &b, uint64_t &p_b, uint &aux) {
-
-            if(get_value(sign_a, i1) && get_value(sign_b, j1)) {
-#if VERBOSE
-                /*std::cout << "p_b: " << p_b << " p_a: " << p_a << std::endl;
-                std::cout << "i1:" << (uint64_t) i1 << " j1:" << (uint64_t) j1 << std::endl;
-                std::cout << "ith i1: " << (uint64_t) util::louds::get_ith(sign_a, i1) << std::endl;
-                std::cout << "ith j1: " << (uint64_t) util::louds::get_ith(sign_b, j1) << std::endl;*/
-#endif
-                auto c_a = a.child(sign_a, p_a, util::louds::get_ith(sign_a, i1), a.children(sign_a));
-                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j1), b.children(sign_b));
-                rec_mult(part_1, 5, a, c_a, b, c_b);
-            }
-            if(get_value(sign_a, i2) && get_value(sign_b, j2)) {
-#if VERBOSE
-                /* std::cout << "p_b: " << p_b << " p_a: " << p_a << std::endl;
-                 std::cout << "i2:" << (uint64_t) i2 << " j2:" << (uint64_t) j2 << std::endl;
-                 std::cout << "ith i2: " << (uint64_t) util::louds::get_ith(sign_a, i2) << std::endl;
-                 std::cout << "ith j2: " <<(uint64_t) util::louds::get_ith(sign_b, j2) << std::endl;*/
-#endif
-                auto c_a = a.child(sign_a, p_a, util::louds::get_ith(sign_a, i2), a.children(sign_a));
-                auto c_b = b.child(sign_b, p_b, util::louds::get_ith(sign_b, j2), b.children(sign_b));
-                rec_mult(part_2, 5, a, c_a, b, c_b);
-            }
-        };
-
         struct partition {
             bitmap bv;
             array<uint> nodes;
 
         };
 
+        template<class Matrix>
         static void prepare2(uint64_t c_a1, uint64_t c_b1, uint64_t c_a2, uint64_t c_b2,
                             partition &part_1, partition &part_2,
-                            const k2_tree<> &a,
-                            const k2_tree<> &b) {
+                            const Matrix &a,
+                            const Matrix &b) {
 
             if(c_a1 && c_b1) {
 #if VERBOSE
@@ -255,7 +229,7 @@ namespace cds {
                 p_tgt += length;
                 p_src += length;
             }else {
-                auto br = cds::fwdblock_delta(src.bv, p_src, 0, -1, src.bv.size()); //the position is br.j
+                auto br = cds::fwdblock_delta(&src.bv, p_src, 0, -1, src.bv.size()); //the position is br.j
                 auto length = br.j + 5 - p_src;
                 tgt.bv.copy_bits(p_tgt, src.bv, p_src, length);
                 if (level == max_level) {
@@ -388,7 +362,8 @@ namespace cds {
             return true;
         }
 
-        static bool rec_mult2(partition &tgt, uint64_t gap, const k2_tree<> &a, uint64_t &p_a, const k2_tree<> &b, uint64_t &p_b) {
+        template<class Matrix>
+        static bool rec_mult2(partition &tgt, uint64_t gap, const Matrix &a, uint64_t &p_a, const Matrix &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask;
             sign_a = read_louds(a.bv, p_a);
             sign_b = read_louds(b.bv, p_b);
@@ -556,10 +531,11 @@ namespace cds {
             return true;
         }
 
+        template<class Matrix>
         static void prepare4(uint64_t c_a1, uint64_t c_b1, uint64_t c_a2, uint64_t c_b2,
                             partition &part_1, partition &part_2,
-                            const k2_tree<> &a,
-                            const k2_tree<> &b,
+                            const Matrix &a,
+                            const Matrix &b,
                             uint level, uint max_level) {
 
             if(c_a1 && c_b1) {
@@ -582,7 +558,8 @@ namespace cds {
             }
         };
 
-        static bool rec_mult4(partition &tgt, uint64_t gap, const k2_tree<> &a, uint64_t &p_a, const k2_tree<> &b, uint64_t &p_b,
+        template<class Matrix>
+        static bool rec_mult4(partition &tgt, uint64_t gap, const Matrix &a, uint64_t &p_a, const Matrix &b, uint64_t &p_b,
                              uint level, uint max_level) {
             uint8_t sign_a, sign_b, sign, mask;
             sign_a = read_louds(a.bv, p_a);
@@ -785,10 +762,11 @@ namespace cds {
          * @param k2_a k2_tree of a
          * @param k2_b k2_tree of b
          */
+        template <class Matrix>
         static std::pair<uint64_t, uint64_t> mult_part(uint8_t sign_a, uint8_t sign_b, uint64_t n_a, uint64_t n_b,
                               uint64_t p_a, uint64_t p_b, uint64_t h_a, uint64_t h_b, uint64_t i_a, uint64_t i_b,
                               std::array<uint64_t, 4> &c_a, std::array<uint64_t, 4> &c_b,
-                              const k2_tree<> &k2_a, const k2_tree<> &k2_b,
+                              const Matrix &k2_a, const Matrix &k2_b,
                               bitmap &tgt) {
             //Compute the position of the children if they are not computed yet
             if (!c_a[i_a]) {
@@ -820,12 +798,13 @@ namespace cds {
 
         }
 
+        template<class Matrix>
         static void  prepare5(uint8_t sign_a, uint8_t sign_b, uint64_t n_a,  uint64_t n_b,
                              uint64_t p_a, uint64_t p_b, uint64_t h_a, uint64_t h_b,
                              uint64_t i_a0, uint64_t i_b0, uint64_t i_a1, uint64_t i_b1,
                              uint64_t i_a2, uint64_t i_b2, uint64_t i_a3, uint64_t i_b3,
                              std::array<uint64_t, 4> &c_a, std::array<uint64_t, 4> &c_b,
-                             const k2_tree<> &a, const k2_tree<> &b,
+                             const Matrix &a, const Matrix &b,
                              std::array<bitmap, 4> &parts, std::pair<uint64_t, uint64_t> &end) {
 
             std::pair<uint64_t, uint64_t> aux;
@@ -856,7 +835,9 @@ namespace cds {
         };
 
 
-        static std::pair<uint64_t, uint64_t> rec_mult5(bitmap &tgt, uint64_t gap, const k2_tree<> &a, uint64_t &p_a, const k2_tree<> &b, uint64_t &p_b) {
+        template<class Matrix>
+        static std::pair<uint64_t, uint64_t> rec_mult5(bitmap &tgt, uint64_t gap,
+                                            const Matrix &a, uint64_t &p_a, const Matrix &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask;
             sign_a = read_louds(a.bv, p_a);
             sign_b = read_louds(b.bv, p_b);
@@ -1085,7 +1066,8 @@ namespace cds {
             return true;
         }
 
-        static bool rec_mult3(bitmap &tgt, uint64_t gap, const k2_tree<> &a, uint64_t &p_a, const k2_tree<> &b, uint64_t &p_b) {
+        template<class Matrix>
+        static bool rec_mult3(bitmap &tgt, uint64_t gap, const Matrix &a, uint64_t &p_a, const Matrix &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask;
             sign_a = read_louds(a.bv, p_a);
             sign_b = read_louds(b.bv, p_b);
@@ -1225,13 +1207,14 @@ namespace cds {
         }
 
     public:
-        static void sum(k2_tree<> &r, k2_tree<> &a, k2_tree<> &b) {
+        template<class Matrix>
+        static void sum(Matrix &r, Matrix &a, Matrix &b) {
             auto bv = bitmap(a.bv.size() + b.bv.size());
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
             rec_msum(bv, k, a, i, b, j);
             bv.resize(k);
-            r = k2_tree<>(bv, a.dimensions, a.b);
+            r = Matrix(bv, a.dimensions, a.b);
         }
 
         //TODO: const k2_tree<> parameters
@@ -1244,12 +1227,13 @@ namespace cds {
             r = k2_tree<>(bv, a.dimensions, a.b);
         }
 
-        static void mult5(k2_tree<> &r, k2_tree<> &a, k2_tree<> &b) {
+        template<class Matrix>
+        static void mult5(Matrix &r, Matrix &a, Matrix &b) {
             bitmap bv (5);
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
             rec_mult5(bv, 10, a, i, b, j);
-            r = k2_tree<>(bv, a.dimensions, a.b);
+            r = Matrix(bv, a.dimensions, a.b);
         }
 
         //TODO: const k2_tree<> parameters

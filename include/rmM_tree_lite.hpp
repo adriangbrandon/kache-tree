@@ -247,7 +247,7 @@ namespace cds {
             auto node = i / excess_lite::node_length;
             auto k = node / m_b;
             auto limit = std::min((k+1) * m_b * excess_lite::node_length, m_ptr_bv_louds->size());
-            auto r = fwdblock_delta(*m_ptr_bv_louds, i, delta, d, limit);
+            auto r = fwdblock_delta(m_ptr_bv_louds, i, delta, d, limit);
             if(r.d == d) {
                 return r.j;
             }
@@ -272,7 +272,7 @@ namespace cds {
                 }
             }
             k = numleaf(v);
-            r = fwdblock_delta(*m_ptr_bv_louds, k * m_b * excess_lite::node_length, 0, d - d_i,
+            r = fwdblock_delta(m_ptr_bv_louds, k * m_b * excess_lite::node_length, 0, d - d_i,
                 (k+1) * m_b * excess_lite::node_length);
             return r.j;
         }
@@ -288,7 +288,7 @@ namespace cds {
             auto node = i / excess_lite::node_length;
             auto k = node / m_b;
             auto limit = k * m_b * excess_lite::node_length;
-            auto r = bwdblock(*m_ptr_bv_louds, i, d, limit, true);
+            auto r = bwdblock(m_ptr_bv_louds, i, d, limit, true);
             if(r.d == d) {
                 if(mv_next && r.last_bit) return r.j + excess_lite::node_length;
                 return r.j;
@@ -314,7 +314,7 @@ namespace cds {
                 }
             }
             k = numleaf(v);
-            r = bwdblock(*m_ptr_bv_louds, (k+1)*m_b*excess_lite::node_length, d - d_i,
+            r = bwdblock(m_ptr_bv_louds, (k+1)*m_b*excess_lite::node_length, d - d_i,
                 k*m_b * excess_lite::node_length);
             if(mv_next && r.last_bit) return r.j + excess_lite::node_length;
             return r.j;

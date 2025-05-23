@@ -7,6 +7,7 @@
 
 namespace cds {
     excess_lite::impl excess_lite::data;
+   // pioneer_info::impl pioneer_info::data;
 
     /**
      * @param bv Bitvector with LOUDS signatures
@@ -17,14 +18,14 @@ namespace cds {
      * @return block_result with the excess and the position of the LOUDS signature.
      * The position in the DFUDS representation of the LOUDS signature is always in the lat bit.
      */
-    block_result fwdblock_delta(const bitmap &bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+    block_result  fwdblock_delta(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
         uint16_t louds;
         block_result result;
         result.last_bit = true;
         //1. Simulate the scan of the node starting from i with offset delta
         uint64_t w_i = i >> 6;
         uint8_t off = i & 0x3F;
-        const uint64_t* word = &(bv.data()[w_i]);
+        const uint64_t* word = &(bv->data()[w_i]);
         louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
         //The minimum of a node in DFUDS is 1 or at the last position
         auto m = std::min(1, excess_lite::data.table[louds].e-delta);
@@ -85,14 +86,14 @@ namespace cds {
         return result;
     }
 
-    block_result fwdblock_delta2(const bitmap &bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+    block_result fwdblock_delta2(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
         uint16_t louds;
         block_result result;
         result.last_bit = true;
         //1. Simulate the scan of the node starting from i with offset delta
         uint64_t w_i = i >> 6;
         uint8_t off = i & 0x3F;
-        const uint64_t* word = &(bv.data()[w_i]);
+        const uint64_t* word = &(bv->data()[w_i]);
         louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
         //The minimum of a node in DFUDS is 1 or at the last position
         auto m = std::min(1, excess_lite::data.table[louds].e-delta);
@@ -164,14 +165,14 @@ namespace cds {
      * @return block_result with the excess, the position of the LOUDS signature.
      * The last_bit field indicates when the position of the DFUDS representation is in the lat bit.
      */
-    block_result bwdblock(const bitmap &bv, uint64_t i, int64_t d, uint64_t limit, bool first) {
+    block_result bwdblock(const bitmap* bv, uint64_t i, int64_t d, uint64_t limit, bool first) {
         uint16_t louds;
         block_result result;
 
         //1. Simulate the scan of the node starting from i
         uint64_t w_i = i >> 6; //word index
         uint8_t off = i & 0x3F; //ofsset
-        const uint64_t* word = &(bv.data()[w_i]); //word
+        const uint64_t* word = &(bv->data()[w_i]); //word
         int64_t d_i = 0;
         if(first) {
             louds = sdsl::bits::read_int(word, off, excess_lite::node_length);

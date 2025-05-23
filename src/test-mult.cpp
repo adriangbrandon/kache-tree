@@ -29,8 +29,8 @@ int main() {
         {}
     };
 
-    cds::k2_tree<> k2_1(adj_1, 8);
-    cds::k2_tree<> k2_2(adj_2, 8);
+    cds::k2_tree_pioneers_type k2_1(adj_1, 8);
+    cds::k2_tree_pioneers_type k2_2(adj_2, 8);
     k2_1.print(); k2_2.print();
 
     /*auto points = k2_1.get_points();
@@ -45,7 +45,7 @@ int main() {
         std::cout << "Point: (" << p.first << ", " << p.second << ")" << std::endl;
     }*/
 
-    cds::k2_tree<> k2_r;
+    cds::k2_tree_pioneers_type k2_r;
     cds::op::mult5(k2_r, k2_1, k2_2);
     k2_r.print();
 

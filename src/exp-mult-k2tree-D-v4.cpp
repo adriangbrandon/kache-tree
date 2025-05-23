@@ -54,7 +54,7 @@ int main(int argc, char **argv) {
     std::sort(files.begin(), files.end());
 
     std::vector<cds::k2_tree<>> m_matrices(files.size());
-    uint64_t space = 0;
+    uint64_t space = 0, aux;
     std::cout << "Reading matrices..." << std::flush;
 
     uint nmatrices =0;
@@ -62,8 +62,10 @@ int main(int argc, char **argv) {
         std::string file_path = matrices_dir + "/" + file;
         std::cout << "[" << file_path << "]" << std::endl;
         sdsl::load_from_file(m_matrices[nmatrices], file_path);
-        space += sdsl::size_in_bytes(m_matrices[nmatrices]);
-        nmatrices ++;
+        aux = sdsl::size_in_bytes(m_matrices[nmatrices]);
+        std::cout << "[" << file_path << "] bytes: " << aux << std::endl;
+        space += aux;
+        nmatrices++;
     }
     std::cout << " done. [" << space << " B]" << std::endl;
 

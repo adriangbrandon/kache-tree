@@ -110,9 +110,9 @@ bool test_sum(uint32_t size, uint64_t m){
     matrix2list(b, lb);
     a.clear(); b.clear();
     a.shrink_to_fit(); b.shrink_to_fit();
-    cds::k2_tree<> k2_a(la, 8); //TODO: check block size
-    cds::k2_tree<> k2_b(lb, 8);
-    cds::k2_tree<> k2_r;
+    cds::k2_tree_pioneers_type k2_a(la, 8); //TODO: check block size
+    cds::k2_tree_pioneers_type k2_b(lb, 8);
+    cds::k2_tree_pioneers_type k2_r;
     //k2_a.print(); k2_b.print();
     cds::op::sum(k2_r, k2_a, k2_b);
     //k2_r.print();
@@ -171,14 +171,18 @@ bool test_mult(uint32_t size, uint64_t m){
     }*/
     a.clear(); b.clear();
     a.shrink_to_fit(); b.shrink_to_fit();
-    cds::k2_tree<> k2_a(la, 8); //TODO: check block size
-    cds::k2_tree<> k2_b(lb, 8);
-    cds::k2_tree<> k2_r;
+    cds::k2_tree_pioneers_type k2_a(la, 8); //TODO: check block size
+    cds::k2_tree_pioneers_type k2_b(lb, 8);
+    cds::k2_tree_pioneers_type k2_r;
     k2_a.print(); k2_b.print();
     cds::op::mult5(k2_r, k2_a, k2_b);
     //k2_r.print()
 
     auto points = k2_r.get_points();
+    if (k2_r.get_elems() != points.size()) {
+        std::cout << "Error in elems" << std::endl;
+        exit(0);
+    }
     if (ps != points.size()) {
         std::cout << "Error in mult: expected " << ps << " points, got " << points.size() << std::endl;
         std::cout << "Matrix Expected"  << std::endl;
@@ -215,7 +219,7 @@ int main(){
         }
     }*/
     for(auto i = 0; i < 1000; ++i) {
-        if(!test_mult(8, 2)){
+        if(!test_mult(16, 40)){
             exit(0);
         }
     }

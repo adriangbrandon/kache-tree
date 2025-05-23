@@ -44,18 +44,19 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <util.hpp>
 #include <stack>
 #include <rmM_tree_lite.hpp>
+#include <pioneers.hpp>
 
 
 namespace cds {
 
-    template <class rmM_tree_t = rmM_tree_lite>
+    template <class fwd_support_t = rmM_tree_lite>
     class k2_tree {
     public:
 
         typedef int64_t value_type;
         typedef uint64_t size_type;
         typedef  std::vector<std::vector<int64_t>> input_type;
-        typedef rmM_tree_t rmM_tree_type;
+        typedef fwd_support_t fwd_support_type;
 
         const static size_type node_length = 5;
         const static size_type k = 2;
@@ -67,7 +68,7 @@ namespace cds {
         size_type m_height;
         bitmap m_bv;
         size_type m_b;
-        rmM_tree_type m_rmM_tree;
+        fwd_support_type m_fwd_support;
 
         void copy(const k2_tree &p){
             std::cout << "copy" << std::endl;
@@ -75,7 +76,7 @@ namespace cds {
             m_dimensions = p.m_dimensions;
             m_bv = p.m_bv;
             m_b = p.m_b;
-            m_rmM_tree = p.m_rmM_tree;
+            m_fwd_support = p.m_fwd_support;
         }
 
 
@@ -162,7 +163,7 @@ namespace cds {
             }
             m_bv.resize(t);
             m_b = b;
-            m_rmM_tree = rmM_tree_type(&m_bv, b);
+            m_fwd_support = fwd_support_type(&m_bv, b);
             //print();
 
         }
@@ -201,7 +202,7 @@ namespace cds {
             m_height = (size_type) std::ceil(std::log(m_dimensions)/std::log(k));
             m_bv = std::move(bv);
             m_b = b;
-            m_rmM_tree = rmM_tree_type(&m_bv, b);
+            m_fwd_support = fwd_support_type(&m_bv, b);
         }
 
         //! Copy constructor
@@ -221,8 +222,8 @@ namespace cds {
                 m_dimensions = p.m_dimensions;
                 m_bv = std::move(p.m_bv);
                 m_b = p.m_b;
-                m_rmM_tree = std::move(p.m_rmM_tree);
-                m_rmM_tree.set_vector(&m_bv);
+                m_fwd_support = std::move(p.m_fwd_support);
+                m_fwd_support.set_vector(&m_bv);
             }
             return *this;
         }
@@ -245,7 +246,7 @@ namespace cds {
             std::swap(m_height, p.m_height);
             std::swap(m_bv, p.m_bv);
             std::swap(m_b, p.m_b);
-            sdsl::util::swap_support(m_rmM_tree, p.m_rmM_tree, &m_bv, &p.m_bv);
+            sdsl::util::swap_support(m_fwd_support, p.m_fwd_support, &m_bv, &p.m_bv);
         }
 
         size_type root() {
@@ -273,18 +274,18 @@ namespace cds {
         size_type child(uint8_t louds, size_type v, uint8_t t, uint8_t c) const {
             if(is_last_internal(louds)) return v + sdsl::bits::sel(louds, t+1);
             if(t == 1) return v + node_length;
-            return m_rmM_tree.fwdsearch(v, -1, c-(t-1)) + node_length;
+            return m_fwd_support.fwdsearch(v, -1, c-(t-1)) + node_length;
         }
 
-        size_type parent(size_type v) {
+        /*size_type parent(size_type v) {
             if(is_leaf(v)) return v/node_length * node_length;
-            return m_rmM_tree.bwdsearch(v-node_length, 0, true);
-        }
+            return m_fwd_support.bwdsearch(v-node_length, 0, true);
+        }*/
 
         std::pair<size_type, size_type> range_leaves(uint8_t louds, size_type v) const  {
             if (is_last_internal(louds)) return {v, v+node_length-1};
             //delta=0 to consider all the open parenthesis
-            auto l = m_rmM_tree.fwdsearch(v, -1, 0);
+            auto l = m_fwd_support.fwdsearch(v, -1, 0);
             return {v, l+node_length-1};
         }
 
@@ -337,7 +338,7 @@ namespace cds {
             written_bytes += sdsl::write_member(m_dimensions, out, child, "dimensions");
             written_bytes += sdsl::write_member(m_b, out, child, "b");
             written_bytes += m_bv.serialize(out, child, "bv");
-            written_bytes += m_rmM_tree.serialize(out, child, "rmM_tree");
+            written_bytes += m_fwd_support.serialize(out, child, "fwd_support");
             return written_bytes;
         }
 
@@ -348,14 +349,17 @@ namespace cds {
             sdsl::read_member(m_dimensions, in);
             sdsl::read_member(m_b, in);
             m_bv.load(in);
-            m_rmM_tree.load(in, &m_bv);
+            m_fwd_support.load(in, &m_bv);
         }
 
         inline uint64_t get_elems() {
-            return m_rmM_tree.get_elems();
+            return m_fwd_support.get_elems();
         }
 
     };
+
+    typedef k2_tree<pioneers> k2_tree_pioneers_type;
 }
+
 
 #endif //INC_2D_BLOCK_TREE_K2_TREE_HPP
