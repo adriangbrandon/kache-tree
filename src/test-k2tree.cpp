@@ -47,10 +47,10 @@ int main() {
         }
     }
 
-    for(uint64_t i = 25; i < 30; ++i) {
+    /*for(uint64_t i = 25; i < 30; ++i) {
         std::cout << "Node: " << i << std::endl;
         std::cout << "Parent: " << k2.parent(i) << std::endl;
-    }
+    }*/
 
 
 
