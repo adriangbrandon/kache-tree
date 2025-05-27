@@ -274,7 +274,7 @@ namespace cds {
         size_type child(uint8_t louds, size_type v, uint8_t t, uint8_t c) const {
             if(is_last_internal(louds)) return v + sdsl::bits::sel(louds, t+1);
             if(t == 1) return v + node_length;
-            return m_fwd_support.fwdsearch20(v, -1, c-(t-1)) + node_length;
+            return m_fwd_support.fwdsearch(v, -1, c-(t-1)) + node_length;
         }
 
         /*size_type parent(size_type v) {
@@ -285,7 +285,7 @@ namespace cds {
         std::pair<size_type, size_type> range_leaves(uint8_t louds, size_type v) const  {
             if (is_last_internal(louds)) return {v, v+node_length-1};
             //delta=0 to consider all the open parenthesis
-            auto l = m_fwd_support.fwdsearch20(v, -1, 0);
+            auto l = m_fwd_support.fwdsearch(v, -1, 0);
             return {v, l+node_length-1};
         }
 

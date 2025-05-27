@@ -88,7 +88,7 @@ namespace cds {
         inline size_type size2capacity(size_type size) const {
             //max(1024, 2^\ceil(log_2(size)))
             //return std::max(1024UL, (1UL << (sdsl::bits::hi(size)+1)) << 6);
-            return std::max(256UL, 1UL << (sdsl::bits::hi(size)+1));
+            return std::max(256ULL, 1ULL << (sdsl::bits::hi(size)+1));
         }
 
     public:

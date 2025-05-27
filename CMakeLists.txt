@@ -109,7 +109,9 @@ target_link_libraries(exp-mult-k2tree-D-pio-rrr sdsl divsufsort divsufsort64)
 add_executable(exp-mult-k2tree-D-pio-sd ${srcs} src/exp-mult-k2tree-D-pio-sd.cpp)
 target_link_libraries(exp-mult-k2tree-D-pio-sd sdsl divsufsort divsufsort64)
 
-add_executable(generate.cpp src/generate.cpp)
+add_executable(generate src/generate.cpp)
 
 add_executable(test-pioneers ${srcs} src/test-pioneers.cpp)
 target_link_libraries(test-pioneers sdsl divsufsort divsufsort64)
+
+add_executable(webgraph2pair src/webgraph2pair.cpp)

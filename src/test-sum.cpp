@@ -8,29 +8,65 @@
 int main() {
 
     std::vector<std::vector<int64_t>> adj_1 = {
-        {0, 2},
-        {0, 3},
-        {2},
+        {2, 14},
         {},
-        {7},
+        {15},
         {},
-        {7},
-        {0,1}
+        {6, 11},
+        {},
+        {12},
+        {},
+        {},
+        {},
+        {10},
+        {10},
+        {},
+        {9},
+        {},
+        {12}
     };
 
     std::vector<std::vector<int64_t>> adj_2 = {
-        {0, 2},
-        {1, 4},
-        {3},
         {},
-        {7},
         {},
-        {1,2,3,4,5,6},
-        {0,1}
+        {5},
+        {5,12},
+        {13},
+        {12},
+        {},
+        {14},
+        {},
+        {5},
+        {},
+        {1},
+        {},
+        {},
+        {4},
+        {3}
+
     };
 
-    cds::k2_tree<> k2_1(adj_1, 4);
-    cds::k2_tree<> k2_2(adj_2, 4);
+    std::vector<std::vector<int64_t>> sumada = {
+        {2, 14},
+        {},
+        {5, 15},
+        {5, 12},
+        {6, 11, 13},
+        {12},
+        {12},
+        {14},
+        {},
+        {5},
+        {10},
+        {1, 10},
+        {},
+        {9},
+        {4},
+        {3, 12}
+    };
+
+    cds::k2_tree_pioneers_type k2_1(adj_1, 4);
+    cds::k2_tree_pioneers_type k2_2(adj_2, 4);
 
     /*auto points = k2_1.get_points();
     std::cout << "K2-1 tree points:" << std::endl;
@@ -44,7 +80,7 @@ int main() {
         std::cout << "Point: (" << p.first << ", " << p.second << ")" << std::endl;
     }*/
 
-    cds::k2_tree<> k2_r;
+    cds::k2_tree_pioneers_type k2_r;
     cds::op::sum(k2_r, k2_1, k2_2);
     k2_r.print();
 

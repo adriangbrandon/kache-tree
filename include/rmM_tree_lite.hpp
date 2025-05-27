@@ -15,6 +15,7 @@ namespace cds {
     public:
         typedef uint64_t size_type;
         typedef uint64_t value_type;
+        //TODO: update the int32_t to int8_t (in a kd-tree it is enough to store the excess and minimum excess)
         typedef struct {
             int32_t e;
             int32_t m;
@@ -33,18 +34,18 @@ namespace cds {
 
         //Given a leaf number k [0..r-1], computes the position of the leaf in the rmM-tree
         inline size_type leafnum(size_type k) const{
-            if (k < 2*m_r - (1 << m_h)) {
-                return (1 << m_h) - 1 + k;
+            if (k < 2*m_r - (1ULL << m_h)) {
+                return (1ULL << m_h) - 1 + k;
             }
-            return (1 << m_h) - 1 - m_r + k;
+            return (1ULL << m_h) - 1 - m_r + k;
         }
 
         //Given a position of a leaf in the rmM-tree, computes the left-to-right position of leaf i [0..r-1]
         inline size_type numleaf(size_type i) const{
-            if (i >= (1 << m_h)-1) {
-                return i - ((1 << m_h)-1);
+            if (i >= (1ULL << m_h)-1) {
+                return i - ((1ULL << m_h)-1);
             }
-            return (i+m_r) - ((1 << m_h)-1);
+            return (i+m_r) - ((1ULL << m_h)-1);
         }
 
         inline static size_type parent(size_type i) {
@@ -77,7 +78,7 @@ namespace cds {
 
         //leftmost position of the next depth
         inline static size_type lmnd(size_type d) {
-            return (1 << d) - 1;
+            return (1ULL << d) - 1;
         }
 
         void update_leaf(uint16_t louds, size_type i, size_type d) {
@@ -95,7 +96,7 @@ namespace cds {
         void update_internal(size_type i) {
             size_type l = left_child(i), r= right_child(i);
             m_tree[i].e = m_tree[l].e + m_tree[r].e;
-            m_tree[i].m = std::min(m_tree[l].m, m_tree[l].e + m_tree[r].m);
+            m_tree[i].m = std::min( m_tree[l].m, m_tree[l].e + m_tree[r].m);
         }
 
         void build(const bitmap* bv_louds, size_type b) {
@@ -112,7 +113,7 @@ namespace cds {
             m_tree.resize(2*m_r);
             m_tree[2*m_r-1].m = INT32_MAX;
             //3. Building the leaves
-            int64_t i;
+            size_type i;
             uint16_t louds;
             uint8_t off = 0;
             const uint64_t* word = m_ptr_bv_louds->data();
@@ -156,8 +157,8 @@ namespace cds {
             }*/
 
             //4. Building internal nodes
-            for(i = m_r-2; i >= 0; --i) {
-                update_internal(i);
+            for(int64_t j = m_r-2; j >= 0; --j) {
+                update_internal(j);
             }
 
         }

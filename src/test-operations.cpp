@@ -54,18 +54,21 @@ uint mult(matrix_type &r, matrix_type &a, matrix_type &b){
 }
 
 
-void sum(matrix_type &r, matrix_type &a, matrix_type &b){
+uint sum(matrix_type &r, matrix_type &a, matrix_type &b){
     auto n = a.size();
     auto m = a[0].size();
     r.resize(n);
     for(auto & row : r) {
         row.resize(m);
     }
+    uint points = 0;
     for(auto i = 0; i < n; ++i) {
         for(auto j = 0; j < m; ++j) {
             r[i][j] = a[i][j] || b[i][j];
+            if (r[i][j]) ++points;
         }
     }
+    return points;
 }
 
 void matrix2list(matrix_type &m, adjlist_type &l){
@@ -101,10 +104,10 @@ bool test_sum(uint32_t size, uint64_t m){
         }while(b[p.first][p.second]);
         b[p.first][p.second] = true;
     }
-    sum(r, a, b);
-    //print(a);
-    //std::cout << "=================" << std::endl;
-    //print(b);
+    uint ps = sum(r, a, b);
+    print(a);
+    std::cout << "=================" << std::endl;
+    print(b);
     adjlist_type la, lb;
     matrix2list(a, la);
     matrix2list(b, lb);
@@ -118,6 +121,16 @@ bool test_sum(uint32_t size, uint64_t m){
     //k2_r.print();
 
     auto points = k2_r.get_points();
+    if (ps != points.size()) {
+        std::cout << "Error in sum: expected " << ps << " points, got " << points.size() << std::endl;
+        std::cout << "Matrix Expected"  << std::endl;
+        print(r);
+        matrix_type k2_m(r.size(), std::vector<bool>(r[0].size(), false));
+        points2matrix(points, k2_m);
+        std::cout << "Matrix Obtained" << std::endl;
+        print(k2_m);
+        return false;
+    }
     for(auto i = 0; i < points.size(); ++i) {
         auto row = points[i].first;
         auto col = points[i].second;
@@ -171,9 +184,9 @@ bool test_mult(uint32_t size, uint64_t m){
     }*/
     a.clear(); b.clear();
     a.shrink_to_fit(); b.shrink_to_fit();
-    cds::k2_tree_pioneers_type k2_a(la, 8); //TODO: check block size
-    cds::k2_tree_pioneers_type k2_b(lb, 8);
-    cds::k2_tree_pioneers_type k2_r;
+    cds::k2_tree<> k2_a(la, 8); //TODO: check block size
+    cds::k2_tree<> k2_b(lb, 8);
+    cds::k2_tree<> k2_r;
     k2_a.print(); k2_b.print();
     cds::op::mult5(k2_r, k2_a, k2_b);
     //k2_r.print()
@@ -214,12 +227,12 @@ bool test_mult(uint32_t size, uint64_t m){
 
 int main(){
     /*for(auto i = 0; i < 100; ++i) {
-        if(!test_sum(1000, 10000)) {
+        if(!test_sum(16, 10)) {
             exit(0);
         }
     }*/
     for(auto i = 0; i < 1000; ++i) {
-        if(!test_mult(16, 40)){
+        if(!test_mult(1000, 8000)){
             exit(0);
         }
     }
