@@ -15,10 +15,10 @@ namespace cds {
     public:
         typedef uint64_t size_type;
         typedef uint64_t value_type;
-        //TODO: update the int32_t to int8_t (in a kd-tree it is enough to store the excess and minimum excess)
+        //IMPORTANT: maximum depth 63
         typedef struct {
-            int32_t e;
-            int32_t m;
+            int8_t e;
+            int8_t m;
         } info_type;
 
     private:
@@ -87,7 +87,7 @@ namespace cds {
                 m_tree[i].m = excess_lite::data.table[louds].m;
                 m_elems += excess_lite::data.table[louds].elems;
             }else {
-                m_tree[i].m = std::min(m_tree[i].m, m_tree[i].e + excess_lite::data.table[louds].m);
+                m_tree[i].m = std::min(m_tree[i].m, (int8_t) (m_tree[i].e + excess_lite::data.table[louds].m));
                 m_tree[i].e = m_tree[i].e + excess_lite::data.table[louds].e;
                 m_elems += excess_lite::data.table[louds].elems;
             }
@@ -96,7 +96,7 @@ namespace cds {
         void update_internal(size_type i) {
             size_type l = left_child(i), r= right_child(i);
             m_tree[i].e = m_tree[l].e + m_tree[r].e;
-            m_tree[i].m = std::min( m_tree[l].m, m_tree[l].e + m_tree[r].m);
+            m_tree[i].m = std::min( m_tree[l].m, (int8_t) (m_tree[l].e + m_tree[r].m));
         }
 
         void build(const bitmap* bv_louds, size_type b) {
