@@ -28,7 +28,7 @@ namespace cds {
 
 
         static void copy_subtree(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
-            auto br = cds::fwdblock20_delta(&src, p_src, 0, -1, src.size()); //the position is br.j
+            auto br = cds::fwdblock_delta(&src, p_src, 0, -1, src.size()); //the position is br.j
             auto e_src = br.j + 5; //is the last position + 1
             tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
             /*for(uint64_t i = p_src; i < e_src; ++i) {
