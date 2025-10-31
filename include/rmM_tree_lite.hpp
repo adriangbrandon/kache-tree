@@ -362,7 +362,7 @@ namespace cds {
             written_bytes += sdsl::write_member(m_b, out, child, "b");
             written_bytes += sdsl::write_member(m_r, out, child, "r");
             written_bytes += sdsl::write_member(m_h, out, child, "h");
-            written_bytes += sdsl::write_member(m_elems, out, child, "h");
+            written_bytes += sdsl::write_member(m_elems, out, child, "elems");
             written_bytes += sdsl::serialize_vector(m_tree, out, child, "tree");
             return written_bytes;
         }

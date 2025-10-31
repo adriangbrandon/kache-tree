@@ -65,6 +65,8 @@ int main(int argc, char **argv) {
         aux = sdsl::size_in_bytes(m_matrices[nmatrices]);
         std::cout << "[" << file_path << "] bytes: " << aux << std::endl;
         space += aux;
+        sdsl::write_structure<sdsl::format_type::JSON_FORMAT>(m_matrices[nmatrices], file_path + ".json");
+        sdsl::write_structure<sdsl::format_type::HTML_FORMAT>(m_matrices[nmatrices], file_path + ".html");
         nmatrices++;
     }
     std::cout << " done. [" << space << " B]" << std::endl;
