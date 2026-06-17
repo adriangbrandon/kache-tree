@@ -186,6 +186,7 @@ namespace cds {
         //! Assignment move operation
         bitmap &operator=(bitmap &&p) {
             if (this != &p) {
+                std::free(m_data);
                 m_size = p.m_size;
                 m_capacity = p.m_capacity;
                 m_data = p.m_data;

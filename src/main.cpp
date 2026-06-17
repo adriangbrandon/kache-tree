@@ -4,6 +4,11 @@
 
 int main() {
 
+
+     std::cout << (uint) cds::excess_lite::data.table[200].e << std::endl;
+     std::cout << (uint) cds::excess_lite::data.table[200].m << std::endl;
+
+    std::cout << "===============" << std::endl;
     sdsl::bit_vector bva;
     cds::bitmap bv(50);
     for(uint i = 0; i < 50; ++i) {

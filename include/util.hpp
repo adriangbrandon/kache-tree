@@ -62,6 +62,10 @@ namespace util {
             return child[4*((sign>>1) - 1) + i];
         }
 
+        static uint64_t children(uint8_t sign) {
+            return sdsl::bits::cnt(sign) - (sign & 0x1);
+        }
+
     }
 
     namespace search {

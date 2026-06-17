@@ -263,7 +263,8 @@ namespace cds {
 
          inline size_type children(uint8_t louds) const {
             //if(is_last_internal(louds)) return 4;
-            return sdsl::bits::cnt(louds) - is_last_internal(louds);
+            //return sdsl::bits::cnt(louds) - is_last_internal(louds);
+            return util::louds::children(louds);
         }
 
 
@@ -302,16 +303,21 @@ namespace cds {
                             uint32_t row, uint32_t col) {
 
             auto sign = read_louds(v);
-            if(is_leaf(v)) {
-                r.emplace_back(col, row);
+            if(sign & 0x1) {
+                for (uint i = 0; i < 4; ++i) {
+                    if (sign & (1 << (i+1))) {
+                        r.emplace_back(row + (i/2), col + (i % 2));
+                    }
+                }
+                //r.emplace_back(col, row);
             }else {
                 uint8_t t = 1;
                 uint8_t c = children(sign);
-                for(uint8_t i = 1; i <= 4; ++i) {
-                    if(sign & (1 << i)) {
+                for(uint8_t i = 0; i < 4; ++i) {
+                    if(sign & (1 << (i+1))){
                         auto v_i = child(sign, v, t, c);
-                        auto x_i = row + ((i-1) % 2) * side_size;
-                        auto y_i = col + ((i-1) / 2) * side_size;
+                        auto x_i = row + (i / 2) * side_size;
+                        auto y_i = col + (i % 2) * side_size;
                         rec_get_points(r, v_i, side_size/2, x_i, y_i);
                         ++t;
                     }
@@ -324,6 +330,7 @@ namespace cds {
             std::vector<std::pair<uint32_t, uint32_t>> r;
             if(m_bv.size() == 5) return r;
             rec_get_points(r, 5, 1 << (height-1), 0, 0);
+            std::cout << "Size: " << r.size() << std::endl;
             return r;
 
         }

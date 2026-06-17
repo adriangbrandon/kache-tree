@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/main.dir/lib/rmM_tree_algorithm.cpp.o"
-  "CMakeFiles/main.dir/lib/rmM_tree_algorithm.cpp.o.d"
+  "CMakeFiles/main.dir/lib/rmM_tree_algorithm_lite.cpp.o"
+  "CMakeFiles/main.dir/lib/rmM_tree_algorithm_lite.cpp.o.d"
   "CMakeFiles/main.dir/src/main.cpp.o"
   "CMakeFiles/main.dir/src/main.cpp.o.d"
   "main"

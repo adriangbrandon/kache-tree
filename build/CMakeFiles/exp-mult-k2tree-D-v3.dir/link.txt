@@ -1,0 +1,1 @@
+/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -O3 -DNDEBUG -rdynamic "CMakeFiles/exp-mult-k2tree-D-v3.dir/lib/rmM_tree_algorithm_lite.cpp.o" "CMakeFiles/exp-mult-k2tree-D-v3.dir/src/exp-mult-k2tree-D-v3.cpp.o" -o exp-mult-k2tree-D-v3   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

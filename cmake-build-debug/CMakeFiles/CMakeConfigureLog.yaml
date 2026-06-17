@@ -5,7 +5,7 @@ events:
     kind: "message-v1"
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:233 (message)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       The system is: Linux - 6.10.14-linuxkit - aarch64
   -
@@ -14,7 +14,7 @@ events:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
       Compiler: /usr/bin/cc 
@@ -28,7 +28,7 @@ events:
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
       
       The C compiler identification is GNU, found in:
-        /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/3.28.3/CompilerIdC/a.out
+        /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/3.28.3/CompilerIdC/a.out
       
   -
     kind: "message-v1"
@@ -36,7 +36,7 @@ events:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
       Compiler: /usr/bin/c++ 
@@ -50,34 +50,34 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
       
       The CXX compiler identification is GNU, found in:
-        /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/3.28.3/CompilerIdCXX/a.out
+        /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/3.28.3/CompilerIdCXX/a.out
       
   -
     kind: "try_compile-v1"
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JzEGWG"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JzEGWG"
+      source: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-5idNpN"
+      binary: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-5idNpN"
     cmakeVariables:
       CMAKE_C_FLAGS: ""
-      CMAKE_C_FLAGS_DEBUG: "-g"
-      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/CMakeModules"
+      CMAKE_OSX_ARCHITECTURES: "x86_64"
     buildResult:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JzEGWG'
+        Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-5idNpN'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_22743/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_22743.dir/build.make CMakeFiles/cmTC_22743.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JzEGWG'
-        Building C object CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o
-        /usr/bin/cc   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_765fb/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_765fb.dir/build.make CMakeFiles/cmTC_765fb.dir/build
+        gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-5idNpN'
+        Building C object CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         OFFLOAD_TARGET_NAMES=nvptx-none
@@ -87,8 +87,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) 
-        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_22743.dir/'
-         /usr/libexec/gcc/aarch64-linux-gnu/13/cc1 -quiet -v -imultiarch aarch64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_22743.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccZWbgn6.s
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_765fb.dir/'
+         /usr/libexec/gcc/aarch64-linux-gnu/13/cc1 -quiet -v -imultiarch aarch64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_765fb.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccWhNxL7.s
         GNU C17 (Ubuntu 13.2.0-23ubuntu4) version 13.2.0 (aarch64-linux-gnu)
         	compiled by GNU C version 13.2.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -105,15 +105,15 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: 926ea36a7d8e5c843f521ae4c9839b7c
-        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_22743.dir/'
-         as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o /tmp/ccZWbgn6.s
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_765fb.dir/'
+         as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o /tmp/ccWhNxL7.s
         GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.'
-        Linking C executable cmTC_22743
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_22743.dir/link.txt --verbose=1
-        /usr/bin/cc  -v CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o -o cmTC_22743 
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_765fb
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_765fb.dir/link.txt --verbose=1
+        /usr/bin/cc  -v -rdynamic CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o -o cmTC_765fb 
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper
@@ -126,10 +126,10 @@ events:
         gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) 
         COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_22743' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_22743.'
-         /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRvEo2Z.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_22743 /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_22743' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_22743.'
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JzEGWG'
+        COLLECT_GCC_OPTIONS='-v' '-rdynamic' '-o' 'cmTC_765fb' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_765fb.'
+         /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccIvkzAq.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu --as-needed -export-dynamic -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_765fb /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-rdynamic' '-o' 'cmTC_765fb' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_765fb.'
+        gmake[1]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-5idNpN'
         
       exitCode: 0
   -
@@ -137,7 +137,7 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed C implicit include dir info: rv=done
         found start of include info
@@ -159,17 +159,17 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
-        ignore line: [Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JzEGWG']
+        ignore line: [Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-5idNpN']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_22743/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_22743.dir/build.make CMakeFiles/cmTC_22743.dir/build]
-        ignore line: [gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JzEGWG']
-        ignore line: [Building C object CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/cc   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_765fb/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_765fb.dir/build.make CMakeFiles/cmTC_765fb.dir/build]
+        ignore line: [gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-5idNpN']
+        ignore line: [Building C object CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
@@ -179,8 +179,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_22743.dir/']
-        ignore line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/cc1 -quiet -v -imultiarch aarch64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_22743.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccZWbgn6.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_765fb.dir/']
+        ignore line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/cc1 -quiet -v -imultiarch aarch64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_765fb.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccWhNxL7.s]
         ignore line: [GNU C17 (Ubuntu 13.2.0-23ubuntu4) version 13.2.0 (aarch64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.2.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -197,15 +197,15 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 926ea36a7d8e5c843f521ae4c9839b7c]
-        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_22743.dir/']
-        ignore line: [ as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o /tmp/ccZWbgn6.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_765fb.dir/']
+        ignore line: [ as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o /tmp/ccWhNxL7.s]
         ignore line: [GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.']
-        ignore line: [Linking C executable cmTC_22743]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_22743.dir/link.txt --verbose=1]
-        ignore line: [/usr/bin/cc  -v CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o -o cmTC_22743 ]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_765fb]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_765fb.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/cc  -v -rdynamic CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o -o cmTC_765fb ]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper]
@@ -218,13 +218,13 @@ events:
         ignore line: [gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_22743' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_22743.']
-        link line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRvEo2Z.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_22743 /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-rdynamic' '-o' 'cmTC_765fb' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_765fb.']
+        link line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccIvkzAq.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu --as-needed -export-dynamic -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_765fb /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/aarch64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccRvEo2Z.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccIvkzAq.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -234,6 +234,7 @@ events:
           arg [--eh-frame-hdr] ==> ignore
           arg [--hash-style=gnu] ==> ignore
           arg [--as-needed] ==> ignore
+          arg [-export-dynamic] ==> ignore
           arg [-dynamic-linker] ==> ignore
           arg [/lib/ld-linux-aarch64.so.1] ==> ignore
           arg [-X] ==> ignore
@@ -244,7 +245,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_22743] ==> ignore
+          arg [cmTC_765fb] ==> ignore
           arg [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o]
@@ -256,7 +257,7 @@ events:
           arg [-L/usr/lib/aarch64-linux-gnu] ==> dir [/usr/lib/aarch64-linux-gnu]
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/aarch64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../..]
-          arg [CMakeFiles/cmTC_22743.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_765fb.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lgcc] ==> lib [gcc]
           arg [--push-state] ==> ignore
           arg [--as-needed] ==> ignore
@@ -292,27 +293,27 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-giZEci"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-giZEci"
+      source: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-CFjKqy"
+      binary: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-CFjKqy"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
-      CMAKE_CXX_FLAGS_DEBUG: "-g"
-      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/CMakeModules"
+      CMAKE_OSX_ARCHITECTURES: "x86_64"
     buildResult:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-giZEci'
+        Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-CFjKqy'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_bdd51/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_bdd51.dir/build.make CMakeFiles/cmTC_bdd51.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-giZEci'
-        Building CXX object CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_60fbb/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_60fbb.dir/build.make CMakeFiles/cmTC_60fbb.dir/build
+        gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-CFjKqy'
+        Building CXX object CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         OFFLOAD_TARGET_NAMES=nvptx-none
@@ -322,8 +323,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) 
-        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_bdd51.dir/'
-         /usr/libexec/gcc/aarch64-linux-gnu/13/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_bdd51.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccISxTf2.s
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_60fbb.dir/'
+         /usr/libexec/gcc/aarch64-linux-gnu/13/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_60fbb.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccOCrDzC.s
         GNU C++17 (Ubuntu 13.2.0-23ubuntu4) version 13.2.0 (aarch64-linux-gnu)
         	compiled by GNU C version 13.2.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -344,15 +345,15 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: ca86b4a3b882c14ba30e3a0fcc6dbf7f
-        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_bdd51.dir/'
-         as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccISxTf2.s
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_60fbb.dir/'
+         as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccOCrDzC.s
         GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_bdd51
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bdd51.dir/link.txt --verbose=1
-        /usr/bin/c++  -v CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_bdd51 
+        COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_60fbb
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_60fbb.dir/link.txt --verbose=1
+        /usr/bin/c++  -v -rdynamic CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_60fbb 
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper
@@ -365,10 +366,10 @@ events:
         gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) 
         COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_bdd51' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_bdd51.'
-         /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccxl4mI8.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_bdd51 /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_bdd51' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_bdd51.'
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-giZEci'
+        COLLECT_GCC_OPTIONS='-v' '-rdynamic' '-o' 'cmTC_60fbb' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_60fbb.'
+         /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0JwjA8.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu --as-needed -export-dynamic -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_60fbb /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-rdynamic' '-o' 'cmTC_60fbb' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_60fbb.'
+        gmake[1]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-CFjKqy'
         
       exitCode: 0
   -
@@ -376,7 +377,7 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed CXX implicit include dir info: rv=done
         found start of include info
@@ -404,17 +405,17 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
-        ignore line: [Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-giZEci']
+        ignore line: [Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-CFjKqy']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_bdd51/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_bdd51.dir/build.make CMakeFiles/cmTC_bdd51.dir/build]
-        ignore line: [gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-giZEci']
-        ignore line: [Building CXX object CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_60fbb/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_60fbb.dir/build.make CMakeFiles/cmTC_60fbb.dir/build]
+        ignore line: [gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-CFjKqy']
+        ignore line: [Building CXX object CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -fdiagnostics-color=always   -v -o CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
@@ -424,8 +425,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_bdd51.dir/']
-        ignore line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_bdd51.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccISxTf2.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_60fbb.dir/']
+        ignore line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_60fbb.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fdiagnostics-color=always -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccOCrDzC.s]
         ignore line: [GNU C++17 (Ubuntu 13.2.0-23ubuntu4) version 13.2.0 (aarch64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.2.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -446,15 +447,15 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: ca86b4a3b882c14ba30e3a0fcc6dbf7f]
-        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_bdd51.dir/']
-        ignore line: [ as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccISxTf2.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_60fbb.dir/']
+        ignore line: [ as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccOCrDzC.s]
         ignore line: [GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_bdd51]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bdd51.dir/link.txt --verbose=1]
-        ignore line: [/usr/bin/c++  -v CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_bdd51 ]
+        ignore line: [COLLECT_GCC_OPTIONS='-fdiagnostics-color=always' '-v' '-o' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_60fbb]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_60fbb.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/c++  -v -rdynamic CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_60fbb ]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper]
@@ -467,13 +468,13 @@ events:
         ignore line: [gcc version 13.2.0 (Ubuntu 13.2.0-23ubuntu4) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_bdd51' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_bdd51.']
-        link line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccxl4mI8.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_bdd51 /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-rdynamic' '-o' 'cmTC_60fbb' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_60fbb.']
+        link line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0JwjA8.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu --as-needed -export-dynamic -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_60fbb /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/aarch64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccxl4mI8.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc0JwjA8.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -483,6 +484,7 @@ events:
           arg [--eh-frame-hdr] ==> ignore
           arg [--hash-style=gnu] ==> ignore
           arg [--as-needed] ==> ignore
+          arg [-export-dynamic] ==> ignore
           arg [-dynamic-linker] ==> ignore
           arg [/lib/ld-linux-aarch64.so.1] ==> ignore
           arg [-X] ==> ignore
@@ -493,7 +495,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_bdd51] ==> ignore
+          arg [cmTC_60fbb] ==> ignore
           arg [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o]
@@ -505,7 +507,7 @@ events:
           arg [-L/usr/lib/aarch64-linux-gnu] ==> dir [/usr/lib/aarch64-linux-gnu]
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/aarch64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../..]
-          arg [CMakeFiles/cmTC_bdd51.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_60fbb.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -532,10 +534,6 @@ events:
         implicit fwks: []
       
       
-...
-
----
-events:
   -
     kind: "try_compile-v1"
     backtrace:
@@ -546,27 +544,27 @@ events:
     checks:
       - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
     directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-9X6Be3"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-9X6Be3"
+      source: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-srMNYJ"
+      binary: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-srMNYJ"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
+      CMAKE_MODULE_PATH: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/CMakeModules"
       CMAKE_OSX_ARCHITECTURES: "x86_64"
     buildResult:
       variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
       cached: true
       stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-9X6Be3'
+        Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-srMNYJ'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_a5e32/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_a5e32.dir/build.make CMakeFiles/cmTC_a5e32.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-9X6Be3'
-        Building CXX object CMakeFiles/cmTC_a5e32.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_a5e32.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-9X6Be3/src.cxx
-        Linking CXX executable cmTC_a5e32
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_a5e32.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_a5e32.dir/src.cxx.o -o cmTC_a5e32 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-9X6Be3'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_adcf9/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_adcf9.dir/build.make CMakeFiles/cmTC_adcf9.dir/build
+        gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-srMNYJ'
+        Building CXX object CMakeFiles/cmTC_adcf9.dir/src.cxx.o
+        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_adcf9.dir/src.cxx.o -c /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-srMNYJ/src.cxx
+        Linking CXX executable cmTC_adcf9
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_adcf9.dir/link.txt --verbose=1
+        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_adcf9.dir/src.cxx.o -o cmTC_adcf9 
+        gmake[1]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-srMNYJ'
         
       exitCode: 0
   -
@@ -579,27 +577,27 @@ events:
     checks:
       - "Performing Test HAVE_GCC_MSSE4.2__O3__FFAST_MATH__FUNROLL_LOOPS__FNO_OMIT_FRAME_POINTER__G"
     directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-zvRR0z"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-zvRR0z"
+      source: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2LTRBQ"
+      binary: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2LTRBQ"
     cmakeVariables:
       CMAKE_CXX_FLAGS: " -fpermissive -std=c++11 -Wall -Wextra "
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
+      CMAKE_MODULE_PATH: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/CMakeModules"
       CMAKE_OSX_ARCHITECTURES: "x86_64"
     buildResult:
       variable: "HAVE_GCC_MSSE4.2__O3__FFAST_MATH__FUNROLL_LOOPS__FNO_OMIT_FRAME_POINTER__G"
       cached: true
       stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-zvRR0z'
+        Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2LTRBQ'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8474d/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_8474d.dir/build.make CMakeFiles/cmTC_8474d.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-zvRR0z'
-        Building CXX object CMakeFiles/cmTC_8474d.dir/src.cxx.o
-        /usr/bin/c++   -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g -fdiagnostics-color=always   -DHAVE_GCC_MSSE4.2__O3__FFAST_MATH__FUNROLL_LOOPS__FNO_OMIT_FRAME_POINTER__G -o CMakeFiles/cmTC_8474d.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-zvRR0z/src.cxx
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9c701/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9c701.dir/build.make CMakeFiles/cmTC_9c701.dir/build
+        gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2LTRBQ'
+        Building CXX object CMakeFiles/cmTC_9c701.dir/src.cxx.o
+        /usr/bin/c++   -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g -fdiagnostics-color=always   -DHAVE_GCC_MSSE4.2__O3__FFAST_MATH__FUNROLL_LOOPS__FNO_OMIT_FRAME_POINTER__G -o CMakeFiles/cmTC_9c701.dir/src.cxx.o -c /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2LTRBQ/src.cxx
         \x1b[01m\x1b[Kc++:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Kunrecognized command-line option ‘\x1b[01m\x1b[K-msse4.2\x1b[m\x1b[K’
-        gmake[1]: *** [CMakeFiles/cmTC_8474d.dir/build.make:78: CMakeFiles/cmTC_8474d.dir/src.cxx.o] Error 1
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-zvRR0z'
-        gmake: *** [Makefile:127: cmTC_8474d/fast] Error 2
+        gmake[1]: *** [CMakeFiles/cmTC_9c701.dir/build.make:78: CMakeFiles/cmTC_9c701.dir/src.cxx.o] Error 1
+        gmake[1]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2LTRBQ'
+        gmake: *** [Makefile:127: cmTC_9c701/fast] Error 2
         
       exitCode: 2
 ...
@@ -616,27 +614,27 @@ events:
     checks:
       - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
     directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-pjKuej"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-pjKuej"
+      source: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3xUgoY"
+      binary: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3xUgoY"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
+      CMAKE_MODULE_PATH: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/CMakeModules"
       CMAKE_OSX_ARCHITECTURES: "x86_64"
     buildResult:
       variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
       cached: true
       stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-pjKuej'
+        Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3xUgoY'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3df25/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_3df25.dir/build.make CMakeFiles/cmTC_3df25.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-pjKuej'
-        Building CXX object CMakeFiles/cmTC_3df25.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_3df25.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-pjKuej/src.cxx
-        Linking CXX executable cmTC_3df25
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3df25.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_3df25.dir/src.cxx.o -o cmTC_3df25 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-pjKuej'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c2559/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c2559.dir/build.make CMakeFiles/cmTC_c2559.dir/build
+        gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3xUgoY'
+        Building CXX object CMakeFiles/cmTC_c2559.dir/src.cxx.o
+        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_c2559.dir/src.cxx.o -c /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3xUgoY/src.cxx
+        Linking CXX executable cmTC_c2559
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c2559.dir/link.txt --verbose=1
+        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_c2559.dir/src.cxx.o -o cmTC_c2559 
+        gmake[1]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3xUgoY'
         
       exitCode: 0
 ...
@@ -653,29 +651,29 @@ events:
     checks:
       - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
     directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx"
+      source: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D"
+      binary: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
+      CMAKE_MODULE_PATH: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/CMakeModules"
       CMAKE_OSX_ARCHITECTURES: "x86_64"
     buildResult:
       variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
       cached: true
       stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx'
+        Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3f809/fast
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_3f809.dir/build.make CMakeFiles/cmTC_3f809.dir/build
-        gmake[2]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx'
-        Building CXX object CMakeFiles/cmTC_3f809.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -o CMakeFiles/cmTC_3f809.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx/src.cxx
-        Linking CXX executable cmTC_3f809
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3f809.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_3f809.dir/src.cxx.o -o cmTC_3f809 
-        gmake[2]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx'
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-vCcpHx'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_fdd0b/fast
+        gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_fdd0b.dir/build.make CMakeFiles/cmTC_fdd0b.dir/build
+        gmake[2]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D'
+        Building CXX object CMakeFiles/cmTC_fdd0b.dir/src.cxx.o
+        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -o CMakeFiles/cmTC_fdd0b.dir/src.cxx.o -c /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D/src.cxx
+        Linking CXX executable cmTC_fdd0b
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_fdd0b.dir/link.txt --verbose=1
+        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_fdd0b.dir/src.cxx.o -o cmTC_fdd0b 
+        gmake[2]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D'
+        gmake[1]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-VnUw4D'
         
       exitCode: 0
 ...
@@ -692,251 +690,27 @@ events:
     checks:
       - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
     directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-1rr1Dj"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-1rr1Dj"
+      source: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-490uGe"
+      binary: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-490uGe"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
+      CMAKE_MODULE_PATH: "/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/CMakeModules"
       CMAKE_OSX_ARCHITECTURES: "x86_64"
     buildResult:
       variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
       cached: true
       stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-1rr1Dj'
+        Change Dir: '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-490uGe'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_73758/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_73758.dir/build.make CMakeFiles/cmTC_73758.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-1rr1Dj'
-        Building CXX object CMakeFiles/cmTC_73758.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_73758.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-1rr1Dj/src.cxx
-        Linking CXX executable cmTC_73758
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_73758.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_73758.dir/src.cxx.o -o cmTC_73758 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-1rr1Dj'
-        
-      exitCode: 0
-...
-
----
-events:
-  -
-    kind: "try_compile-v1"
-    backtrace:
-      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
-      - "/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
-      - "CMakeModules/AppendCompilerFlags.cmake:32 (check_cxx_source_compiles)"
-      - "CMakeLists.txt:26 (append_cxx_compiler_flags)"
-    checks:
-      - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-    directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2hitDG"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2hitDG"
-    cmakeVariables:
-      CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
-      CMAKE_OSX_ARCHITECTURES: "x86_64"
-    buildResult:
-      variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-      cached: true
-      stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2hitDG'
-        
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_40d98/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_40d98.dir/build.make CMakeFiles/cmTC_40d98.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2hitDG'
-        Building CXX object CMakeFiles/cmTC_40d98.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_40d98.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2hitDG/src.cxx
-        Linking CXX executable cmTC_40d98
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_40d98.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_40d98.dir/src.cxx.o -o cmTC_40d98 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-2hitDG'
-        
-      exitCode: 0
-...
-
----
-events:
-  -
-    kind: "try_compile-v1"
-    backtrace:
-      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
-      - "/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
-      - "CMakeModules/AppendCompilerFlags.cmake:32 (check_cxx_source_compiles)"
-      - "CMakeLists.txt:26 (append_cxx_compiler_flags)"
-    checks:
-      - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-    directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3zFni6"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3zFni6"
-    cmakeVariables:
-      CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
-      CMAKE_OSX_ARCHITECTURES: "x86_64"
-    buildResult:
-      variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-      cached: true
-      stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3zFni6'
-        
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_68818/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_68818.dir/build.make CMakeFiles/cmTC_68818.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3zFni6'
-        Building CXX object CMakeFiles/cmTC_68818.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_68818.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3zFni6/src.cxx
-        Linking CXX executable cmTC_68818
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_68818.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_68818.dir/src.cxx.o -o cmTC_68818 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-3zFni6'
-        
-      exitCode: 0
-...
-
----
-events:
-  -
-    kind: "try_compile-v1"
-    backtrace:
-      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
-      - "/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
-      - "CMakeModules/AppendCompilerFlags.cmake:32 (check_cxx_source_compiles)"
-      - "CMakeLists.txt:26 (append_cxx_compiler_flags)"
-    checks:
-      - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-    directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-FW6bH0"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-FW6bH0"
-    cmakeVariables:
-      CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
-      CMAKE_OSX_ARCHITECTURES: "x86_64"
-    buildResult:
-      variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-      cached: true
-      stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-FW6bH0'
-        
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_54d62/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_54d62.dir/build.make CMakeFiles/cmTC_54d62.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-FW6bH0'
-        Building CXX object CMakeFiles/cmTC_54d62.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_54d62.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-FW6bH0/src.cxx
-        Linking CXX executable cmTC_54d62
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_54d62.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_54d62.dir/src.cxx.o -o cmTC_54d62 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-FW6bH0'
-        
-      exitCode: 0
-...
-
----
-events:
-  -
-    kind: "try_compile-v1"
-    backtrace:
-      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
-      - "/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
-      - "CMakeModules/AppendCompilerFlags.cmake:32 (check_cxx_source_compiles)"
-      - "CMakeLists.txt:26 (append_cxx_compiler_flags)"
-    checks:
-      - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-    directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-7wOOXd"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-7wOOXd"
-    cmakeVariables:
-      CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
-      CMAKE_OSX_ARCHITECTURES: "x86_64"
-    buildResult:
-      variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-      cached: true
-      stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-7wOOXd'
-        
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_684d9/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_684d9.dir/build.make CMakeFiles/cmTC_684d9.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-7wOOXd'
-        Building CXX object CMakeFiles/cmTC_684d9.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_684d9.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-7wOOXd/src.cxx
-        Linking CXX executable cmTC_684d9
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_684d9.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_684d9.dir/src.cxx.o -o cmTC_684d9 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-7wOOXd'
-        
-      exitCode: 0
-...
-
----
-events:
-  -
-    kind: "try_compile-v1"
-    backtrace:
-      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
-      - "/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
-      - "CMakeModules/AppendCompilerFlags.cmake:32 (check_cxx_source_compiles)"
-      - "CMakeLists.txt:26 (append_cxx_compiler_flags)"
-    checks:
-      - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-    directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n"
-    cmakeVariables:
-      CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
-      CMAKE_OSX_ARCHITECTURES: "x86_64"
-    buildResult:
-      variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-      cached: true
-      stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n'
-        
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3cf06/fast
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_3cf06.dir/build.make CMakeFiles/cmTC_3cf06.dir/build
-        gmake[2]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n'
-        Building CXX object CMakeFiles/cmTC_3cf06.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -o CMakeFiles/cmTC_3cf06.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n/src.cxx
-        Linking CXX executable cmTC_3cf06
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3cf06.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_3cf06.dir/src.cxx.o -o cmTC_3cf06 
-        gmake[2]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n'
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-hG7a1n'
-        
-      exitCode: 0
-...
-
----
-events:
-  -
-    kind: "try_compile-v1"
-    backtrace:
-      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
-      - "/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
-      - "CMakeModules/AppendCompilerFlags.cmake:32 (check_cxx_source_compiles)"
-      - "CMakeLists.txt:26 (append_cxx_compiler_flags)"
-    checks:
-      - "Performing Test HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-    directories:
-      source: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JpT6Hq"
-      binary: "/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JpT6Hq"
-    cmakeVariables:
-      CMAKE_CXX_FLAGS: ""
-      CMAKE_MODULE_PATH: "/tmp/tmp.al93siDyvC/CMakeModules"
-      CMAKE_OSX_ARCHITECTURES: "x86_64"
-    buildResult:
-      variable: "HAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_"
-      cached: true
-      stdout: |
-        Change Dir: '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JpT6Hq'
-        
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_93a61/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_93a61.dir/build.make CMakeFiles/cmTC_93a61.dir/build
-        gmake[1]: Entering directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JpT6Hq'
-        Building CXX object CMakeFiles/cmTC_93a61.dir/src.cxx.o
-        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_93a61.dir/src.cxx.o -c /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JpT6Hq/src.cxx
-        Linking CXX executable cmTC_93a61
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_93a61.dir/link.txt --verbose=1
-        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_93a61.dir/src.cxx.o -o cmTC_93a61 
-        gmake[1]: Leaving directory '/tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-JpT6Hq'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d52c6/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d52c6.dir/build.make CMakeFiles/cmTC_d52c6.dir/build
+        gmake[1]: Entering directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-490uGe'
+        Building CXX object CMakeFiles/cmTC_d52c6.dir/src.cxx.o
+        /usr/bin/c++ -DHAVE_GCC_FPERMISSIVE__STD=C__11__WALL__WEXTRA_  -fpermissive -std=c++11 -Wall -Wextra -fdiagnostics-color=always -o CMakeFiles/cmTC_d52c6.dir/src.cxx.o -c /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-490uGe/src.cxx
+        Linking CXX executable cmTC_d52c6
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d52c6.dir/link.txt --verbose=1
+        /usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra -rdynamic CMakeFiles/cmTC_d52c6.dir/src.cxx.o -o cmTC_d52c6 
+        gmake[1]: Leaving directory '/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-490uGe'
         
       exitCode: 0
 ...

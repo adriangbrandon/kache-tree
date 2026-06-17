@@ -1,13 +1,4 @@
-/usr/bin/cmake -DCMAKE_BUILD_TYPE=Debug -G "CodeBlocks - Unix Makefiles" -S /tmp/tmp.al93siDyvC -B /tmp/tmp.al93siDyvC/cmake-build-debug
-CMake Deprecation Warning:
-  Support for "Extra Generators" like
-
-    CodeBlocks
-
-  is deprecated and will be removed from a future version of CMake.  IDEs may
-  use the cmake-file-api(7) to view CMake-generated project build trees.
-
-
+/usr/bin/cmake -DCMAKE_BUILD_TYPE=Debug -G "Unix Makefiles" -S /tmp/tmp.kGXXR1l1lj/kdtree-dfuds -B /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug
 CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
   Compatibility with CMake < 3.5 will be removed from a future version of
   CMake.
@@ -35,6 +26,6 @@ This warning is for project developers.  Use -Wno-dev to suppress it.
 -- Could not find support for SSE4.1 on this machine.
 -- Could not find support for SSE4.2 on this machine.
 -- CPU does NOT support SSE4.2
--- Configuring done (0.1s)
--- Generating done (0.0s)
--- Build files have been written to: /tmp/tmp.al93siDyvC/cmake-build-debug
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug

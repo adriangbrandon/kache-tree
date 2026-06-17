@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/adrian/include -I/tmp/tmp.al93siDyvC/include
+CXX_INCLUDES = -I/home/adrian/include -I/tmp/tmp.kGXXR1l1lj/kdtree-dfuds/include
 
 CXX_FLAGS =  -fpermissive -std=c++11 -Wall -Wextra  -g -fdiagnostics-color=always
 

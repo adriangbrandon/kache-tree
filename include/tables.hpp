@@ -56,7 +56,7 @@ namespace cds {
                         //Internal node
                         uint8_t ones = sdsl::bits::cnt(i);
                         e = ones - 1;
-                        m = (ones > 0) ? 1 : 0;
+                        m = (e > 0) ? 1 : 0;
                         M = ones;
                         n = (ones == 2) ? 2 : 1;
                         elems = 0;
@@ -155,7 +155,7 @@ namespace cds {
                         //Internal node
                         uint8_t ones = sdsl::bits::cnt(i);
                         e = ones - 1;
-                        m = (ones > 0) ? 1 : 0;
+                        m = (e > 0) ? 1 : 0;
                         elems = 0;
                     }
                     table[i].e = e;
@@ -226,7 +226,7 @@ namespace cds {
                         //Internal node
                         uint8_t ones = sdsl::bits::cnt(i);
                         e = ones - 1;
-                        m = (ones > 0) ? 1 : 0;
+                        m = (e > 0) ? 1 : 0;
                         elems = 0;
                     }
                     table[i].e = e;

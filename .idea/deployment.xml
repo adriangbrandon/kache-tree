@@ -2,13 +2,15 @@
 <project version="4">
   <component name="PublishConfigData" remoteFilesAllowedToDisappearOnAutoupload="false">
     <serverData>
-      <paths name="Remote Host (f9a2f8f8-b113-4b76-afa7-4ba5f4a1e88e)">
+      <paths name="Remote (f9a2f8f8-b113-4b76-afa7-4ba5f4a1e88e)">
         <serverdata>
           <mappings>
-            <mapping deploy="/tmp/tmp.al93siDyvC" local="$PROJECT_DIR$" />
+            <mapping deploy="/tmp/tmp.kGXXR1l1lj/kdtree-dfuds" local="$PROJECT_DIR$" />
           </mappings>
           <excludedPaths>
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-release" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-asan-debug" />
           </excludedPaths>
         </serverdata>
       </paths>

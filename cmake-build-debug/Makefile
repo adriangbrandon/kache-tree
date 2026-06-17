@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /tmp/tmp.al93siDyvC
+CMAKE_SOURCE_DIR = /tmp/tmp.kGXXR1l1lj/kdtree-dfuds
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /tmp/tmp.al93siDyvC/cmake-build-debug
+CMAKE_BINARY_DIR = /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles /tmp/tmp.al93siDyvC/cmake-build-debug//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /tmp/tmp.al93siDyvC/cmake-build-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /tmp/tmp.kGXXR1l1lj/kdtree-dfuds/cmake-build-debug/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -129,29 +129,695 @@ main/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/build
 .PHONY : main/fast
 
-lib/rmM_tree_algorithm.o: lib/rmM_tree_algorithm.cpp.o
-.PHONY : lib/rmM_tree_algorithm.o
+#=============================================================================
+# Target rules for targets named test-k2tree
+
+# Build rule for target.
+test-k2tree: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test-k2tree
+.PHONY : test-k2tree
+
+# fast build rule for target.
+test-k2tree/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-k2tree.dir/build.make CMakeFiles/test-k2tree.dir/build
+.PHONY : test-k2tree/fast
+
+#=============================================================================
+# Target rules for targets named test-sum
+
+# Build rule for target.
+test-sum: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test-sum
+.PHONY : test-sum
+
+# fast build rule for target.
+test-sum/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-sum.dir/build.make CMakeFiles/test-sum.dir/build
+.PHONY : test-sum/fast
+
+#=============================================================================
+# Target rules for targets named test-mult
+
+# Build rule for target.
+test-mult: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test-mult
+.PHONY : test-mult
+
+# fast build rule for target.
+test-mult/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-mult.dir/build.make CMakeFiles/test-mult.dir/build
+.PHONY : test-mult/fast
+
+#=============================================================================
+# Target rules for targets named test-operations
+
+# Build rule for target.
+test-operations: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test-operations
+.PHONY : test-operations
+
+# fast build rule for target.
+test-operations/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-operations.dir/build.make CMakeFiles/test-operations.dir/build
+.PHONY : test-operations/fast
+
+#=============================================================================
+# Target rules for targets named build-k2tree
+
+# Build rule for target.
+build-k2tree: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 build-k2tree
+.PHONY : build-k2tree
+
+# fast build rule for target.
+build-k2tree/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree.dir/build.make CMakeFiles/build-k2tree.dir/build
+.PHONY : build-k2tree/fast
+
+#=============================================================================
+# Target rules for targets named build-k2tree-pio-rrr
+
+# Build rule for target.
+build-k2tree-pio-rrr: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 build-k2tree-pio-rrr
+.PHONY : build-k2tree-pio-rrr
+
+# fast build rule for target.
+build-k2tree-pio-rrr/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-rrr.dir/build.make CMakeFiles/build-k2tree-pio-rrr.dir/build
+.PHONY : build-k2tree-pio-rrr/fast
+
+#=============================================================================
+# Target rules for targets named build-k2tree-pio-sd
+
+# Build rule for target.
+build-k2tree-pio-sd: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 build-k2tree-pio-sd
+.PHONY : build-k2tree-pio-sd
+
+# fast build rule for target.
+build-k2tree-pio-sd/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-sd.dir/build.make CMakeFiles/build-k2tree-pio-sd.dir/build
+.PHONY : build-k2tree-pio-sd/fast
+
+#=============================================================================
+# Target rules for targets named exp-mult-k2tree
+
+# Build rule for target.
+exp-mult-k2tree: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-mult-k2tree
+.PHONY : exp-mult-k2tree
+
+# fast build rule for target.
+exp-mult-k2tree/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree.dir/build.make CMakeFiles/exp-mult-k2tree.dir/build
+.PHONY : exp-mult-k2tree/fast
+
+#=============================================================================
+# Target rules for targets named exp-sum-k2tree
+
+# Build rule for target.
+exp-sum-k2tree: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-sum-k2tree
+.PHONY : exp-sum-k2tree
+
+# fast build rule for target.
+exp-sum-k2tree/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree.dir/build.make CMakeFiles/exp-sum-k2tree.dir/build
+.PHONY : exp-sum-k2tree/fast
+
+#=============================================================================
+# Target rules for targets named read_pairs
+
+# Build rule for target.
+read_pairs: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 read_pairs
+.PHONY : read_pairs
+
+# fast build rule for target.
+read_pairs/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/read_pairs.dir/build.make CMakeFiles/read_pairs.dir/build
+.PHONY : read_pairs/fast
+
+#=============================================================================
+# Target rules for targets named exp-mult-k2tree-D
+
+# Build rule for target.
+exp-mult-k2tree-D: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-mult-k2tree-D
+.PHONY : exp-mult-k2tree-D
+
+# fast build rule for target.
+exp-mult-k2tree-D/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D.dir/build.make CMakeFiles/exp-mult-k2tree-D.dir/build
+.PHONY : exp-mult-k2tree-D/fast
+
+#=============================================================================
+# Target rules for targets named exp-mult-k2tree-D-v2
+
+# Build rule for target.
+exp-mult-k2tree-D-v2: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-mult-k2tree-D-v2
+.PHONY : exp-mult-k2tree-D-v2
+
+# fast build rule for target.
+exp-mult-k2tree-D-v2/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v2.dir/build.make CMakeFiles/exp-mult-k2tree-D-v2.dir/build
+.PHONY : exp-mult-k2tree-D-v2/fast
+
+#=============================================================================
+# Target rules for targets named exp-mult-k2tree-D-v3
+
+# Build rule for target.
+exp-mult-k2tree-D-v3: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-mult-k2tree-D-v3
+.PHONY : exp-mult-k2tree-D-v3
+
+# fast build rule for target.
+exp-mult-k2tree-D-v3/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v3.dir/build.make CMakeFiles/exp-mult-k2tree-D-v3.dir/build
+.PHONY : exp-mult-k2tree-D-v3/fast
+
+#=============================================================================
+# Target rules for targets named exp-mult-k2tree-D-v4
+
+# Build rule for target.
+exp-mult-k2tree-D-v4: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-mult-k2tree-D-v4
+.PHONY : exp-mult-k2tree-D-v4
+
+# fast build rule for target.
+exp-mult-k2tree-D-v4/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v4.dir/build.make CMakeFiles/exp-mult-k2tree-D-v4.dir/build
+.PHONY : exp-mult-k2tree-D-v4/fast
+
+#=============================================================================
+# Target rules for targets named exp-clos-k2tree-D-v4
+
+# Build rule for target.
+exp-clos-k2tree-D-v4: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-clos-k2tree-D-v4
+.PHONY : exp-clos-k2tree-D-v4
+
+# fast build rule for target.
+exp-clos-k2tree-D-v4/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-clos-k2tree-D-v4.dir/build.make CMakeFiles/exp-clos-k2tree-D-v4.dir/build
+.PHONY : exp-clos-k2tree-D-v4/fast
+
+#=============================================================================
+# Target rules for targets named exp-sum-k2tree-D
+
+# Build rule for target.
+exp-sum-k2tree-D: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-sum-k2tree-D
+.PHONY : exp-sum-k2tree-D
+
+# fast build rule for target.
+exp-sum-k2tree-D/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree-D.dir/build.make CMakeFiles/exp-sum-k2tree-D.dir/build
+.PHONY : exp-sum-k2tree-D/fast
+
+#=============================================================================
+# Target rules for targets named exp-mult-k2tree-D-pio-rrr
+
+# Build rule for target.
+exp-mult-k2tree-D-pio-rrr: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-mult-k2tree-D-pio-rrr
+.PHONY : exp-mult-k2tree-D-pio-rrr
+
+# fast build rule for target.
+exp-mult-k2tree-D-pio-rrr/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build
+.PHONY : exp-mult-k2tree-D-pio-rrr/fast
+
+#=============================================================================
+# Target rules for targets named exp-mult-k2tree-D-pio-sd
+
+# Build rule for target.
+exp-mult-k2tree-D-pio-sd: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 exp-mult-k2tree-D-pio-sd
+.PHONY : exp-mult-k2tree-D-pio-sd
+
+# fast build rule for target.
+exp-mult-k2tree-D-pio-sd/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build
+.PHONY : exp-mult-k2tree-D-pio-sd/fast
+
+#=============================================================================
+# Target rules for targets named generate
+
+# Build rule for target.
+generate: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 generate
+.PHONY : generate
+
+# fast build rule for target.
+generate/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/generate.dir/build.make CMakeFiles/generate.dir/build
+.PHONY : generate/fast
+
+#=============================================================================
+# Target rules for targets named test-pioneers
+
+# Build rule for target.
+test-pioneers: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test-pioneers
+.PHONY : test-pioneers
+
+# fast build rule for target.
+test-pioneers/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-pioneers.dir/build.make CMakeFiles/test-pioneers.dir/build
+.PHONY : test-pioneers/fast
+
+#=============================================================================
+# Target rules for targets named webgraph2pair
+
+# Build rule for target.
+webgraph2pair: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 webgraph2pair
+.PHONY : webgraph2pair
+
+# fast build rule for target.
+webgraph2pair/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/webgraph2pair.dir/build.make CMakeFiles/webgraph2pair.dir/build
+.PHONY : webgraph2pair/fast
+
+lib/rmM_tree_algorithm_lite.o: lib/rmM_tree_algorithm_lite.cpp.o
+.PHONY : lib/rmM_tree_algorithm_lite.o
 
 # target to build an object file
-lib/rmM_tree_algorithm.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/lib/rmM_tree_algorithm.cpp.o
-.PHONY : lib/rmM_tree_algorithm.cpp.o
+lib/rmM_tree_algorithm_lite.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-k2tree.dir/build.make CMakeFiles/test-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-sum.dir/build.make CMakeFiles/test-sum.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-mult.dir/build.make CMakeFiles/test-mult.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-operations.dir/build.make CMakeFiles/test-operations.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree.dir/build.make CMakeFiles/build-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-rrr.dir/build.make CMakeFiles/build-k2tree-pio-rrr.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-sd.dir/build.make CMakeFiles/build-k2tree-pio-sd.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree.dir/build.make CMakeFiles/exp-mult-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree.dir/build.make CMakeFiles/exp-sum-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/read_pairs.dir/build.make CMakeFiles/read_pairs.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D.dir/build.make CMakeFiles/exp-mult-k2tree-D.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v2.dir/build.make CMakeFiles/exp-mult-k2tree-D-v2.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v3.dir/build.make CMakeFiles/exp-mult-k2tree-D-v3.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v4.dir/build.make CMakeFiles/exp-mult-k2tree-D-v4.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-clos-k2tree-D-v4.dir/build.make CMakeFiles/exp-clos-k2tree-D-v4.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree-D.dir/build.make CMakeFiles/exp-sum-k2tree-D.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/lib/rmM_tree_algorithm_lite.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-pioneers.dir/build.make CMakeFiles/test-pioneers.dir/lib/rmM_tree_algorithm_lite.cpp.o
+.PHONY : lib/rmM_tree_algorithm_lite.cpp.o
 
-lib/rmM_tree_algorithm.i: lib/rmM_tree_algorithm.cpp.i
-.PHONY : lib/rmM_tree_algorithm.i
+lib/rmM_tree_algorithm_lite.i: lib/rmM_tree_algorithm_lite.cpp.i
+.PHONY : lib/rmM_tree_algorithm_lite.i
 
 # target to preprocess a source file
-lib/rmM_tree_algorithm.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/lib/rmM_tree_algorithm.cpp.i
-.PHONY : lib/rmM_tree_algorithm.cpp.i
+lib/rmM_tree_algorithm_lite.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-k2tree.dir/build.make CMakeFiles/test-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-sum.dir/build.make CMakeFiles/test-sum.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-mult.dir/build.make CMakeFiles/test-mult.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-operations.dir/build.make CMakeFiles/test-operations.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree.dir/build.make CMakeFiles/build-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-rrr.dir/build.make CMakeFiles/build-k2tree-pio-rrr.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-sd.dir/build.make CMakeFiles/build-k2tree-pio-sd.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree.dir/build.make CMakeFiles/exp-mult-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree.dir/build.make CMakeFiles/exp-sum-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/read_pairs.dir/build.make CMakeFiles/read_pairs.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D.dir/build.make CMakeFiles/exp-mult-k2tree-D.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v2.dir/build.make CMakeFiles/exp-mult-k2tree-D-v2.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v3.dir/build.make CMakeFiles/exp-mult-k2tree-D-v3.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v4.dir/build.make CMakeFiles/exp-mult-k2tree-D-v4.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-clos-k2tree-D-v4.dir/build.make CMakeFiles/exp-clos-k2tree-D-v4.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree-D.dir/build.make CMakeFiles/exp-sum-k2tree-D.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/lib/rmM_tree_algorithm_lite.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-pioneers.dir/build.make CMakeFiles/test-pioneers.dir/lib/rmM_tree_algorithm_lite.cpp.i
+.PHONY : lib/rmM_tree_algorithm_lite.cpp.i
 
-lib/rmM_tree_algorithm.s: lib/rmM_tree_algorithm.cpp.s
-.PHONY : lib/rmM_tree_algorithm.s
+lib/rmM_tree_algorithm_lite.s: lib/rmM_tree_algorithm_lite.cpp.s
+.PHONY : lib/rmM_tree_algorithm_lite.s
 
 # target to generate assembly for a file
-lib/rmM_tree_algorithm.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/lib/rmM_tree_algorithm.cpp.s
-.PHONY : lib/rmM_tree_algorithm.cpp.s
+lib/rmM_tree_algorithm_lite.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-k2tree.dir/build.make CMakeFiles/test-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-sum.dir/build.make CMakeFiles/test-sum.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-mult.dir/build.make CMakeFiles/test-mult.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-operations.dir/build.make CMakeFiles/test-operations.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree.dir/build.make CMakeFiles/build-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-rrr.dir/build.make CMakeFiles/build-k2tree-pio-rrr.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-sd.dir/build.make CMakeFiles/build-k2tree-pio-sd.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree.dir/build.make CMakeFiles/exp-mult-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree.dir/build.make CMakeFiles/exp-sum-k2tree.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/read_pairs.dir/build.make CMakeFiles/read_pairs.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D.dir/build.make CMakeFiles/exp-mult-k2tree-D.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v2.dir/build.make CMakeFiles/exp-mult-k2tree-D-v2.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v3.dir/build.make CMakeFiles/exp-mult-k2tree-D-v3.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v4.dir/build.make CMakeFiles/exp-mult-k2tree-D-v4.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-clos-k2tree-D-v4.dir/build.make CMakeFiles/exp-clos-k2tree-D-v4.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree-D.dir/build.make CMakeFiles/exp-sum-k2tree-D.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/lib/rmM_tree_algorithm_lite.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-pioneers.dir/build.make CMakeFiles/test-pioneers.dir/lib/rmM_tree_algorithm_lite.cpp.s
+.PHONY : lib/rmM_tree_algorithm_lite.cpp.s
+
+src/build-k2tree-pio-rrr.o: src/build-k2tree-pio-rrr.cpp.o
+.PHONY : src/build-k2tree-pio-rrr.o
+
+# target to build an object file
+src/build-k2tree-pio-rrr.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-rrr.dir/build.make CMakeFiles/build-k2tree-pio-rrr.dir/src/build-k2tree-pio-rrr.cpp.o
+.PHONY : src/build-k2tree-pio-rrr.cpp.o
+
+src/build-k2tree-pio-rrr.i: src/build-k2tree-pio-rrr.cpp.i
+.PHONY : src/build-k2tree-pio-rrr.i
+
+# target to preprocess a source file
+src/build-k2tree-pio-rrr.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-rrr.dir/build.make CMakeFiles/build-k2tree-pio-rrr.dir/src/build-k2tree-pio-rrr.cpp.i
+.PHONY : src/build-k2tree-pio-rrr.cpp.i
+
+src/build-k2tree-pio-rrr.s: src/build-k2tree-pio-rrr.cpp.s
+.PHONY : src/build-k2tree-pio-rrr.s
+
+# target to generate assembly for a file
+src/build-k2tree-pio-rrr.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-rrr.dir/build.make CMakeFiles/build-k2tree-pio-rrr.dir/src/build-k2tree-pio-rrr.cpp.s
+.PHONY : src/build-k2tree-pio-rrr.cpp.s
+
+src/build-k2tree-pio-sd.o: src/build-k2tree-pio-sd.cpp.o
+.PHONY : src/build-k2tree-pio-sd.o
+
+# target to build an object file
+src/build-k2tree-pio-sd.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-sd.dir/build.make CMakeFiles/build-k2tree-pio-sd.dir/src/build-k2tree-pio-sd.cpp.o
+.PHONY : src/build-k2tree-pio-sd.cpp.o
+
+src/build-k2tree-pio-sd.i: src/build-k2tree-pio-sd.cpp.i
+.PHONY : src/build-k2tree-pio-sd.i
+
+# target to preprocess a source file
+src/build-k2tree-pio-sd.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-sd.dir/build.make CMakeFiles/build-k2tree-pio-sd.dir/src/build-k2tree-pio-sd.cpp.i
+.PHONY : src/build-k2tree-pio-sd.cpp.i
+
+src/build-k2tree-pio-sd.s: src/build-k2tree-pio-sd.cpp.s
+.PHONY : src/build-k2tree-pio-sd.s
+
+# target to generate assembly for a file
+src/build-k2tree-pio-sd.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree-pio-sd.dir/build.make CMakeFiles/build-k2tree-pio-sd.dir/src/build-k2tree-pio-sd.cpp.s
+.PHONY : src/build-k2tree-pio-sd.cpp.s
+
+src/build-k2tree.o: src/build-k2tree.cpp.o
+.PHONY : src/build-k2tree.o
+
+# target to build an object file
+src/build-k2tree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree.dir/build.make CMakeFiles/build-k2tree.dir/src/build-k2tree.cpp.o
+.PHONY : src/build-k2tree.cpp.o
+
+src/build-k2tree.i: src/build-k2tree.cpp.i
+.PHONY : src/build-k2tree.i
+
+# target to preprocess a source file
+src/build-k2tree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree.dir/build.make CMakeFiles/build-k2tree.dir/src/build-k2tree.cpp.i
+.PHONY : src/build-k2tree.cpp.i
+
+src/build-k2tree.s: src/build-k2tree.cpp.s
+.PHONY : src/build-k2tree.s
+
+# target to generate assembly for a file
+src/build-k2tree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/build-k2tree.dir/build.make CMakeFiles/build-k2tree.dir/src/build-k2tree.cpp.s
+.PHONY : src/build-k2tree.cpp.s
+
+src/exp-clos-k2tree-D-v4.o: src/exp-clos-k2tree-D-v4.cpp.o
+.PHONY : src/exp-clos-k2tree-D-v4.o
+
+# target to build an object file
+src/exp-clos-k2tree-D-v4.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-clos-k2tree-D-v4.dir/build.make CMakeFiles/exp-clos-k2tree-D-v4.dir/src/exp-clos-k2tree-D-v4.cpp.o
+.PHONY : src/exp-clos-k2tree-D-v4.cpp.o
+
+src/exp-clos-k2tree-D-v4.i: src/exp-clos-k2tree-D-v4.cpp.i
+.PHONY : src/exp-clos-k2tree-D-v4.i
+
+# target to preprocess a source file
+src/exp-clos-k2tree-D-v4.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-clos-k2tree-D-v4.dir/build.make CMakeFiles/exp-clos-k2tree-D-v4.dir/src/exp-clos-k2tree-D-v4.cpp.i
+.PHONY : src/exp-clos-k2tree-D-v4.cpp.i
+
+src/exp-clos-k2tree-D-v4.s: src/exp-clos-k2tree-D-v4.cpp.s
+.PHONY : src/exp-clos-k2tree-D-v4.s
+
+# target to generate assembly for a file
+src/exp-clos-k2tree-D-v4.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-clos-k2tree-D-v4.dir/build.make CMakeFiles/exp-clos-k2tree-D-v4.dir/src/exp-clos-k2tree-D-v4.cpp.s
+.PHONY : src/exp-clos-k2tree-D-v4.cpp.s
+
+src/exp-mult-k2tree-D-pio-rrr.o: src/exp-mult-k2tree-D-pio-rrr.cpp.o
+.PHONY : src/exp-mult-k2tree-D-pio-rrr.o
+
+# target to build an object file
+src/exp-mult-k2tree-D-pio-rrr.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/src/exp-mult-k2tree-D-pio-rrr.cpp.o
+.PHONY : src/exp-mult-k2tree-D-pio-rrr.cpp.o
+
+src/exp-mult-k2tree-D-pio-rrr.i: src/exp-mult-k2tree-D-pio-rrr.cpp.i
+.PHONY : src/exp-mult-k2tree-D-pio-rrr.i
+
+# target to preprocess a source file
+src/exp-mult-k2tree-D-pio-rrr.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/src/exp-mult-k2tree-D-pio-rrr.cpp.i
+.PHONY : src/exp-mult-k2tree-D-pio-rrr.cpp.i
+
+src/exp-mult-k2tree-D-pio-rrr.s: src/exp-mult-k2tree-D-pio-rrr.cpp.s
+.PHONY : src/exp-mult-k2tree-D-pio-rrr.s
+
+# target to generate assembly for a file
+src/exp-mult-k2tree-D-pio-rrr.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-rrr.dir/src/exp-mult-k2tree-D-pio-rrr.cpp.s
+.PHONY : src/exp-mult-k2tree-D-pio-rrr.cpp.s
+
+src/exp-mult-k2tree-D-pio-sd.o: src/exp-mult-k2tree-D-pio-sd.cpp.o
+.PHONY : src/exp-mult-k2tree-D-pio-sd.o
+
+# target to build an object file
+src/exp-mult-k2tree-D-pio-sd.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/src/exp-mult-k2tree-D-pio-sd.cpp.o
+.PHONY : src/exp-mult-k2tree-D-pio-sd.cpp.o
+
+src/exp-mult-k2tree-D-pio-sd.i: src/exp-mult-k2tree-D-pio-sd.cpp.i
+.PHONY : src/exp-mult-k2tree-D-pio-sd.i
+
+# target to preprocess a source file
+src/exp-mult-k2tree-D-pio-sd.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/src/exp-mult-k2tree-D-pio-sd.cpp.i
+.PHONY : src/exp-mult-k2tree-D-pio-sd.cpp.i
+
+src/exp-mult-k2tree-D-pio-sd.s: src/exp-mult-k2tree-D-pio-sd.cpp.s
+.PHONY : src/exp-mult-k2tree-D-pio-sd.s
+
+# target to generate assembly for a file
+src/exp-mult-k2tree-D-pio-sd.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/build.make CMakeFiles/exp-mult-k2tree-D-pio-sd.dir/src/exp-mult-k2tree-D-pio-sd.cpp.s
+.PHONY : src/exp-mult-k2tree-D-pio-sd.cpp.s
+
+src/exp-mult-k2tree-D-v2.o: src/exp-mult-k2tree-D-v2.cpp.o
+.PHONY : src/exp-mult-k2tree-D-v2.o
+
+# target to build an object file
+src/exp-mult-k2tree-D-v2.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v2.dir/build.make CMakeFiles/exp-mult-k2tree-D-v2.dir/src/exp-mult-k2tree-D-v2.cpp.o
+.PHONY : src/exp-mult-k2tree-D-v2.cpp.o
+
+src/exp-mult-k2tree-D-v2.i: src/exp-mult-k2tree-D-v2.cpp.i
+.PHONY : src/exp-mult-k2tree-D-v2.i
+
+# target to preprocess a source file
+src/exp-mult-k2tree-D-v2.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v2.dir/build.make CMakeFiles/exp-mult-k2tree-D-v2.dir/src/exp-mult-k2tree-D-v2.cpp.i
+.PHONY : src/exp-mult-k2tree-D-v2.cpp.i
+
+src/exp-mult-k2tree-D-v2.s: src/exp-mult-k2tree-D-v2.cpp.s
+.PHONY : src/exp-mult-k2tree-D-v2.s
+
+# target to generate assembly for a file
+src/exp-mult-k2tree-D-v2.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v2.dir/build.make CMakeFiles/exp-mult-k2tree-D-v2.dir/src/exp-mult-k2tree-D-v2.cpp.s
+.PHONY : src/exp-mult-k2tree-D-v2.cpp.s
+
+src/exp-mult-k2tree-D-v3.o: src/exp-mult-k2tree-D-v3.cpp.o
+.PHONY : src/exp-mult-k2tree-D-v3.o
+
+# target to build an object file
+src/exp-mult-k2tree-D-v3.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v3.dir/build.make CMakeFiles/exp-mult-k2tree-D-v3.dir/src/exp-mult-k2tree-D-v3.cpp.o
+.PHONY : src/exp-mult-k2tree-D-v3.cpp.o
+
+src/exp-mult-k2tree-D-v3.i: src/exp-mult-k2tree-D-v3.cpp.i
+.PHONY : src/exp-mult-k2tree-D-v3.i
+
+# target to preprocess a source file
+src/exp-mult-k2tree-D-v3.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v3.dir/build.make CMakeFiles/exp-mult-k2tree-D-v3.dir/src/exp-mult-k2tree-D-v3.cpp.i
+.PHONY : src/exp-mult-k2tree-D-v3.cpp.i
+
+src/exp-mult-k2tree-D-v3.s: src/exp-mult-k2tree-D-v3.cpp.s
+.PHONY : src/exp-mult-k2tree-D-v3.s
+
+# target to generate assembly for a file
+src/exp-mult-k2tree-D-v3.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v3.dir/build.make CMakeFiles/exp-mult-k2tree-D-v3.dir/src/exp-mult-k2tree-D-v3.cpp.s
+.PHONY : src/exp-mult-k2tree-D-v3.cpp.s
+
+src/exp-mult-k2tree-D-v4.o: src/exp-mult-k2tree-D-v4.cpp.o
+.PHONY : src/exp-mult-k2tree-D-v4.o
+
+# target to build an object file
+src/exp-mult-k2tree-D-v4.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v4.dir/build.make CMakeFiles/exp-mult-k2tree-D-v4.dir/src/exp-mult-k2tree-D-v4.cpp.o
+.PHONY : src/exp-mult-k2tree-D-v4.cpp.o
+
+src/exp-mult-k2tree-D-v4.i: src/exp-mult-k2tree-D-v4.cpp.i
+.PHONY : src/exp-mult-k2tree-D-v4.i
+
+# target to preprocess a source file
+src/exp-mult-k2tree-D-v4.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v4.dir/build.make CMakeFiles/exp-mult-k2tree-D-v4.dir/src/exp-mult-k2tree-D-v4.cpp.i
+.PHONY : src/exp-mult-k2tree-D-v4.cpp.i
+
+src/exp-mult-k2tree-D-v4.s: src/exp-mult-k2tree-D-v4.cpp.s
+.PHONY : src/exp-mult-k2tree-D-v4.s
+
+# target to generate assembly for a file
+src/exp-mult-k2tree-D-v4.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D-v4.dir/build.make CMakeFiles/exp-mult-k2tree-D-v4.dir/src/exp-mult-k2tree-D-v4.cpp.s
+.PHONY : src/exp-mult-k2tree-D-v4.cpp.s
+
+src/exp-mult-k2tree-D.o: src/exp-mult-k2tree-D.cpp.o
+.PHONY : src/exp-mult-k2tree-D.o
+
+# target to build an object file
+src/exp-mult-k2tree-D.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D.dir/build.make CMakeFiles/exp-mult-k2tree-D.dir/src/exp-mult-k2tree-D.cpp.o
+.PHONY : src/exp-mult-k2tree-D.cpp.o
+
+src/exp-mult-k2tree-D.i: src/exp-mult-k2tree-D.cpp.i
+.PHONY : src/exp-mult-k2tree-D.i
+
+# target to preprocess a source file
+src/exp-mult-k2tree-D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D.dir/build.make CMakeFiles/exp-mult-k2tree-D.dir/src/exp-mult-k2tree-D.cpp.i
+.PHONY : src/exp-mult-k2tree-D.cpp.i
+
+src/exp-mult-k2tree-D.s: src/exp-mult-k2tree-D.cpp.s
+.PHONY : src/exp-mult-k2tree-D.s
+
+# target to generate assembly for a file
+src/exp-mult-k2tree-D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree-D.dir/build.make CMakeFiles/exp-mult-k2tree-D.dir/src/exp-mult-k2tree-D.cpp.s
+.PHONY : src/exp-mult-k2tree-D.cpp.s
+
+src/exp-mult-k2tree.o: src/exp-mult-k2tree.cpp.o
+.PHONY : src/exp-mult-k2tree.o
+
+# target to build an object file
+src/exp-mult-k2tree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree.dir/build.make CMakeFiles/exp-mult-k2tree.dir/src/exp-mult-k2tree.cpp.o
+.PHONY : src/exp-mult-k2tree.cpp.o
+
+src/exp-mult-k2tree.i: src/exp-mult-k2tree.cpp.i
+.PHONY : src/exp-mult-k2tree.i
+
+# target to preprocess a source file
+src/exp-mult-k2tree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree.dir/build.make CMakeFiles/exp-mult-k2tree.dir/src/exp-mult-k2tree.cpp.i
+.PHONY : src/exp-mult-k2tree.cpp.i
+
+src/exp-mult-k2tree.s: src/exp-mult-k2tree.cpp.s
+.PHONY : src/exp-mult-k2tree.s
+
+# target to generate assembly for a file
+src/exp-mult-k2tree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-mult-k2tree.dir/build.make CMakeFiles/exp-mult-k2tree.dir/src/exp-mult-k2tree.cpp.s
+.PHONY : src/exp-mult-k2tree.cpp.s
+
+src/exp-sum-k2tree-D.o: src/exp-sum-k2tree-D.cpp.o
+.PHONY : src/exp-sum-k2tree-D.o
+
+# target to build an object file
+src/exp-sum-k2tree-D.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree-D.dir/build.make CMakeFiles/exp-sum-k2tree-D.dir/src/exp-sum-k2tree-D.cpp.o
+.PHONY : src/exp-sum-k2tree-D.cpp.o
+
+src/exp-sum-k2tree-D.i: src/exp-sum-k2tree-D.cpp.i
+.PHONY : src/exp-sum-k2tree-D.i
+
+# target to preprocess a source file
+src/exp-sum-k2tree-D.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree-D.dir/build.make CMakeFiles/exp-sum-k2tree-D.dir/src/exp-sum-k2tree-D.cpp.i
+.PHONY : src/exp-sum-k2tree-D.cpp.i
+
+src/exp-sum-k2tree-D.s: src/exp-sum-k2tree-D.cpp.s
+.PHONY : src/exp-sum-k2tree-D.s
+
+# target to generate assembly for a file
+src/exp-sum-k2tree-D.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree-D.dir/build.make CMakeFiles/exp-sum-k2tree-D.dir/src/exp-sum-k2tree-D.cpp.s
+.PHONY : src/exp-sum-k2tree-D.cpp.s
+
+src/exp-sum-k2tree.o: src/exp-sum-k2tree.cpp.o
+.PHONY : src/exp-sum-k2tree.o
+
+# target to build an object file
+src/exp-sum-k2tree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree.dir/build.make CMakeFiles/exp-sum-k2tree.dir/src/exp-sum-k2tree.cpp.o
+.PHONY : src/exp-sum-k2tree.cpp.o
+
+src/exp-sum-k2tree.i: src/exp-sum-k2tree.cpp.i
+.PHONY : src/exp-sum-k2tree.i
+
+# target to preprocess a source file
+src/exp-sum-k2tree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree.dir/build.make CMakeFiles/exp-sum-k2tree.dir/src/exp-sum-k2tree.cpp.i
+.PHONY : src/exp-sum-k2tree.cpp.i
+
+src/exp-sum-k2tree.s: src/exp-sum-k2tree.cpp.s
+.PHONY : src/exp-sum-k2tree.s
+
+# target to generate assembly for a file
+src/exp-sum-k2tree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/exp-sum-k2tree.dir/build.make CMakeFiles/exp-sum-k2tree.dir/src/exp-sum-k2tree.cpp.s
+.PHONY : src/exp-sum-k2tree.cpp.s
+
+src/generate.o: src/generate.cpp.o
+.PHONY : src/generate.o
+
+# target to build an object file
+src/generate.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/generate.dir/build.make CMakeFiles/generate.dir/src/generate.cpp.o
+.PHONY : src/generate.cpp.o
+
+src/generate.i: src/generate.cpp.i
+.PHONY : src/generate.i
+
+# target to preprocess a source file
+src/generate.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/generate.dir/build.make CMakeFiles/generate.dir/src/generate.cpp.i
+.PHONY : src/generate.cpp.i
+
+src/generate.s: src/generate.cpp.s
+.PHONY : src/generate.s
+
+# target to generate assembly for a file
+src/generate.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/generate.dir/build.make CMakeFiles/generate.dir/src/generate.cpp.s
+.PHONY : src/generate.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -177,6 +843,174 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/read_pairs.o: src/read_pairs.cpp.o
+.PHONY : src/read_pairs.o
+
+# target to build an object file
+src/read_pairs.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/read_pairs.dir/build.make CMakeFiles/read_pairs.dir/src/read_pairs.cpp.o
+.PHONY : src/read_pairs.cpp.o
+
+src/read_pairs.i: src/read_pairs.cpp.i
+.PHONY : src/read_pairs.i
+
+# target to preprocess a source file
+src/read_pairs.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/read_pairs.dir/build.make CMakeFiles/read_pairs.dir/src/read_pairs.cpp.i
+.PHONY : src/read_pairs.cpp.i
+
+src/read_pairs.s: src/read_pairs.cpp.s
+.PHONY : src/read_pairs.s
+
+# target to generate assembly for a file
+src/read_pairs.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/read_pairs.dir/build.make CMakeFiles/read_pairs.dir/src/read_pairs.cpp.s
+.PHONY : src/read_pairs.cpp.s
+
+src/test-k2tree.o: src/test-k2tree.cpp.o
+.PHONY : src/test-k2tree.o
+
+# target to build an object file
+src/test-k2tree.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-k2tree.dir/build.make CMakeFiles/test-k2tree.dir/src/test-k2tree.cpp.o
+.PHONY : src/test-k2tree.cpp.o
+
+src/test-k2tree.i: src/test-k2tree.cpp.i
+.PHONY : src/test-k2tree.i
+
+# target to preprocess a source file
+src/test-k2tree.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-k2tree.dir/build.make CMakeFiles/test-k2tree.dir/src/test-k2tree.cpp.i
+.PHONY : src/test-k2tree.cpp.i
+
+src/test-k2tree.s: src/test-k2tree.cpp.s
+.PHONY : src/test-k2tree.s
+
+# target to generate assembly for a file
+src/test-k2tree.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-k2tree.dir/build.make CMakeFiles/test-k2tree.dir/src/test-k2tree.cpp.s
+.PHONY : src/test-k2tree.cpp.s
+
+src/test-mult.o: src/test-mult.cpp.o
+.PHONY : src/test-mult.o
+
+# target to build an object file
+src/test-mult.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-mult.dir/build.make CMakeFiles/test-mult.dir/src/test-mult.cpp.o
+.PHONY : src/test-mult.cpp.o
+
+src/test-mult.i: src/test-mult.cpp.i
+.PHONY : src/test-mult.i
+
+# target to preprocess a source file
+src/test-mult.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-mult.dir/build.make CMakeFiles/test-mult.dir/src/test-mult.cpp.i
+.PHONY : src/test-mult.cpp.i
+
+src/test-mult.s: src/test-mult.cpp.s
+.PHONY : src/test-mult.s
+
+# target to generate assembly for a file
+src/test-mult.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-mult.dir/build.make CMakeFiles/test-mult.dir/src/test-mult.cpp.s
+.PHONY : src/test-mult.cpp.s
+
+src/test-operations.o: src/test-operations.cpp.o
+.PHONY : src/test-operations.o
+
+# target to build an object file
+src/test-operations.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-operations.dir/build.make CMakeFiles/test-operations.dir/src/test-operations.cpp.o
+.PHONY : src/test-operations.cpp.o
+
+src/test-operations.i: src/test-operations.cpp.i
+.PHONY : src/test-operations.i
+
+# target to preprocess a source file
+src/test-operations.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-operations.dir/build.make CMakeFiles/test-operations.dir/src/test-operations.cpp.i
+.PHONY : src/test-operations.cpp.i
+
+src/test-operations.s: src/test-operations.cpp.s
+.PHONY : src/test-operations.s
+
+# target to generate assembly for a file
+src/test-operations.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-operations.dir/build.make CMakeFiles/test-operations.dir/src/test-operations.cpp.s
+.PHONY : src/test-operations.cpp.s
+
+src/test-pioneers.o: src/test-pioneers.cpp.o
+.PHONY : src/test-pioneers.o
+
+# target to build an object file
+src/test-pioneers.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-pioneers.dir/build.make CMakeFiles/test-pioneers.dir/src/test-pioneers.cpp.o
+.PHONY : src/test-pioneers.cpp.o
+
+src/test-pioneers.i: src/test-pioneers.cpp.i
+.PHONY : src/test-pioneers.i
+
+# target to preprocess a source file
+src/test-pioneers.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-pioneers.dir/build.make CMakeFiles/test-pioneers.dir/src/test-pioneers.cpp.i
+.PHONY : src/test-pioneers.cpp.i
+
+src/test-pioneers.s: src/test-pioneers.cpp.s
+.PHONY : src/test-pioneers.s
+
+# target to generate assembly for a file
+src/test-pioneers.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-pioneers.dir/build.make CMakeFiles/test-pioneers.dir/src/test-pioneers.cpp.s
+.PHONY : src/test-pioneers.cpp.s
+
+src/test-sum.o: src/test-sum.cpp.o
+.PHONY : src/test-sum.o
+
+# target to build an object file
+src/test-sum.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-sum.dir/build.make CMakeFiles/test-sum.dir/src/test-sum.cpp.o
+.PHONY : src/test-sum.cpp.o
+
+src/test-sum.i: src/test-sum.cpp.i
+.PHONY : src/test-sum.i
+
+# target to preprocess a source file
+src/test-sum.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-sum.dir/build.make CMakeFiles/test-sum.dir/src/test-sum.cpp.i
+.PHONY : src/test-sum.cpp.i
+
+src/test-sum.s: src/test-sum.cpp.s
+.PHONY : src/test-sum.s
+
+# target to generate assembly for a file
+src/test-sum.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-sum.dir/build.make CMakeFiles/test-sum.dir/src/test-sum.cpp.s
+.PHONY : src/test-sum.cpp.s
+
+src/webgraph2pair.o: src/webgraph2pair.cpp.o
+.PHONY : src/webgraph2pair.o
+
+# target to build an object file
+src/webgraph2pair.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/webgraph2pair.dir/build.make CMakeFiles/webgraph2pair.dir/src/webgraph2pair.cpp.o
+.PHONY : src/webgraph2pair.cpp.o
+
+src/webgraph2pair.i: src/webgraph2pair.cpp.i
+.PHONY : src/webgraph2pair.i
+
+# target to preprocess a source file
+src/webgraph2pair.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/webgraph2pair.dir/build.make CMakeFiles/webgraph2pair.dir/src/webgraph2pair.cpp.i
+.PHONY : src/webgraph2pair.cpp.i
+
+src/webgraph2pair.s: src/webgraph2pair.cpp.s
+.PHONY : src/webgraph2pair.s
+
+# target to generate assembly for a file
+src/webgraph2pair.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/webgraph2pair.dir/build.make CMakeFiles/webgraph2pair.dir/src/webgraph2pair.cpp.s
+.PHONY : src/webgraph2pair.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -185,13 +1019,97 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... build-k2tree"
+	@echo "... build-k2tree-pio-rrr"
+	@echo "... build-k2tree-pio-sd"
+	@echo "... exp-clos-k2tree-D-v4"
+	@echo "... exp-mult-k2tree"
+	@echo "... exp-mult-k2tree-D"
+	@echo "... exp-mult-k2tree-D-pio-rrr"
+	@echo "... exp-mult-k2tree-D-pio-sd"
+	@echo "... exp-mult-k2tree-D-v2"
+	@echo "... exp-mult-k2tree-D-v3"
+	@echo "... exp-mult-k2tree-D-v4"
+	@echo "... exp-sum-k2tree"
+	@echo "... exp-sum-k2tree-D"
+	@echo "... generate"
 	@echo "... main"
-	@echo "... lib/rmM_tree_algorithm.o"
-	@echo "... lib/rmM_tree_algorithm.i"
-	@echo "... lib/rmM_tree_algorithm.s"
+	@echo "... read_pairs"
+	@echo "... test-k2tree"
+	@echo "... test-mult"
+	@echo "... test-operations"
+	@echo "... test-pioneers"
+	@echo "... test-sum"
+	@echo "... webgraph2pair"
+	@echo "... lib/rmM_tree_algorithm_lite.o"
+	@echo "... lib/rmM_tree_algorithm_lite.i"
+	@echo "... lib/rmM_tree_algorithm_lite.s"
+	@echo "... src/build-k2tree-pio-rrr.o"
+	@echo "... src/build-k2tree-pio-rrr.i"
+	@echo "... src/build-k2tree-pio-rrr.s"
+	@echo "... src/build-k2tree-pio-sd.o"
+	@echo "... src/build-k2tree-pio-sd.i"
+	@echo "... src/build-k2tree-pio-sd.s"
+	@echo "... src/build-k2tree.o"
+	@echo "... src/build-k2tree.i"
+	@echo "... src/build-k2tree.s"
+	@echo "... src/exp-clos-k2tree-D-v4.o"
+	@echo "... src/exp-clos-k2tree-D-v4.i"
+	@echo "... src/exp-clos-k2tree-D-v4.s"
+	@echo "... src/exp-mult-k2tree-D-pio-rrr.o"
+	@echo "... src/exp-mult-k2tree-D-pio-rrr.i"
+	@echo "... src/exp-mult-k2tree-D-pio-rrr.s"
+	@echo "... src/exp-mult-k2tree-D-pio-sd.o"
+	@echo "... src/exp-mult-k2tree-D-pio-sd.i"
+	@echo "... src/exp-mult-k2tree-D-pio-sd.s"
+	@echo "... src/exp-mult-k2tree-D-v2.o"
+	@echo "... src/exp-mult-k2tree-D-v2.i"
+	@echo "... src/exp-mult-k2tree-D-v2.s"
+	@echo "... src/exp-mult-k2tree-D-v3.o"
+	@echo "... src/exp-mult-k2tree-D-v3.i"
+	@echo "... src/exp-mult-k2tree-D-v3.s"
+	@echo "... src/exp-mult-k2tree-D-v4.o"
+	@echo "... src/exp-mult-k2tree-D-v4.i"
+	@echo "... src/exp-mult-k2tree-D-v4.s"
+	@echo "... src/exp-mult-k2tree-D.o"
+	@echo "... src/exp-mult-k2tree-D.i"
+	@echo "... src/exp-mult-k2tree-D.s"
+	@echo "... src/exp-mult-k2tree.o"
+	@echo "... src/exp-mult-k2tree.i"
+	@echo "... src/exp-mult-k2tree.s"
+	@echo "... src/exp-sum-k2tree-D.o"
+	@echo "... src/exp-sum-k2tree-D.i"
+	@echo "... src/exp-sum-k2tree-D.s"
+	@echo "... src/exp-sum-k2tree.o"
+	@echo "... src/exp-sum-k2tree.i"
+	@echo "... src/exp-sum-k2tree.s"
+	@echo "... src/generate.o"
+	@echo "... src/generate.i"
+	@echo "... src/generate.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/read_pairs.o"
+	@echo "... src/read_pairs.i"
+	@echo "... src/read_pairs.s"
+	@echo "... src/test-k2tree.o"
+	@echo "... src/test-k2tree.i"
+	@echo "... src/test-k2tree.s"
+	@echo "... src/test-mult.o"
+	@echo "... src/test-mult.i"
+	@echo "... src/test-mult.s"
+	@echo "... src/test-operations.o"
+	@echo "... src/test-operations.i"
+	@echo "... src/test-operations.s"
+	@echo "... src/test-pioneers.o"
+	@echo "... src/test-pioneers.i"
+	@echo "... src/test-pioneers.s"
+	@echo "... src/test-sum.o"
+	@echo "... src/test-sum.i"
+	@echo "... src/test-sum.s"
+	@echo "... src/webgraph2pair.o"
+	@echo "... src/webgraph2pair.i"
+	@echo "... src/webgraph2pair.s"
 .PHONY : help
 
 

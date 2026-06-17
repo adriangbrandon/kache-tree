@@ -41,6 +41,7 @@ int main(int argc, char **argv) {
 
     std::ofstream out(output, std::ios::out | std::ios::binary );
     for (auto p : points) {
+        std::cout << "Writing point: (" << p.first << ", " << p.second << ")" << std::endl;
         out.write((char*) &p.first, sizeof(uint32_t));
         out.write((char*) &p.second, sizeof(uint32_t));
     }

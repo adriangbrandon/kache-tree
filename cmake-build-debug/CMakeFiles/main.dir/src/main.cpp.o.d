@@ -145,16 +145,17 @@ CMakeFiles/main.dir/src/main.cpp.o: /tmp/tmp.al93siDyvC/src/main.cpp \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
- /tmp/tmp.al93siDyvC/include/rmM_tree_algorithm.hpp \
+ /tmp/tmp.al93siDyvC/include/rmM_tree_algorithm_lite.hpp \
  /usr/include/c++/13/cstdint \
  /usr/lib/gcc/aarch64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/aarch64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/aarch64-linux-gnu/bits/stdint-least.h \
- /usr/local/include/sdsl/bits.hpp /usr/include/c++/13/cassert \
- /usr/include/assert.h /usr/local/include/sdsl/bit_vectors.hpp \
- /usr/local/include/sdsl/int_vector.hpp /usr/local/include/sdsl/bits.hpp \
- /usr/local/include/sdsl/structure_tree.hpp \
- /usr/local/include/sdsl/uintx_t.hpp /usr/include/c++/13/unordered_map \
+ /home/adrian/include/sdsl/bits.hpp /usr/include/c++/13/cassert \
+ /usr/include/assert.h /home/adrian/include/sdsl/bit_vectors.hpp \
+ /home/adrian/include/sdsl/int_vector.hpp \
+ /home/adrian/include/sdsl/bits.hpp \
+ /home/adrian/include/sdsl/structure_tree.hpp \
+ /home/adrian/include/sdsl/uintx_t.hpp /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
  /usr/include/c++/13/bits/hashtable.h \
  /usr/include/c++/13/bits/hashtable_policy.h /usr/include/c++/13/tuple \
@@ -176,15 +177,17 @@ CMakeFiles/main.dir/src/main.cpp.o: /tmp/tmp.al93siDyvC/src/main.cpp \
  /usr/include/c++/13/bits/atomic_base.h \
  /usr/include/c++/13/bits/atomic_lockfree_defines.h \
  /usr/include/c++/13/backward/auto_ptr.h \
- /usr/local/include/sdsl/config.hpp /usr/include/c++/13/map \
+ /home/adrian/include/sdsl/config.hpp /usr/include/c++/13/map \
  /usr/include/c++/13/bits/stl_tree.h /usr/include/c++/13/bits/stl_map.h \
- /usr/include/c++/13/bits/stl_multimap.h /usr/local/include/sdsl/util.hpp \
- /usr/local/include/sdsl/sfstream.hpp /usr/include/c++/13/fstream \
+ /usr/include/c++/13/bits/stl_multimap.h \
+ /home/adrian/include/sdsl/util.hpp \
+ /home/adrian/include/sdsl/sfstream.hpp /usr/include/c++/13/fstream \
  /usr/include/c++/13/bits/codecvt.h \
  /usr/include/aarch64-linux-gnu/c++/13/bits/basic_file.h \
  /usr/include/aarch64-linux-gnu/c++/13/bits/c++io.h \
- /usr/include/c++/13/bits/fstream.tcc /usr/local/include/sdsl/ram_fs.hpp \
- /usr/include/c++/13/vector /usr/include/c++/13/bits/stl_vector.h \
+ /usr/include/c++/13/bits/fstream.tcc \
+ /home/adrian/include/sdsl/ram_fs.hpp /usr/include/c++/13/vector \
+ /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \
  /usr/include/c++/13/bits/vector.tcc /usr/include/c++/13/mutex \
  /usr/include/c++/13/bits/chrono.h /usr/include/c++/13/ratio \
@@ -192,8 +195,8 @@ CMakeFiles/main.dir/src/main.cpp.o: /tmp/tmp.al93siDyvC/src/main.cpp \
  /usr/include/c++/13/bits/parse_numbers.h \
  /usr/include/c++/13/bits/std_mutex.h \
  /usr/include/c++/13/bits/unique_lock.h \
- /usr/local/include/sdsl/ram_filebuf.hpp \
- /usr/local/include/sdsl/ram_fs.hpp /usr/include/c++/13/functional \
+ /home/adrian/include/sdsl/ram_filebuf.hpp \
+ /home/adrian/include/sdsl/ram_fs.hpp /usr/include/c++/13/functional \
  /usr/include/c++/13/bits/std_function.h /usr/include/string.h \
  /usr/include/strings.h /usr/include/c++/13/iomanip \
  /usr/include/c++/13/locale \
@@ -232,9 +235,9 @@ CMakeFiles/main.dir/src/main.cpp.o: /tmp/tmp.al93siDyvC/src/main.cpp \
  /usr/include/aarch64-linux-gnu/bits/getopt_posix.h \
  /usr/include/aarch64-linux-gnu/bits/getopt_core.h \
  /usr/include/aarch64-linux-gnu/bits/unistd_ext.h \
- /usr/include/linux/close_range.h /usr/local/include/sdsl/io.hpp \
- /usr/local/include/sdsl/sdsl_concepts.hpp \
- /usr/local/include/sdsl/memory_management.hpp \
+ /usr/include/linux/close_range.h /home/adrian/include/sdsl/io.hpp \
+ /home/adrian/include/sdsl/sdsl_concepts.hpp \
+ /home/adrian/include/sdsl/memory_management.hpp \
  /usr/include/c++/13/cstring /usr/include/c++/13/set \
  /usr/include/c++/13/bits/stl_set.h \
  /usr/include/c++/13/bits/stl_multiset.h /usr/include/c++/13/cstddef \
@@ -253,20 +256,24 @@ CMakeFiles/main.dir/src/main.cpp.o: /tmp/tmp.al93siDyvC/src/main.cpp \
  /usr/include/aarch64-linux-gnu/bits/mman-shared.h \
  /usr/include/aarch64-linux-gnu/bits/mman_ext.h \
  /usr/include/c++/13/iterator /usr/include/c++/13/bits/stream_iterator.h \
- /usr/local/include/sdsl/int_vector_buffer.hpp \
- /usr/local/include/sdsl/iterators.hpp \
- /usr/local/include/sdsl/bit_vector_il.hpp /usr/include/c++/13/queue \
+ /home/adrian/include/sdsl/int_vector_buffer.hpp \
+ /home/adrian/include/sdsl/iterators.hpp \
+ /home/adrian/include/sdsl/bit_vector_il.hpp /usr/include/c++/13/queue \
  /usr/include/c++/13/bits/stl_queue.h \
- /usr/local/include/sdsl/rrr_vector.hpp \
- /usr/local/include/sdsl/rrr_helper.hpp \
- /usr/local/include/sdsl/uint128_t.hpp \
- /usr/local/include/sdsl/uint256_t.hpp \
- /usr/local/include/sdsl/sd_vector.hpp \
- /usr/local/include/sdsl/select_support_mcl.hpp \
- /usr/local/include/sdsl/select_support.hpp \
- /usr/local/include/sdsl/rank_support.hpp \
- /usr/local/include/sdsl/rank_support_v.hpp \
- /usr/local/include/sdsl/rank_support_v5.hpp \
- /usr/local/include/sdsl/rank_support_scan.hpp \
- /usr/local/include/sdsl/select_support_scan.hpp \
- /usr/local/include/sdsl/hyb_vector.hpp
+ /home/adrian/include/sdsl/rrr_vector.hpp \
+ /home/adrian/include/sdsl/rrr_helper.hpp \
+ /home/adrian/include/sdsl/uint128_t.hpp \
+ /home/adrian/include/sdsl/uint256_t.hpp \
+ /home/adrian/include/sdsl/sd_vector.hpp \
+ /home/adrian/include/sdsl/select_support_mcl.hpp \
+ /home/adrian/include/sdsl/select_support.hpp \
+ /home/adrian/include/sdsl/rank_support.hpp \
+ /home/adrian/include/sdsl/rank_support_v.hpp \
+ /home/adrian/include/sdsl/rank_support_v5.hpp \
+ /home/adrian/include/sdsl/rank_support_scan.hpp \
+ /home/adrian/include/sdsl/select_support_scan.hpp \
+ /home/adrian/include/sdsl/hyb_vector.hpp \
+ /tmp/tmp.al93siDyvC/include/bitmap.hpp \
+ /home/adrian/include/sdsl/int_vector.hpp \
+ /tmp/tmp.al93siDyvC/include/rmM_tree_lite.hpp \
+ /tmp/tmp.al93siDyvC/include/tables.hpp
