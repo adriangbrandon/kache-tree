@@ -1199,320 +1199,6 @@ namespace cds {
 
         //deberia devolver a posicion do ultimo nodo
         template<class Matrix>
-        static uint64_t rec_clos_base(bitmap &tgt, uint64_t gap, const Matrix &m, uint64_t p) {
-            uint8_t sign, sol = 0;
-            sign = read_louds(m.bv, p);
-
-            if (sign & 0x1) {
-                sol =   ((get_value(sign, 0) | (get_value(sign, 1) & get_value(sign, 2))) << 1) +
-                        (get_value(sign, 1) << 2) +
-                        (get_value(sign, 2) << 3) +
-                        ((get_value(sign, 3) | (get_value(sign, 2) & get_value(sign, 1))) << 4);
-                if (sol > 0) {
-                    ++sol; //add the 1bit of the last internal node
-                    tgt.from_sign(sol);
-                }
-                return p; //If the node is a leaf, we return its position
-            }
-
-            uint64_t n = m.children(sign);
-            uint64_t last = 0;
-            std::array<bitmap_matrix, 4> sol1, sol2; //sol1: first stage A', sol2: second stage A''
-            std::array<uint64_t, 4> c_m; //To store the position of the children of A
-            for (uint i = 1; i < 4; ++i) {
-                c_m[i] = 0;
-            }
-            c_m[0] = p + 5; //the first child is always the next one
-
-            uint64_t p_a, p_b, p_tgt, t = 1, t_1 = 0;
-
-            // FIRST STAGE
-            //A'[0] = A[0]^+
-            if (get_value(sign, 0)) {
-                //c_m[1] = rec_clos(sol1[0].bv, 5, m, c_m[0]) + 5;
-                rec_clos(sol1[0].bv, 5, m, c_m[0]);
-                ++t;
-            } else {
-                c_m[1] = c_m[0];
-            }
-            //A'[1] = A[1] + A'[0] * A[1]
-            if (get_value(sign, 1)) {
-                //A'[0] is empty => A'[1] = A[1], so we keep A'[1] as empty
-                //check it in second step as A[1] exists and A'[1] is empty => A'[1] = A[1]
-                if (!sol1[0].empty()) {
-                    if (!c_m[1]) c_m[1] = m.child(sign, p, t, n); //costly step
-                    p_a = 0;
-                    p_b = c_m[1];
-                    bitmap_matrix aux;
-                    auto end = rec_mult5(aux.bv, 5, sol1[0], p_a, m, p_b);
-                    if (!aux.empty()) {
-                        //if aux empty => A'[1] = A[1], so we keep A'[1] as empty (check it in second step)
-                        p_tgt = 0, p_a = c_m[1], p_b = 0;
-                        rec_msum_checksize(sol1[1].bv, p_tgt, m, p_a, aux, p_b);
-                        //c_m[2] = p_a + 5;
-                    } else {
-                        // after multiplication, in some cases, we can get the last position of A[1]
-                        //if (end.second) c_m[2] = end.second + 5;
-                    }
-                }
-                t_1 = t;
-                ++t;
-            } else {
-                c_m[2] = c_m[1];
-            }
-
-            //A'[2] = A[2] + A[2] * A'[0]
-            if (get_value(sign, 2)) {
-                //A'[0] is empty => A'[2] = A[2], so we keep A'[2] as empty
-                //check it in second step as A[2] exists and A'[2] is empty => A'[2] = A[2]
-                if (!sol1[0].empty()) {
-                    if (!c_m[2]) c_m[2] = m.child(sign, p, t, n); //costly step
-                    p_a = c_m[2];
-                    p_b = 0;
-                    bitmap_matrix aux;
-                    auto end = rec_mult5(aux.bv, 5, m, p_a, sol1[0], p_b);
-                    if (!aux.empty()) {
-                        //if aux empty => A'[2] = A[2], so we keep A'[2] as empty (check it in second step)
-                        p_tgt = 0, p_a = c_m[2], p_b = 0;
-                        rec_msum_checksize(sol1[2].bv, p_tgt, m, p_a, aux, p_b);
-                        //c_m[3] = p_a + 5;
-                    } else {
-                        // after multiplication, in some cases, we can get the last position of A[1]
-                       // if (end.first) c_m[3] = end.first + 5;
-                    }
-                }
-                ++t;
-            } else {
-                c_m[3] = c_m[2];
-            }
-
-
-            //A'[3] = A[3] + A'[2] * A[1]
-            // the second operand is not empty
-            if ((!sol1[2].empty() || get_value(sign, 2)) && get_value(sign, 1)) {
-                bitmap_matrix aux;
-                if (sol1[2].empty()) {
-                    //A'[2] = A[2], so we compute A[2] * A[1]
-                    if (!c_m[1]) c_m[1] = m.child(sign, p, t_1, n); //costly step
-                    if (!c_m[2]) c_m[2] = m.child(sign, p, t_1 + 1, n); //costly step
-                    p_a = c_m[2];
-                    p_b = c_m[1];
-                    rec_mult5(aux.bv, 5, m, p_a, m, p_b);
-                } else {
-                    //A'[2] is not empty, so we compute A'[2] * A[1]
-                    if (!c_m[1]) c_m[1] = m.child(sign, p, t_1, n); //costly step
-                    p_a = 0;
-                    p_b = c_m[1];
-                    rec_mult5(aux.bv, 5, sol1[2], p_a, m, p_b);
-                }
-                if (!aux.empty()) {
-                    //otherwise A'[3] = A[3], so we keep A'[3] as empty (check it in second step)
-                    if (get_value(sign, 3)) {
-                        if (!c_m[3]) c_m[3] = m.child(sign, p, t, n); //costly step
-                        p_tgt = 0, p_a = c_m[3], p_b = 0;
-                        rec_msum_checksize(sol1[3].bv, p_tgt, m, p_a, aux, p_b);
-                        last = p_a;
-                    } else {
-                        sol1[3] = std::move(aux);
-                    }
-                }
-            }
-
-            //SECOND STAGE
-            uint8_t shared = 0; // A''[i] = A'[i] if shared[2*i+1], A''[i] = A[i] if shared[2*i]
-            //A''[3] = (A'[3])^+
-            if (!sol1[3].empty()) {
-                rec_clos_base(sol2[3].bv, 5, sol1[3], 0);
-            } else if (get_value(sign, 3)) {
-                if (!c_m[3]) c_m[3] = m.child(sign, p, t, n); //costly step
-                rec_clos(sol2[3].bv, 5, m, c_m[3]);
-            }
-
-            //A''[1] = A'[1] + A'[1] * A''[3]
-            // check if we need to do a multiplication
-            if ((!sol1[1].empty() || get_value(sign, 1)) && !sol2[3].empty()) {
-                bitmap_matrix aux;
-                if (sol1[1].empty()) {
-                    if (!c_m[1]) c_m[1] = m.child(sign, p, t, n); //costly step
-                    p_a = c_m[1]; p_b = 0;
-                    rec_mult5(aux.bv, 5, m, p_a, sol2[3], p_b);
-                } else {
-                    p_a = p_b = 0;
-                    rec_mult5(aux.bv, 5, sol1[1], p_a, sol2[3], p_b);
-                }
-                if (!aux.empty()) {
-                    //add A'[1] to the multiplication result
-                    if (sol1[1].empty()) {
-                        if (!c_m[1]) c_m[1] = m.child(sign, p, t, n); //costly step
-                        p_tgt = p_b = 0;
-                        p_a = c_m[1];
-                        rec_msum_checksize(sol2[1].bv, p_tgt, m, p_a, aux, p_b);
-                    } else {
-                        p_tgt = p_a = p_b = 0;
-                        rec_msum_checksize(sol2[1].bv, p_tgt, sol1[1], p_a, aux, p_b);
-                    }
-                } else {
-                    //A''[1] = A'[1] or A[1]?
-                    if (sol1[1].empty()) {
-                        if (get_value(sign, 1)) {
-                            //A''[1] = A[1]
-                            shared |= 4; //A''[1] is shared and is A[1]
-                        }
-                    } else {
-                        //A''[1] = A'[1]
-                        shared |= 8; //A''[1] is shared and is A'[1]
-                    }
-                }
-            } else {
-                //A''[1] = A'[1] or A[1]?
-                if (sol1[1].empty()) {
-                    if (get_value(sign, 1)) {
-                        //A''[1] = A[1]
-                        shared |= 4; //A''[1] is shared and is A[1]
-                    }
-                } else {
-                    //A''[1] = A'[1]
-                    shared |= 8; //A''[1] is shared and is A'[1]
-                }
-            }
-
-            //A''[2] = A'[2] + A''[3] * A'[2]
-            // check if we need to do a multiplication
-            if ((!sol1[2].empty() || get_value(sign, 2)) && !sol2[3].empty()) {
-                bitmap_matrix aux;
-                if (sol1[2].empty()) {
-                    p_a = 0;
-                    if (!c_m[2]) c_m[2] = m.child(sign, p, t_1 + 1, n); //costly step
-                    p_b = c_m[2];
-                    rec_mult5(aux.bv, 5, sol2[3], p_a, m, p_b);
-                } else {
-                    p_a = p_b = 0;
-                    rec_mult5(aux.bv, 5, sol2[3], p_a, sol1[2], p_b);
-                }
-                if (!aux.empty()) {
-                    //add A'[2] to the multiplication result
-                    if (sol1[2].empty()) {
-                        p_tgt = p_b = 0;
-                        if (!c_m[2]) c_m[2] = m.child(sign, p, t_1 + 1, n); //costly step
-                        p_a = c_m[2];
-                        rec_msum_checksize(sol2[2].bv, p_tgt, m, p_a, aux, p_b);
-                    } else {
-                        p_tgt = p_a = p_b = 0;
-                        rec_msum_checksize(sol2[2].bv, p_tgt, sol1[2], p_a, aux, p_b);
-                    }
-                } else {
-                    //A''[2] = A'[2] or A[2]?
-                    if (sol1[2].empty()) {
-                        if (get_value(sign, 2)) {
-                            //A''[2] = A[2]
-                            shared |= 16; //A''[2] is shared and is A[2]
-                        }
-                    } else {
-                        //A''[2] = A'[2]
-                        shared |= 32; //A''[2] is shared and is A'[2]
-                    }
-                }
-            } else {
-                //A''[2] = A'[2] or A[2]?
-                if (sol1[2].empty()) {
-                    if (get_value(sign, 2)) {
-                        //A''[2] = A[2]
-                        shared |= 16; //A''[2] is shared and is A[2]
-                    }
-                } else {
-                    //A''[2] = A'[2]
-                    shared |= 32; //A''[2] is shared and is A'[2]
-                }
-            }
-
-            //A''[0] = A'[0] + A'[1] * A''[2]
-            if ((!sol1[1].empty() || get_value(sign, 1)) && !sol2[2].empty()) {
-                bitmap_matrix aux;
-                if (sol1[1].empty()) {
-                    if (!c_m[1]) c_m[1] = m.child(sign, p, t, n); //costly step
-                    p_a = c_m[1];
-                    p_b = 0;
-                    rec_mult5(aux.bv, 5, m, p_a, sol2[2], p_b);
-                } else {
-                    p_a = p_b = 0;
-                    rec_mult5(aux.bv, 5, sol1[1], p_a, sol2[2], p_b);
-                }
-                if (!aux.empty()) {
-                    //add A'[0] to the multiplication result
-                    if (sol1[0].empty()) {
-                        p_tgt = p_b = 0;
-                        p_a = c_m[0];
-                        rec_msum_checksize(sol2[0].bv, p_tgt, m, p_a, aux, p_b);
-                    } else {
-                        p_tgt = p_a = p_b = 0;
-                        rec_msum_checksize(sol2[0].bv, p_tgt, sol1[0], p_a, aux, p_b);
-                    }
-                } else {
-                    //A''[0] = A'[0] or A[0]?
-                    if (sol1[0].empty()) {
-                        if (get_value(sign, 0)) {
-                            //A''[0] = A[0]
-                            shared |= 1; //A''[0] is shared and is A[0]
-                        }
-                    } else {
-                        //A''[0] = A'[0]
-                        shared |= 2; //A''[0] is shared and is A'[0]
-                    }
-                }
-            } else {
-                //A''[0] = A'[0] or A[0]?
-                if (sol1[0].empty()) {
-                    if (get_value(sign, 0)) {
-                        //A''[0] = A[0]
-                        shared |= 1; //A''[0] is shared and is A[0]
-                    }
-                } else {
-                    //A''[0] = A'[0]
-                    shared |= 2; //A''[0] is shared and is A'[0]
-                }
-            }
-
-            //Copy the bits to tgt (first three elements)
-            p_tgt = gap; //10 (the first call) or 5 (any recursive call)
-            for (uint i = 0; i < 3; ++i) {
-                if (!sol2[i].empty()) {
-                    check_resize(p_tgt + sol2[i].size(), tgt);
-                    tgt.copy_bits(p_tgt, sol2[i].bv, 0, sol2[i].size());
-                    p_tgt += sol2[i].size();
-                    sol |= (1 << (i + 1));
-                } else if (shared & (1 << 2 * i)) {
-                    //A''[i] = A[i]
-                    auto ith = util::louds::get_ith(sign, i);
-                    auto beg = m.child(sign, p, ith, n);
-                    auto end = m.child(sign, p, ith+1, n );
-                    //if (!c_m[i]) c_m[i] = m.child(sign, p, util::louds::get_ith(sign, i), n); //costly step
-                    //if (!c_m[i + 1]) c_m[i + 1] = m.child(sign, p, util::louds::get_ith(sign, i + 1), n); //costly step
-                    check_resize(p_tgt + end - beg, tgt);
-                    tgt.copy_bits(p_tgt, m.bv, beg, end - beg);
-                    p_tgt += end - beg;
-                    sol |= (1 << (i + 1));
-                } else if (shared & (1 << (2 * i + 1))) {
-                    //A''[i] = A'[i]
-                    check_resize(p_tgt + sol1[i].size(), tgt);
-                    tgt.copy_bits(p_tgt, sol1[i].bv, 0, sol1[i].size());
-                    p_tgt += sol1[i].size();
-                    sol |= (1 << (i + 1));
-                }
-            }
-
-            if (!sol2[3].empty()) {
-                check_resize(p_tgt + sol2[3].size(), tgt);
-                tgt.copy_bits(p_tgt, sol2[3].bv, 0, sol2[3].size());
-                sol |= 16;
-            }
-            if (!sol) return 0; //If the tree is empty, we return false
-            sdsl::bits::write_int(tgt.data(), sol, gap - 5, 5);
-            return last;
-        }
-
-
-        //deberia devolver a posicion do ultimo nodo
-        template<class Matrix>
         static uint64_t rec_clos(bitmap &tgt, uint64_t gap, const Matrix &m, uint64_t p) {
             uint8_t sign, sol = 0;
             sign = read_louds(m.bv, p);
@@ -1838,6 +1524,300 @@ namespace cds {
             return last;
         }
 
+                //deberia devolver a posicion do ultimo nodo
+        template<class Matrix>
+        static uint64_t rec_clos_opt(bitmap &tgt, uint64_t gap, const Matrix &m, uint64_t p) {
+            uint8_t sign, sol = 0;
+            sign = read_louds(m.bv, p);
+
+            if (sign & 0x1) {
+                sol =   ((get_value(sign, 0) | (get_value(sign, 1) & get_value(sign, 2))) << 1) +
+                        (get_value(sign, 1) << 2) +
+                        (get_value(sign, 2) << 3) +
+                        ((get_value(sign, 3) | (get_value(sign, 2) & get_value(sign, 1))) << 4);
+                if (sol > 0) {
+                    ++sol; //add the 1bit of the last internal node
+                    tgt.from_sign(sol);
+                }
+                return p; //If the node is a leaf, we return its position
+            }
+
+            uint64_t n = m.children(sign);
+            uint64_t last = 0;
+            std::array<bitmap_matrix, 4> sol1, sol2; //sol1: first stage A', sol2: second stage A''
+            std::array<uint64_t, 4> c_m = {0, 0, 0, 0}; //start positions of A's children (0 = unknown)
+            c_m[0] = p + 5; //the first child is always the next one
+
+            uint64_t p_a, p_b, p_tgt;
+            uint8_t shared = 0; // A''[q]=A'[q] if shared[2q+1], A''[q]=A[q] if shared[2q]
+
+            // Lazily resolve (and cache) the start position of quadrant q.
+            auto child_of = [&](uint q) -> uint64_t {
+                if (!c_m[q]) c_m[q] = m.child(sign, p, util::louds::get_ith(sign, q), n);
+                return c_m[q];
+            };
+
+            // When no multiplication adds to A''[q] (q in {1,2}), pick whether it is
+            // shared with A[q] (sol1[q] empty) or with A'[q].
+            auto mark_shared = [&](uint q) {
+                if (sol1[q].empty()) {
+                    if (get_value(sign, q)) shared |= (1 << (2 * q));   // A''[q] = A[q]
+                } else {
+                    shared |= (1 << (2 * q + 1));                       // A''[q] = A'[q]
+                }
+            };
+
+            // FIRST STAGE
+            //A'[0] = A[0]^+
+            if (get_value(sign, 0)) {
+                auto l0 = rec_clos_opt(sol1[0].bv, 5, m, c_m[0]);
+                if (l0) c_m[1] = l0 + 5;
+            } else {
+                c_m[1] = c_m[0];
+            }
+            //A'[1] = A[1] + A'[0] * A[1]
+            if (get_value(sign, 1)) {
+                //A'[0] empty => A'[1] = A[1]; keep sol1[1] empty (resolved in 2nd stage)
+                if (!sol1[0].empty()) {
+                    p_a = 0;
+                    p_b = child_of(1);
+                    bitmap_matrix aux;
+                    auto end = rec_mult5(aux.bv, 5, sol1[0], p_a, m, p_b);
+                    if (!aux.empty()) {
+                        p_tgt = 0, p_a = c_m[1], p_b = 0;
+                        rec_msum_checksize(sol1[1].bv, p_tgt, m, p_a, aux, p_b);
+                        c_m[2] = p_a;
+                    } else if (end.second) {
+                        c_m[2] = end.second + 5;
+                    }
+                }
+            } else {
+                c_m[2] = c_m[1];
+            }
+
+            //A'[2] = A[2] + A[2] * A'[0]
+            if (get_value(sign, 2)) {
+                //A'[0] empty => A'[2] = A[2]; keep sol1[2] empty (resolved in 2nd stage)
+                if (!sol1[0].empty()) {
+                    p_a = child_of(2);
+                    p_b = 0;
+                    bitmap_matrix aux;
+                    auto end = rec_mult5(aux.bv, 5, m, p_a, sol1[0], p_b);
+                    if (!aux.empty()) {
+                        p_tgt = 0, p_a = c_m[2], p_b = 0;
+                        rec_msum_checksize(sol1[2].bv, p_tgt, m, p_a, aux, p_b);
+                        c_m[3] = p_a;
+                    } else if (end.first) {
+                        c_m[3] = end.first + 5;
+                    }
+                }
+            } else {
+                c_m[3] = c_m[2];
+            }
+
+
+            //A'[3] = A[3] + A'[2] * A[1]
+            // the second operand is not empty
+            if ((!sol1[2].empty() || get_value(sign, 2)) && get_value(sign, 1)) {
+                bitmap_matrix aux;
+                if (sol1[2].empty()) {
+                    //A'[2] = A[2] => compute A[2] * A[1]
+                    p_a = child_of(2);
+                    p_b = child_of(1);
+                    rec_mult5(aux.bv, 5, m, p_a, m, p_b);
+                } else {
+                    //A'[2] non-empty => compute A'[2] * A[1]
+                    p_a = 0;
+                    p_b = child_of(1);
+                    rec_mult5(aux.bv, 5, sol1[2], p_a, m, p_b);
+                }
+                if (!aux.empty()) {
+                    //otherwise A'[3] = A[3], so we keep A'[3] as empty (check it in second step)
+                    if (get_value(sign, 3)) {
+                        p_tgt = 0, p_a = child_of(3), p_b = 0;
+                        rec_msum_checksize(sol1[3].bv, p_tgt, m, p_a, aux, p_b);
+                        last = p_a - 5;
+                    } else {
+                        sol1[3] = std::move(aux);
+                    }
+                }
+            }
+
+            //SECOND STAGE
+            //A''[3] = (A'[3])^+
+            if (!sol1[3].empty()) {
+                rec_clos_opt(sol2[3].bv, 5, sol1[3], 0);
+            } else if (get_value(sign, 3)) {
+                last = rec_clos_opt(sol2[3].bv, 5, m, child_of(3));
+            }
+
+            //A''[1] = A'[1] + A'[1] * A''[3]
+            // check if we need to do a multiplication
+            if ((!sol1[1].empty() || get_value(sign, 1)) && !sol2[3].empty()) {
+                bitmap_matrix aux;
+                if (sol1[1].empty()) {
+                    p_a = child_of(1); p_b = 0;
+                    auto end = rec_mult5(aux.bv, 5, m, p_a, sol2[3], p_b);
+                    if (end.first) c_m[2] = end.first + 5;
+                } else {
+                    p_a = p_b = 0;
+                    rec_mult5(aux.bv, 5, sol1[1], p_a, sol2[3], p_b);
+                }
+                if (!aux.empty()) {
+                    //add A'[1] to the multiplication result
+                    if (sol1[1].empty()) {
+                        p_tgt = p_b = 0;
+                        p_a = child_of(1);
+                        rec_msum_checksize(sol2[1].bv, p_tgt, m, p_a, aux, p_b);
+                        c_m[2] = p_a;
+                    } else {
+                        p_tgt = p_a = p_b = 0;
+                        rec_msum_checksize(sol2[1].bv, p_tgt, sol1[1], p_a, aux, p_b);
+                    }
+                } else {
+                    mark_shared(1);
+                }
+            } else {
+                mark_shared(1);
+            }
+
+            //A''[2] = A'[2] + A''[3] * A'[2]
+            // check if we need to do a multiplication
+            if ((!sol1[2].empty() || get_value(sign, 2)) && !sol2[3].empty()) {
+                bitmap_matrix aux;
+                if (sol1[2].empty()) {
+                    p_a = 0;
+                    p_b = child_of(2);
+                    auto end = rec_mult5(aux.bv, 5, sol2[3], p_a, m, p_b);
+                    if (end.second) c_m[3] = end.second + 5;
+                } else {
+                    p_a = p_b = 0;
+                    rec_mult5(aux.bv, 5, sol2[3], p_a, sol1[2], p_b);
+                }
+                if (!aux.empty()) {
+                    //add A'[2] to the multiplication result
+                    if (sol1[2].empty()) {
+                        p_tgt = p_b = 0;
+                        p_a = child_of(2);
+                        rec_msum_checksize(sol2[2].bv, p_tgt, m, p_a, aux, p_b);
+                        c_m[3] = p_a;
+                    } else {
+                        p_tgt = p_a = p_b = 0;
+                        rec_msum_checksize(sol2[2].bv, p_tgt, sol1[2], p_a, aux, p_b);
+                    }
+                } else {
+                    mark_shared(2);
+                }
+            } else {
+                mark_shared(2);
+            }
+
+            //A''[0] = A'[0] + A'[1] * A''[2]
+            // A''[2] may be materialized in sol2[2] or shared with A'[2]
+            // (shared&32) or A[2] (shared&16). In the shared cases sol2[2] is empty
+            // but A''[2] is logically non-empty and must still be used as operand.
+            if ((!sol1[1].empty() || get_value(sign, 1)) &&
+                (!sol2[2].empty() || (shared & 0x30))) {
+                bitmap_matrix aux;
+                p_a = p_b = 0;
+                if (sol1[1].empty()) {
+                    p_a = child_of(1);
+                    if (!sol2[2].empty()) {
+                        auto end = rec_mult5(aux.bv, 5, m, p_a, sol2[2], p_b);
+                        if (end.first) c_m[2] = end.first + 5;
+                    } else if (shared & 0x20) { //A''[2] = A'[2]
+                        auto end = rec_mult5(aux.bv, 5, m, p_a, sol1[2], p_b);
+                        if (end.first) c_m[2] = end.first + 5;
+                    } else { //A''[2] = A[2]
+                        p_b = child_of(2);
+                        auto end = rec_mult5(aux.bv, 5, m, p_a, m, p_b);
+                        if (end.second) c_m[3] = end.second + 5;
+                    }
+                } else {
+                    if (!sol2[2].empty()) {
+                        rec_mult5(aux.bv, 5, sol1[1], p_a, sol2[2], p_b);
+                    } else if (shared & 0x20) { //A''[2] = A'[2]
+                        rec_mult5(aux.bv, 5, sol1[1], p_a, sol1[2], p_b);
+                    } else { //A''[2] = A[2]
+                        p_b = child_of(2);
+                        auto end = rec_mult5(aux.bv, 5, sol1[1], p_a, m, p_b);
+                        if (end.second) c_m[3] = end.second + 5;
+                    }
+                }
+                if (!aux.empty()) {
+                    //add A'[0] to the multiplication result
+                    if (sol1[0].empty()) {
+                        //A'[0] (=A[0]^+) empty means A[0] empty: nothing to add.
+                        sol2[0] = std::move(aux);
+                    } else {
+                        p_tgt = p_a = p_b = 0;
+                        rec_msum_checksize(sol2[0].bv, p_tgt, sol1[0], p_a, aux, p_b);
+                    }
+                } else {
+                    //A''[0] = A'[0]
+                    sol2[0] = std::move(sol1[0]); //note: sol1[0] is not needed anymore
+                }
+            } else {
+                //A''[0] = A'[0]
+                sol2[0] = std::move(sol1[0]); //note: sol1[0] is not needed anymore
+            }
+
+            //Copy the bits to tgt (first three elements)
+            p_tgt = gap; //10 (the first call) or 5 (any recursive call)
+
+            //A''[0] is not empty => copy A''[0]
+            if (!sol2[0].empty()) {
+                check_resize(p_tgt + sol2[0].size(), tgt);
+                tgt.copy_bits(p_tgt, sol2[0].bv, 0, sol2[0].size());
+                p_tgt += sol2[0].size();
+                sol |= 2;
+            }
+
+            //A''[1] and A''[2] may be empty because they are shared,
+            //but they are logically non-empty and must be copied as well
+            for (uint i = 1; i < 3; ++i) {
+                if (!sol2[i].empty()) {
+                    check_resize(p_tgt + sol2[i].size(), tgt);
+                    tgt.copy_bits(p_tgt, sol2[i].bv, 0, sol2[i].size());
+                    p_tgt += sol2[i].size();
+                    sol |= (1 << (i + 1));
+                } else if (shared & (1 << (2 * i))) {
+                    //A''[i] = A[i]: copy A[i]'s subtree straight from m
+                    uint8_t ith = util::louds::get_ith(sign, i);
+                    uint64_t beg = child_of(i);
+                    uint64_t end;
+                    if (ith < n) {
+                        //the next present quadrant after i marks the end of A[i]
+                        uint8_t sign_aux = (sign >> (i + 2)) << (i + 1);
+                        uint8_t j = sdsl::bits::lo(sign_aux);
+                        end = child_of(j);
+                    } else {
+                        end = m.child(sign, p, ith + 1, n);
+                    }
+                    check_resize(p_tgt + end - beg, tgt);
+                    tgt.copy_bits(p_tgt, m.bv, beg, end - beg);
+                    p_tgt += end - beg;
+                    sol |= (1 << (i + 1));
+                } else if (shared & (1 << (2 * i + 1))) {
+                    //A''[i] = A'[i]
+                    check_resize(p_tgt + sol1[i].size(), tgt);
+                    tgt.copy_bits(p_tgt, sol1[i].bv, 0, sol1[i].size());
+                    p_tgt += sol1[i].size();
+                    sol |= (1 << (i + 1));
+                }
+            }
+
+            //A''[3] is not empty => copy A''[3]
+            if (!sol2[3].empty()) {
+                check_resize(p_tgt + sol2[3].size(), tgt);
+                tgt.copy_bits(p_tgt, sol2[3].bv, 0, sol2[3].size());
+                sol |= 16;
+            }
+            if (!sol) return 0; //If the tree is empty, we return false
+            sdsl::bits::write_int(tgt.data(), sol, gap - 5, 5);
+            return last;
+        }
+
 
         static bool combine3(bitmap &part_1, bitmap &part_2, bitmap &tgt) {
             if (part_1.empty() && part_2.empty()) return false;
@@ -2039,7 +2019,7 @@ namespace cds {
             bitmap bv(5);
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5;
-            rec_clos(bv, 10, a, i);
+            rec_clos_opt(bv, 10, a, i);
             r = Matrix(bv, a.dimensions, a.b);
         }
 
