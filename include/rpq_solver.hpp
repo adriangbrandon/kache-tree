@@ -197,7 +197,7 @@ namespace rpq {
 #endif
                     }*/
                     std::cerr << "[STAR]: not supported" << std::endl;
-                    exit(0);
+                    //exit(0);
                     break;
                 }
                 case PLUS:
@@ -218,7 +218,7 @@ namespace rpq {
                 case QUESTION:
                 {
                     std::cerr << "[QUESTION]: not supported" << std::endl;
-                    exit(0);
+                    //exit(0);
                     /*list_type ll;
                     traversal(rpqTree, node->e1, QUESTION, ll);
                     matrix A;
