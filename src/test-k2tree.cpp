@@ -3,10 +3,11 @@
 //
 
 #include <k2_tree.hpp>
+#include <k2_tree_operations.hpp>
 
 int main() {
 
-    std::vector<std::vector<int64_t>> adjacency_lists = {
+    /*std::vector<std::vector<int64_t>> adjacency_lists = {
             {0, 2},
             {0, 3},
             {2},
@@ -45,15 +46,43 @@ int main() {
                 nodes.emplace(child);
             }
         }
-    }
+    }*/
 
     /*for(uint64_t i = 25; i < 30; ++i) {
         std::cout << "Node: " << i << std::endl;
         std::cout << "Parent: " << k2.parent(i) << std::endl;
     }*/
 
+    std::vector<std::vector<int64_t>> a = {
+        {4},
+        {5, 7},
+        {2, 6},
+        {7},
+        {0},
+        {1},
+        {2},
+        {3}
+    };
 
+    std::vector<std::vector<int64_t>> b = {
+        {7},
+        {6},
+        {2, 5},
+        {4},
+        {0, 7},
+        {1},
+        {2},
+        {3}
+    };
 
+    cds::k2_tree<> k2_a(a, 4);
+    cds::k2_tree<> k2_b(b, 4);
+    cds::k2_tree<> k2_c;
+    cds::op::op_and(k2_c, k2_a, k2_b);
+    auto points = k2_c.get_points();
+    for (const auto &p : points) {
+        std::cout << "Point: (" << p.first << ", " << p.second << ")" << std::endl;
+    }
 
     return 0;
 }
