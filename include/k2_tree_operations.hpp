@@ -153,6 +153,115 @@ namespace cds {
             }
         }
 
+        template<class MatrixA, class MatrixB>
+        static bool rec_and(bitmap &tgt, uint64_t &p_tgt, const MatrixA &a, uint64_t p_a, const MatrixB &b,
+                             uint64_t p_b) {
+            uint8_t sign_a, sign_b, sign;
+            sign_a = read_louds(a.bv, p_a);
+            sign_b = read_louds(b.bv, p_b);
+
+            if (sign_a & 0x1) {
+                sign = sign_a & sign_b;
+                if (sign) {
+                    check_resize(p_tgt+5, tgt);
+                    add_sign(tgt, p_tgt, sign);
+                    p_tgt += 5; //next signature
+                    return true;
+                }
+            }else {
+                uint64_t parent = p_tgt;
+                uint64_t n_a = a.children(sign_a);
+                uint64_t n_b = b.children(sign_b);
+                p_tgt += 5; sign = 0;
+                for (uint8_t c = 0; c < 4; ++c) {
+                    if (get_value(sign_a, c) && get_value(sign_b, c)) {
+                        auto t_a = util::louds::get_ith(sign_a, c);
+                        auto t_b = util::louds::get_ith(sign_b, c);
+                        sign |= rec_and(tgt, p_tgt, a,  a.child(sign_a, p_a, t_a , n_a), b,
+                            b.child(sign_b, p_b, t_b, n_b)) << (c+1);
+                    }
+                }
+                if (sign) {
+                    add_sign(tgt, parent, sign); //must be enough space for the signature
+                    return true;
+                }
+                p_tgt = parent; //postion to parent if there is no children
+
+            }
+            return false;
+
+        }
+
+        typedef struct {
+            bool res = false;
+            uint64_t p_a = 0;
+            uint64_t p_b = 0;
+        } and_result_t;
+
+        template<class MatrixA, class MatrixB>
+        static and_result_t rec_and_opt(bitmap &tgt, uint64_t &p_tgt,
+                    const MatrixA &a, uint64_t p_a, const MatrixB &b, uint64_t p_b) {
+
+            uint8_t sign_a, sign_b, sign;
+            sign_a = read_louds(a.bv, p_a);
+            sign_b = read_louds(b.bv, p_b);
+
+            and_result_t ans;
+            if (sign_a & 0x1) {
+                sign = sign_a & sign_b;
+                ans.p_a = p_a + 5; ans.p_b = p_b + 5;
+                if (sign) {
+                    check_resize(p_tgt+5, tgt);
+                    add_sign(tgt, p_tgt, sign);
+                    p_tgt += 5; //next signature
+                    ans.res = true;
+                    return ans;
+                }
+                return ans;
+            }else {
+                uint64_t parent = p_tgt;
+
+                //children positions (c_x[4] is the next subtree)
+                uint64_t c_a[5], c_b[5];
+                for (uint8_t c = 1; c < 5; ++c) {
+                    c_a[c] = 0; c_b[c] = 0;
+                }
+                c_a[0] = p_a+5; c_b[0] = p_b+5;
+
+                uint64_t n_a = a.children(sign_a);
+                uint64_t n_b = b.children(sign_b);
+                p_tgt += 5; sign = 0;
+                for (uint8_t c = 0; c < 4; ++c) {
+                    if (get_value(sign_a, c) && get_value(sign_b, c)) {
+                        if (!c_a[c]) {
+                            auto t_a = util::louds::get_ith(sign_a, c);
+                            c_a[c] = a.child(sign_a, p_a, t_a , n_a);
+                        }
+
+                        if (!c_b[c]) {
+                            auto t_b = util::louds::get_ith(sign_b, c);
+                            c_b[c] = b.child(sign_b, p_b, t_b, n_b);
+                        }
+
+                        auto aux = rec_and_opt(tgt, p_tgt, a,  c_a[c], b,c_b[c]);
+
+                        if (!c_a[c+1]) c_a[c+1] = aux.p_a;
+                        if (!c_b[c+1]) c_b[c+1] = aux.p_b;
+                        sign |= aux.res << (c+1);
+                    }
+                }
+                ans.p_a = c_a[4]; ans.p_b = c_b[4];
+                if (sign) {
+                    add_sign(tgt, parent, sign); //must be enough space for the signature
+                    ans.res = true;
+                    return ans;
+                }
+                p_tgt = parent; //postion to parent if there is no children
+                return ans;
+            }
+
+        }
+
 
         inline static bool get_value(uint8_t sign, uint8_t i) {
             return (sign >> (i + 1)) & 0x1;
@@ -2011,6 +2120,17 @@ namespace cds {
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
             rec_mult5(bv, 10, a, i, b, j);
+            r = Matrix(bv, a.dimensions, a.b);
+        }
+
+
+        template<class Matrix>
+        static void op_and(Matrix &r, Matrix &a, Matrix &b) {
+            bitmap bv(5);
+            sdsl::bits::write_int(bv.data(), 6, 0, 5);
+            uint64_t i = 5, j = 5, k = 5;
+            rec_and_opt(bv, k, a, i, b, j);
+            bv.resize(k);
             r = Matrix(bv, a.dimensions, a.b);
         }
 
