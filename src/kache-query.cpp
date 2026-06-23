@@ -29,6 +29,6 @@ int main(int argc, char **argv) {
     std::string index   = dataset + ".kache-tree";
     uint n_preds = atoi(argv[3]);
     uint n_triples = atoi(argv[4]);
-    rpq::run_query<cds::k2_tree>(dataset, index, queries, n_preds, n_triples);
+    rpq::run_query(dataset, index, queries, n_preds, n_triples);
 
 }

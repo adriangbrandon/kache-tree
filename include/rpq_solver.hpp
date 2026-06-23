@@ -9,9 +9,9 @@
 #define SIZE 5420 // 1 to 5419
 #define V 296008192 // 1 to...
 
-#ifndef w
-#define w (8*sizeof(uint64_t))
-#endif
+//#ifndef w
+//#define w (8*sizeof(uint64_t))
+//#endif
 
 #define VERBOSE 0
 
@@ -1002,15 +1002,13 @@ namespace rpq {
             m_matrices.resize(n_preds + 1);
             uint64_t space = 0;
             uint i;
-            FILE *f;
             printf ("Reading %i matrices...", n_preds); fflush(stdout);
             for (i=1;i<m_matrices.size();i++) {
                 std::string file = file_name(i, index);
                 sdsl::load_from_file(m_matrices[i], file);
-                fclose(f);
                 space += sdsl::size_in_bytes(m_matrices[i]);
             }
-            printf (" done... %li total words (%0.2f bpt)\n",space,space*(w/8)/(float)n_triples);
+            printf (" done... %li total words (%0.2f bpt)\n",space,(space*8)/(float)n_triples);
 
             std::ifstream ifs_SO(dataset + ".SO", std::ifstream::in);
             std::ifstream ifs_P(dataset + ".P", std::ifstream::in);
