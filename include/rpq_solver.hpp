@@ -179,7 +179,7 @@ namespace rpq {
                 }
                 case STAR:
                 {
-                    list_type ll;
+                    /*list_type ll;
                     traversal(rpqTree, node->e1, STAR, ll);
                     if(!skip_closure){
                         matrix* tmp = new matrix();
@@ -195,7 +195,9 @@ namespace rpq {
 #if VERBOSE
                         std::cout << "[STAR]: skip" << std::endl;
 #endif
-                    }
+                    }*/
+                    std::cerr << "[STAR]: not supported" << std::endl;
+                    exit(0);
                     break;
                 }
                 case PLUS:

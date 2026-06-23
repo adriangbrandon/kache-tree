@@ -2021,11 +2021,10 @@ namespace cds {
             uint64_t i = 5;
             rec_clos_opt(bv, 10, a, i);
             if (pos) {
-                //TODO: crear matriz identidad
-
-                //TODO: sumar matriz identidad a bv
-            }else {
                 r = Matrix(bv, a.dimensions, a.b);
+            }else {
+                std::cout << "*: Not implemented yet" << std::endl;
+                exit(0);
             }
         }
 

@@ -176,11 +176,9 @@ namespace rpq {
         }
     }
 
-    template<class wrapper_type>
     void run_query(const std::string &dataset, const std::string &index, const std::string &queries, uint n_preds, uint n_triples){
-        typedef rpq::solver<wrapper_type> solver_type;
-        typedef typename solver_type::matrix matrix;
-        typedef typename solver_type::s_matrix s_matrix;
+        typedef rpq::solver solver_type;
+        typedef solver_type::data_type data_type;
 
         solver_type solver(dataset, index, n_preds, n_triples);
 
@@ -203,20 +201,28 @@ namespace rpq {
                 std::cerr << query << std::endl;
 
                 auto t1 = std::chrono::high_resolution_clock::now();
-                wrapper_type::time_begin();
+
                 // auto t1 = std::chrono::high_resolution_clock::now();
-                typename solver_type::data_type res;
+                data_type res;
                 bool rem = false;
                 if (!flag_o && !flag_s) {
                     res = solver.solve_var_to_var(query, rem);
-                } else if (flag_o && !flag_s) {
+                } else {
+                    std::cerr << "Query not supported!" << std::endl;
+                    exit(0);
+                }
+                /*else if (flag_o && !flag_s) {
                     res = solver.solve_var_to_con(query, o_id, rem);
                 } else if (!flag_o && flag_s) {
                     res = solver.solve_con_to_var(query, s_id, rem);
                 } else{
                     res = solver.solve_con_to_con(query, s_id, o_id, rem);
-                }
-                if(res.is_transposed){
+                }*/
+                auto t2 = std::chrono::high_resolution_clock::now();
+                auto t = std::chrono::duration_cast<std::chrono::nanoseconds>(t2-t1).count();
+                std::cout << i << ";" << res.m->get_elems() << ";" << t << std::endl;
+                if(res.is_tmp) delete res.m;
+                /*if(res.is_transposed){
                     s_matrix m = wrapper_type::transpose(res.m);
                     auto t2 = std::chrono::high_resolution_clock::now();
                     auto t = std::chrono::duration_cast<std::chrono::nanoseconds>(t2-t1).count();
@@ -226,7 +232,7 @@ namespace rpq {
                     auto t = std::chrono::duration_cast<std::chrono::nanoseconds>(t2-t1).count();
                     std::cout << i << ";" << res.m->elems << ";" << t << std::endl;
                     if(res.is_tmp) wrapper_type::destroy(res.m);
-                }
+                }*/
             }
             ++i;
         }while(!ifs_q.eof());
