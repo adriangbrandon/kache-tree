@@ -104,7 +104,7 @@ int main(int argc, char **argv) {
             }
         }*/
         sum += tmp.get_elems();
-        std::cout << "[" << i << "] " << tmp.get_elems() << std::endl;
+        //std::cout << "[" << i << "] " << tmp.get_elems() << std::endl;
         //auto v = tmp.get_points();
         //print_points(v);
     }
