@@ -206,7 +206,7 @@ namespace cds {
             sign_a = read_louds(a.bv, p_a);
             sign_b = read_louds(b.bv, p_b);
 
-            and_result_t ans;
+            and_result_t ans, aux;
             if (sign_a & 0x1) {
                 sign = sign_a & sign_b;
                 ans.p_a = p_a + 5; ans.p_b = p_b + 5;
@@ -231,7 +231,26 @@ namespace cds {
                 uint64_t n_a = a.children(sign_a);
                 uint64_t n_b = b.children(sign_b);
                 p_tgt += 5; sign = 0;
-                for (uint8_t c = 0; c < 4; ++c) {
+                auto k = (sign_a & sign_b) >> 1; //children with chances to be solution
+                while (k) {
+                    auto c = sdsl::bits::lo(k); //first candidate
+
+                    if (!c_a[c]) {
+                        auto t_a = util::louds::get_ith(sign_a, c);
+                        c_a[c] = a.child(sign_a, p_a, t_a , n_a);
+                    }
+
+                    if (!c_b[c]) {
+                        auto t_b = util::louds::get_ith(sign_b, c);
+                        c_b[c] = b.child(sign_b, p_b, t_b, n_b);
+                    }
+                    aux = rec_and_opt(tgt, p_tgt, a,  c_a[c], b,c_b[c]);
+                    if (!c_a[c+1]) c_a[c+1] = aux.p_a;
+                    if (!c_b[c+1]) c_b[c+1] = aux.p_b;
+                    sign |= aux.res << (c+1);
+                    k = k & sdsl::bits::lo_unset[c+1]; //clear the previous candidate
+                }
+                /*for (uint8_t c = 0; c < 4; ++c) {
                     if (get_value(sign_a, c) && get_value(sign_b, c)) {
                         if (!c_a[c]) {
                             auto t_a = util::louds::get_ith(sign_a, c);
@@ -249,7 +268,7 @@ namespace cds {
                         if (!c_b[c+1]) c_b[c+1] = aux.p_b;
                         sign |= aux.res << (c+1);
                     }
-                }
+                }*/
                 ans.p_a = c_a[4]; ans.p_b = c_b[4];
                 if (sign) {
                     add_sign(tgt, parent, sign); //must be enough space for the signature
