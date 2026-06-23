@@ -50,7 +50,10 @@ set(srcs #lib/rmM_tree_algorithm.cpp
 )
 
 include_directories(~/include
-        ${CMAKE_HOME_DIRECTORY}/include)
+        ${CMAKE_HOME_DIRECTORY}/include
+        ${CMAKE_HOME_DIRECTORY}/nfa/include)
+
+add_subdirectory(nfa)
 
 link_directories(~/lib)
 
@@ -118,3 +121,9 @@ add_executable(test-pioneers ${srcs} src/test-pioneers.cpp)
 target_link_libraries(test-pioneers sdsl divsufsort divsufsort64)
 
 add_executable(webgraph2pair src/webgraph2pair.cpp)
+
+add_executable(clos-matrices ${srcs} src/synthetic/clos_matrices.cpp)
+target_link_libraries(clos-matrices sdsl divsufsort divsufsort64)
+
+add_executable(kache-query src/kache-query.cpp)
+target_link_libraries(kache-query sdsl divsufsort divsufsort64 nfa)

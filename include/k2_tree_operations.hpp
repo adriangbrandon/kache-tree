@@ -2015,12 +2015,18 @@ namespace cds {
         }
 
         template<class Matrix>
-        static void clos(Matrix &r, Matrix &a) {
+        static void clos(Matrix &r, Matrix &a, bool pos) {
             bitmap bv(5);
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5;
             rec_clos_opt(bv, 10, a, i);
-            r = Matrix(bv, a.dimensions, a.b);
+            if (pos) {
+                //TODO: crear matriz identidad
+
+                //TODO: sumar matriz identidad a bv
+            }else {
+                r = Matrix(bv, a.dimensions, a.b);
+            }
         }
 
         //TODO: const k2_tree<> parameters

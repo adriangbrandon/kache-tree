@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
         auto b = m_matrices[i].get_points();
         std::cout << "Matrix " << (i) << " [" << b.size() << "]" << std::endl;
         print_points(b);*/
-        cds::op::clos(tmp, m_matrices[i]);
+        cds::op::clos(tmp, m_matrices[i], 0);
         /*auto v = tmp.get_points();
         std::cout << v.size() << std::endl;*/
         /*std::cout << "Matrix TMP" << std::endl;
