@@ -987,7 +987,7 @@ namespace rpq {
         std::string file_name(const uint i, const std::string &index){
             std::stringstream ss;
             ss << std::setw(4) << std::setfill('0') << i;
-            return index + "/" + ss.str() + ".mat";
+            return index + "/" + ss.str() + ".kache";
         }
 
     public:
