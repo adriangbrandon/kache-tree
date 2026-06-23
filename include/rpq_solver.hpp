@@ -1008,7 +1008,7 @@ namespace rpq {
                 sdsl::load_from_file(m_matrices[i], file);
                 space += sdsl::size_in_bytes(m_matrices[i]);
             }
-            printf (" done... %li total words (%0.2f bpt)\n",space,(space*8)/(float)n_triples);
+            printf (" done... %li total bytes (%0.2f bpt)\n",space,(space*8)/(float)n_triples);
 
             std::ifstream ifs_SO(dataset + ".SO", std::ifstream::in);
             std::ifstream ifs_P(dataset + ".P", std::ifstream::in);
