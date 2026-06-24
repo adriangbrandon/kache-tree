@@ -103,6 +103,9 @@ target_link_libraries(exp-mult-k2tree-D-v3 sdsl divsufsort divsufsort64)
 add_executable(exp-mult-k2tree-D-v4 ${srcs} src/exp-mult-k2tree-D-v4.cpp)
 target_link_libraries(exp-mult-k2tree-D-v4 sdsl divsufsort divsufsort64)
 
+add_executable(exp-mult-vec-k2tree-D ${srcs} src/exp-mult-vec-k2tree-D.cpp)
+target_link_libraries(exp-mult-vec-k2tree-D sdsl divsufsort divsufsort64)
+
 add_executable(exp-clos-k2tree-D-v4 ${srcs} src/exp-clos-k2tree-D-v4.cpp)
 target_link_libraries(exp-clos-k2tree-D-v4 sdsl divsufsort divsufsort64)
 
