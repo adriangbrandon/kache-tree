@@ -281,6 +281,30 @@ namespace cds {
 
         }
 
+        template<class Matrix>
+        static void rec_mult_vec(std::vector<double> &r, const Matrix &a, uint64_t &p_a, const std::vector<double> &v,
+                                const uint64_t side, const uint64_t row, const uint64_t col) {
+            uint8_t sign_a, c;
+            sign_a = read_louds(a.bv, p_a);
+            p_a += 5;
+            if (sign_a & 0x1) {
+                sign_a = sign_a >> 1; //remove the first bit
+                while (sign_a) {
+                    c = sdsl::bits::lo(sign_a); //the child
+                    r[row + (c >> 1)] += v[col + (c & 1)];
+                    sign_a = sign_a & sdsl::bits::lo_unset[c+1]; //remove the child from the signature
+                }
+            }else {
+                uint64_t next_side = side >> 1;
+                sign_a = sign_a >> 1; //remove the first bit
+                while (sign_a) {
+                    c = sdsl::bits::lo(sign_a); //the child
+                    rec_mult_vec(r, a, p_a, v, next_side, row + (c >> 1) * next_side, col + (c & 1) * next_side);
+                    sign_a = sign_a & sdsl::bits::lo_unset[c+1]; //remove the child from the signature
+                }
+            }
+        }
+
 
         inline static bool get_value(uint8_t sign, uint8_t i) {
             return (sign >> (i + 1)) & 0x1;
@@ -2165,6 +2189,14 @@ namespace cds {
                 std::cout << "*: Not implemented yet" << std::endl;
                 exit(0);
             }
+        }
+
+        template<class Matrix>
+        static void mult_vec(std::vector<double> &r, Matrix &a, std::vector<double> &b) {
+            r = std::vector<double>(a.dimensions, 0.0);
+            if (a.get_elems() == 0) return;
+            uint64_t i = 5, side = (1ULL << a.height);
+            rec_mult_vec(r, a, i, b, side, 0, 0);
         }
 
         //TODO: const k2_tree<> parameters

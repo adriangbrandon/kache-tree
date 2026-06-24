@@ -84,5 +84,16 @@ int main() {
         std::cout << "Point: (" << p.first << ", " << p.second << ")" << std::endl;
     }
 
+    std::vector<double> vec(k2_a.dimensions);
+    for (uint64_t i = 0; i < k2_a.dimensions; ++i) {
+        vec[i] = i + 1; // Fill the vector with values 1, 2, ..., dimensions
+    }
+    std::vector<double> res;
+    cds::op::mult_vec(res, k2_a, vec);
+
+    for (uint64_t i = 0; i < k2_a.dimensions; ++i) {
+        std::cout << res[i] << std::endl;
+    }
+
     return 0;
 }
