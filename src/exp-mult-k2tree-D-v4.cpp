@@ -71,7 +71,7 @@ int main(int argc, char **argv) {
     }
     std::cout << " done. [" << space << " B]" << std::endl;
 
-    cds::k2_tree<> tmp;
+    //cds::k2_tree<> tmp;   //FARI, METÍ ESTO EN BUCLE, PARA EVITAR MEMORY LEAks
     uint64_t sum = 0;
 
     
@@ -79,6 +79,8 @@ int main(int argc, char **argv) {
     sum = 0;
     auto t1 = std::chrono::high_resolution_clock::now();
     for(uint i = 1; i < nmatrices; ++i){
+        cds::k2_tree<> tmp;
+
         /*auto a = m_matrices[i-1].get_points();
         std::cout << "Matrix " << (i-1) << " [" << a.size() << "]" << std::endl;
         print_points(a);
@@ -104,6 +106,7 @@ int main(int argc, char **argv) {
             }
         }*/
         sum += tmp.get_elems();
+        //std::cout << "[" << i << " :: sum = " << sum << "]" << std::endl;
     }
     auto t2 =  std::chrono::high_resolution_clock::now();
     auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(t2-t1).count();

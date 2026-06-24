@@ -43,13 +43,15 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <result.hpp>
 #include <util.hpp>
 #include <stack>
-#include <rmM_tree_lite.hpp>
+//#include <rmM_tree_lite.hpp>
+#include <rmM_tree_lite_co.hpp>
 #include <pioneers.hpp>
 
 
 namespace cds {
 
-    template <class fwd_support_t = rmM_tree_lite>
+//   template <class fwd_support_t = rmM_tree_lite>
+    template <class fwd_support_t = rmM_tree_lite_co>
     class k2_tree {
     public:
 
@@ -278,6 +280,12 @@ namespace cds {
             return m_fwd_support.fwdsearch(v, -1, c-(t-1)) + node_length;
         }
 
+        size_type childInternal(uint8_t louds, size_type v, uint8_t t, uint8_t c) const {
+            //if(is_last_internal(louds)) return v + sdsl::bits::sel(louds, t+1);
+            if(t == 1) return v + node_length;
+            return m_fwd_support.fwdsearch(v, -1, c-(t-1)) + node_length;
+        }
+
         /*size_type parent(size_type v) {
             if(is_leaf(v)) return v/node_length * node_length;
             return m_fwd_support.bwdsearch(v-node_length, 0, true);
@@ -324,6 +332,186 @@ namespace cds {
                 }
             }
 
+        }
+
+
+        inline static bool get_value_at_pos(uint8_t sign, uint8_t i) {
+            return (sign >> (i+1)) & 0x1;
+        }
+
+
+        /*improved version --> see rec_range_buf_avoid_possible_child_calls()
+         */
+        void rec_range(std::vector<std::pair<uint32_t, uint32_t>> &r, uint64_t v, uint64_t n,
+                           uint32_t p1, uint32_t p2,
+                           uint32_t q1, uint32_t q2,
+                           uint32_t dp, uint32_t dq) {
+
+            auto sign = read_louds(v);
+            uint32_t n_k = n / k;
+            if(sign & 0x1) { //TODO revisar
+                for (uint32_t i = p1; i <= p2; ++i ) {
+                    for (uint32_t j = q1; j <= q2; ++j ) {
+                        auto bit = i * k + j;
+                        if (get_value_at_pos(sign,bit)) {       //** FARI, debería ser así ¿non?
+                        //if ( sign & (1 << bit) ) {              //** FARI, isto está ben ??
+                            r.emplace_back(dp + i, dq + j);
+                            //r.push_back({dp + i, dq + j});
+
+                        }
+                    }
+                }
+            }else {
+                uint8_t c = children(sign);
+                uint32_t np1,np2,nq1,nq2;
+                for (uint32_t i = p1 / n_k; i <= p2 / n_k; ++i ) {
+                    if (i == p1 / n_k) np1 = p1 % n_k;
+                    else np1 = 0;
+                    if (i == p2 / n_k) np2 = p2 % n_k;
+                    else np2 = n_k -1;
+                    for (uint32_t j = q1 / n_k; j <= q2 / n_k; ++j) {
+                        if (j == q1 / n_k) nq1 = q1 % n_k;
+                        else nq1 = 0;
+                        if (j == q2 / n_k) nq2 = q2 % n_k;
+                        else nq2 = n_k -1;
+
+                        // DEVOLVÍA RESULTADOS DE MÁIS. NON CONTINUAR SE O bit correspondente da sinatura é 0  ??
+                        //
+                        auto bit = i * k + j;    //** FARI: evita chamadas innecesarias se xa sabemos que non hai un 1 no cuadrante da bit-th submatriz
+                        if (get_value_at_pos(sign,bit)) {
+                            uint64_t v_i =  child(sign, v, util::louds::get_ith(sign, i*k + j), c);
+                            rec_range(r, v_i, n_k, np1, np2, nq1, nq2, dp + n_k * i, dq + n_k * j);
+                        }
+
+                    }
+                }
+            }
+        }
+
+        // recovers all the cells in [r1..r2] x [c1..c2]
+        // writes 2n integers in buffer, which must be preallocated
+        // to 2*elems of uint64_t (worst case)
+        // returns number of elements found. just counts if buffer is NULL
+        /* Now range_query_buf() calls the improved version:
+         *  rec_range_buf_avoid_possible_child_calls()  instead of this rec_range_buf() */
+        void rec_range_buf(uint64_t *r, uint64_t * count, uint64_t v, uint64_t n,
+                           uint32_t p1, uint32_t p2, uint32_t q1, uint32_t q2,
+                           uint32_t dp, uint32_t dq) {
+
+            auto sign = read_louds(v);
+            uint32_t n_k = n / k;
+            if(sign & 0x1) { //TODO revisar
+                for (uint32_t i = p1; i <= p2; ++i ) {
+                    for (uint32_t j = q1; j <= q2; ++j ) {
+                        auto bit = i * k + j;
+                        if (get_value_at_pos(sign,bit)) {       //** FARI, debería ser así ¿non?
+                        //if ( sign & (1 << bit) ) {              //** FARI, isto está ben ??
+                            //r.emplace_back(dp + i, dq + j);
+                            uint64_t pos = *count;
+                            r[pos]=dp+i;
+                            r[pos+1]=dq+j;
+                            *count +=2;
+                        }
+                    }
+                }
+            }else {
+                uint8_t c = children(sign);
+                uint32_t np1,np2,nq1,nq2;
+                for (uint32_t i = p1 / n_k; i <= p2 / n_k; ++i ) {
+                    if (i == p1 / n_k) np1 = p1 % n_k;
+                    else np1 = 0;
+                    if (i == p2 / n_k) np2 = p2 % n_k;
+                    else np2 = n_k -1;
+                    for (uint32_t j = q1 / n_k; j <= q2 / n_k; ++j) {
+                        if (j == q1 / n_k) nq1 = q1 % n_k;
+                        else nq1 = 0;
+                        if (j == q2 / n_k) nq2 = q2 % n_k;
+                        else nq2 = n_k -1;
+
+                        auto bit = i * k + j;    //** FARI: evita chamadas innecesarias se xa sabemos que non hai un 1 no cuadrante da bit-th submatriz
+                        if (get_value_at_pos(sign,bit)) {
+                            uint64_t v_i;
+                            //if (bit==0)
+                            //    v_i =  v + node_length;
+                            //else
+                            v_i =  childInternal(sign, v, util::louds::get_ith(sign, i*k + j), c);
+
+                            rec_range_buf(r, count,v_i, n_k, np1, np2, nq1, nq2, dp + n_k * i, dq + n_k * j);
+                        }
+                    }
+                }
+            }
+        }
+
+
+    // recovers all the cells in [r1..r2] x [c1..c2]
+        // writes 2n integers in buffer, which must be preallocated
+        // to 2*elems of uint64_t (worst case)
+        // returns number of elements found. just counts if buffer is NULL
+        /* call range_query_buf (below) instead of this */
+        uint64_t rec_range_buf_avoid_possible_child_calls(uint64_t *r, uint64_t * count, uint64_t v, uint64_t n,
+                           uint32_t p1, uint32_t p2, uint32_t q1, uint32_t q2,
+                           uint32_t dp, uint32_t dq) {
+
+            auto sign = read_louds(v);
+            uint32_t n_k = n / k;
+            if(sign & 0x1) { //TODO revisar
+                for (uint32_t i = p1; i <= p2; ++i ) {
+                    for (uint32_t j = q1; j <= q2; ++j ) {
+                        auto bit = i * k + j;
+                        if (get_value_at_pos(sign,bit)) {       //** FARI, debería ser así ¿non?
+                        //if ( sign & (1 << bit) ) {              //** FARI, isto está ben ??
+                            //r.emplace_back(dp + i, dq + j);
+                            uint64_t pos = *count;
+                            r[pos]=dp+i;
+                            r[pos+1]=dq+j;
+                            *count +=2;
+                        }
+                    }
+                }
+                return v;
+            }else {
+                uint8_t c = children(sign);
+                uint32_t np1,np2,nq1,nq2;
+                uint64_t vp = 0, tp = 0, t;
+                bool last_child = false;
+                for (uint32_t i = p1 / n_k; i <= p2 / n_k; ++i ) {
+                    if (i == p1 / n_k) np1 = p1 % n_k;
+                    else np1 = 0;
+                    if (i == p2 / n_k) np2 = p2 % n_k;
+                    else np2 = n_k -1;
+                    for (uint32_t j = q1 / n_k; j <= q2 / n_k; ++j) {
+                        if (j == q1 / n_k) nq1 = q1 % n_k;
+                        else nq1 = 0;
+                        if (j == q2 / n_k) nq2 = q2 % n_k;
+                        else nq2 = n_k -1;
+
+                        auto bit = i * k + j;    //** FARI: evita chamadas innecesarias se xa sabemos que non hai un 1 no cuadrante da bit-th submatriz
+                        if (get_value_at_pos(sign,bit)) {
+                            uint64_t v_i;
+                            t = util::louds::get_ith(sign, bit);
+                            last_child = (t == c);
+                            if (vp && tp == t-1) v_i = vp + 5;
+                            else v_i =  childInternal(sign, v, t, c);
+                            vp = rec_range_buf_avoid_possible_child_calls(r, count,v_i, n_k, np1, np2, nq1, nq2, dp + n_k * i, dq + n_k * j);
+                            tp = t;
+                        }
+                    }
+                }
+                /////
+                if (last_child) return vp;
+                return 0;
+            }
+        }
+
+
+        /* this is the range query equivalent to that in k2-tree-rpq baseline*/
+        void range_query_buf(uint64_t *r, uint64_t * count, uint64_t v, uint64_t n,
+                       uint32_t p1, uint32_t p2, uint32_t q1, uint32_t q2,
+                       uint32_t dp, uint32_t dq) {
+            //rec_range_buf(r, count, v, n, p1, p2, q1, q2, dp, dq);
+            rec_range_buf_avoid_possible_child_calls(r, count, v, n, p1, p2, q1, q2, dp, dq);
+            *count /= 2;  // because count was the number of elems in buffer r;
         }
 
         std::vector<std::pair<uint32_t, uint32_t>> get_points() {

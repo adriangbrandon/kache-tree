@@ -61,6 +61,10 @@ link_directories(~/lib)
 add_executable(main ${srcs} src/main.cpp)
 target_link_libraries(main sdsl divsufsort divsufsort64)
 
+add_executable(test-bv ${srcs} src/test-bv.cpp)
+target_link_libraries(test-bv sdsl divsufsort divsufsort64)
+
+
 add_executable(test-k2tree ${srcs} src/test-k2tree.cpp)
 target_link_libraries(test-k2tree sdsl divsufsort divsufsort64)
 
@@ -125,6 +129,23 @@ add_executable(generate src/generate.cpp)
 
 add_executable(test-pioneers ${srcs} src/test-pioneers.cpp)
 target_link_libraries(test-pioneers sdsl divsufsort divsufsort64)
+
+add_executable(test-range ${srcs} src/test-range.cpp)
+target_link_libraries(test-range sdsl divsufsort divsufsort64)
+
+add_executable(prepare-range-queries ${srcs} src/prepare-range-queries.cpp)
+target_link_libraries(prepare-range-queries sdsl divsufsort divsufsort64)
+
+add_executable(exp-range-queries ${srcs} src/exp-range-queries.cpp)
+target_link_libraries(exp-range-queries sdsl divsufsort divsufsort64)
+
+add_executable(prepare-range-row-queries ${srcs} src/prepare-range-row-queries.cpp)
+target_link_libraries(prepare-range-row-queries sdsl divsufsort divsufsort64)
+
+add_executable(exp-range-row-queries ${srcs} src/exp-range-row-queries.cpp)
+target_link_libraries(exp-range-row-queries sdsl divsufsort divsufsort64)
+
+
 
 add_executable(webgraph2pair src/webgraph2pair.cpp)
 
