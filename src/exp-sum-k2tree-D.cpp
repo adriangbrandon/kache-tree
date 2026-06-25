@@ -66,8 +66,6 @@ int main(int argc, char **argv) {
         nmatrices ++;
     }
     std::cout << " done. [" << space << " B]" << std::endl;
-
-    cds::k2_tree<> tmp;
     uint64_t sum = 0;
 
     std::cout << "Sum..." << std::flush;
@@ -82,7 +80,7 @@ int main(int argc, char **argv) {
         std::cout << "Matrix " << (i) << " [" << b.size() << "]" << std::endl;
         //print_points(b);
         */
-
+        cds::k2_tree<> tmp;
         cds::op::sum(tmp, m_matrices[i-1], m_matrices[i]);
 
         /*// TEST
