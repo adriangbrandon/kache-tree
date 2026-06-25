@@ -145,7 +145,11 @@ target_link_libraries(prepare-range-row-queries sdsl divsufsort divsufsort64)
 add_executable(exp-range-row-queries ${srcs} src/exp-range-row-queries.cpp)
 target_link_libraries(exp-range-row-queries sdsl divsufsort divsufsort64)
 
+add_executable(transpose ${srcs} src/transpose.cpp)
+target_link_libraries(transpose sdsl divsufsort divsufsort64)
 
+add_executable(pagerank ${srcs} src/pagerank.cpp)
+target_link_libraries(pagerank sdsl divsufsort divsufsort64)
 
 add_executable(webgraph2pair src/webgraph2pair.cpp)
 

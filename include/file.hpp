@@ -57,7 +57,7 @@ namespace util {
             n = scandir(name.c_str(), &namelist, 0, alphasort);
             if (n > 0){
                 while (n--) {
-                    if(namelist[n]->d_type == DT_REG){
+                    if(namelist[n]->d_type == DT_REG ||  namelist[n]->d_type == DT_LNK){
                         v.push_back(namelist[n]->d_name);
                     }
                     free(namelist[n]);
