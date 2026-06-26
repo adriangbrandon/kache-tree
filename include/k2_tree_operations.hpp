@@ -518,7 +518,150 @@ namespace cds {
 
 
 
-        static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+        /**********************************************************************************************************************/
+
+        static void child0(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            if (!(sign_b & 0x1)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+            }else if (!(sign_a & 0x1)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+            }else{
+                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+            }
+        }
+
+        static void child1(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            if (!(sign_b & 0x2)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+            }else if (!(sign_a & 0x2)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+            }else{
+                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+            }
+        }
+
+        static void child2(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            if (!(sign_b & 0x4)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+            }else if (!(sign_a & 0x4)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+            }else{
+                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+            }
+        }
+
+        static void child3(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            if (!(sign_b & 0x8)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+            }else if (!(sign_a & 0x8)) {
+                copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+            }else{
+                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+            }
+        }
+
+        static void child_sign_0(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            return;
+        }
+
+        static void child_sign_1(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_2(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_3(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_4(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+
+        static void child_sign_5(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_6(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_7(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_8(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_9(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_10(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_11(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_12(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+
+        static void child_sign_13(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_14(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+        static void child_sign_15(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            child0(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+            child3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
+        }
+
+
+        using child_sign_func_t = void(*)(uint8_t, uint8_t, bitmap&, uint64_t&, const bitmap&, uint64_t&, const bitmap&, uint64_t&);
+
+        static child_sign_func_t* get_child_sign_functions() {
+            static child_sign_func_t funcs[16] = {
+                child_sign_0,  child_sign_1,  child_sign_2,  child_sign_3,
+                child_sign_4,  child_sign_5,  child_sign_6,  child_sign_7,
+                child_sign_8,  child_sign_9,  child_sign_10, child_sign_11,
+                child_sign_12, child_sign_13, child_sign_14, child_sign_15
+            };
+            return funcs;
+        }
+
+
+
+
+        /**********************************************************************************************************************/
+
+        static void rec_merge_v0(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask, c;
             sign_a = read_louds(a, p_a);
             sign_b = read_louds(b, p_b);
@@ -548,34 +691,27 @@ namespace cds {
                         //                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
                     }else{
-                        rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+                        rec_merge_v0(tgt, p_tgt, a, p_a, b, p_b);
                     }
                     sign &= ~mask;
                 }
+            }
+        }
 
-                /*for (uint8_t c = 1; c <= 4; ++c) {
-                    //Check each possible child
-                    mask = (1 << c);
-                    if (sign & mask) {
-                        if (!(sign_b & mask)) {
-//                           copy_subtree(tgt, p_tgt, a, p_a);
-//                            copy_subtreeFARI_ALONE(tgt, p_tgt, a, p_a);
-//                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, a, p_a);
-                            copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
-//                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
-//                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
-                        }else if (!(sign_a & mask)) {
-//                            copy_subtree(tgt, p_tgt, b, p_b);
-//                            copy_subtreeFARI_ALONE(tgt, p_tgt, b, p_b);
-//                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, b, p_b);
-                            copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
-                            //                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
-//                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
-                        }else{
-                            rec_merge(tgt, p_tgt, a, p_a, b, p_b);
-                        }
-                    }
-                }*/
+        static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+            uint8_t sign_a, sign_b, sign, mask, c;
+            sign_a = read_louds(a, p_a);
+            sign_b = read_louds(b, p_b);
+            sign = sign_a | sign_b;
+            add_sign(tgt, p_tgt, sign);
+            //Update to the next signature
+            p_a += 5;
+            p_b += 5;
+            p_tgt += 5;
+            if (!(sign & 0x1)) {
+                //If the node is not the last internal node
+                sign = sign >> 1;
+                get_child_sign_functions()[sign](sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
             }
         }
 
@@ -758,25 +894,6 @@ namespace cds {
                     sign |= aux.res << (c+1);
                     k = k & sdsl::bits::lo_unset[c+1]; //clear the previous candidate
                 }
-                /*for (uint8_t c = 0; c < 4; ++c) {
-                    if (get_value(sign_a, c) && get_value(sign_b, c)) {
-                        if (!c_a[c]) {
-                            auto t_a = util::louds::get_ith(sign_a, c);
-                            c_a[c] = a.child(sign_a, p_a, t_a , n_a);
-                        }
-
-                        if (!c_b[c]) {
-                            auto t_b = util::louds::get_ith(sign_b, c);
-                            c_b[c] = b.child(sign_b, p_b, t_b, n_b);
-                        }
-
-                        auto aux = rec_and_opt(tgt, p_tgt, a,  c_a[c], b,c_b[c]);
-
-                        if (!c_a[c+1]) c_a[c+1] = aux.p_a;
-                        if (!c_b[c+1]) c_b[c+1] = aux.p_b;
-                        sign |= aux.res << (c+1);
-                    }
-                }*/
                 ans.p_a = c_a[4]; ans.p_b = c_b[4];
                 if (sign) {
                     add_sign(tgt, parent, sign); //must be enough space for the signature
