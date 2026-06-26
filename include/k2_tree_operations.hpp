@@ -521,9 +521,9 @@ namespace cds {
         /**********************************************************************************************************************/
 
         static void child0(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
-            if (!(sign_b & 0x1)) {
+            if (!(sign_b & 2)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
-            }else if (!(sign_a & 0x1)) {
+            }else if (!(sign_a & 2)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
                 rec_merge(tgt, p_tgt, a, p_a, b, p_b);
@@ -531,9 +531,9 @@ namespace cds {
         }
 
         static void child1(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
-            if (!(sign_b & 0x2)) {
+            if (!(sign_b & 4)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
-            }else if (!(sign_a & 0x2)) {
+            }else if (!(sign_a & 4)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
                 rec_merge(tgt, p_tgt, a, p_a, b, p_b);
@@ -541,9 +541,9 @@ namespace cds {
         }
 
         static void child2(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
-            if (!(sign_b & 0x4)) {
+            if (!(sign_b & 8)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
-            }else if (!(sign_a & 0x4)) {
+            }else if (!(sign_a & 8)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
                 rec_merge(tgt, p_tgt, a, p_a, b, p_b);
@@ -551,9 +551,9 @@ namespace cds {
         }
 
         static void child3(uint8_t sign_a, uint8_t sign_b, bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
-            if (!(sign_b & 0x8)) {
+            if (!(sign_b & 16)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
-            }else if (!(sign_a & 0x8)) {
+            }else if (!(sign_a & 16)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
                 rec_merge(tgt, p_tgt, a, p_a, b, p_b);
