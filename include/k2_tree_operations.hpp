@@ -217,9 +217,9 @@ namespace cds {
              //* SÓLO MEJORARÍA EN EL ÚLTIMO NIVEL...
              //*
             //1. Reads a 5-bit louds from current bit "i"  (is is multiple of 5)
-            louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+            //louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
             //The minimum of a node in DFUDS is 1 or at the last position
-            auto m = std::min(1, excess_lite::data.table[louds].e - delta);
+            /*auto m = std::min(1, excess_lite::data.table[louds].e - delta);
             if(m <= d) {
                 auto e_src = i + 5;   //is the last position + 1
                 tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
@@ -227,10 +227,11 @@ namespace cds {
                 p_src = e_src;
                 return;
             }
-            i = i + excess_lite::node_length;
+            i = i + excess_lite::node_length;*/
 
             //2. Chunkwise scan in chunks of 15 bits
-            int64_t d_i = excess_lite::data.table[louds].e - delta;
+            //int64_t d_i = excess_lite::data.table[louds].e - delta;
+            int64_t d_i = 0;
             constexpr uint8_t b_size = excess_lite::chunk_length;
             uint8_t prev_off = off ;
             const uint64_t* prev_word=word;;
@@ -535,17 +536,17 @@ namespace cds {
                     c = sdsl::bits::lo(sign);
                     mask = (1 << c);
                     if (!(sign_b & mask)) {
-                                                   copy_subtree(tgt, p_tgt, a, p_a);
+                          //                         copy_subtree(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALONE(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, a, p_a);
-                        //copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+                        copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
                               //                     copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
                             //                        copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
                     }else if (!(sign_a & mask)) {
-                        copy_subtree(tgt, p_tgt, b, p_b);
+                        //copy_subtree(tgt, p_tgt, b, p_b);
                         //                            copy_subtreeFARI_ALONE(tgt, p_tgt, b, p_b);
                         //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, b, p_b);
-                        //copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+                        copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
                               //                      copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, b, p_b);
                             //                        copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, b, p_b);
                     }else{
