@@ -113,8 +113,8 @@ int main(int argc, char **argv) {
     // ----------- load the k2-tree matrix -------------------------------------
     k2_tree<> A;
     sdsl::load_from_file(A, matrix_file);
-    if (A.dimensions != N) {
-        fprintf(stderr, "Matrix size (%llu) != col_count size (%llu)\n",
+    if (A.dimensions < N) {
+        fprintf(stderr, "Matrix size (%llu) < col_count size (%llu)\n",
                 (unsigned long long)A.dimensions, (unsigned long long)N);
         return 1;
     }
