@@ -39,9 +39,486 @@ namespace cds {
             p_src = e_src;
         }
 
+/**********************************************************************************************************************/
+//#define MAXBUFF (500000L)
+        static uint64_t  fwdblock_delta_FARI(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+            uint16_t louds;
+            //block_result result;
+            //result.last_bit = true;
+            //1. Simulate the scan of the node starting from i with offset delta
+            uint64_t w_i = i >> 6;
+            uint8_t off = i & 0x3F;
+            const uint64_t* word = &(bv->data()[w_i]);
 
-        static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b,
-                              uint64_t &p_b) {
+
+             //* ESTO SE PUEDE PONER PARA MIRAR PRIMERO LA SIGUIENTE SIGNATURA, PERO REALMENTE NO ES NECESARIO.
+             //* SÓLO MEJORARÍA EN EL ÚLTIMO NIVEL...
+             //*
+            //1. Reads a 5-bit louds from current bit "i"  (is is multiple of 5)
+            louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+            //The minimum of a node in DFUDS is 1 or at the last position
+            auto m = std::min(1, excess_lite::data.table[louds].e - delta);
+            if(m <= d) {
+                //If the excess is in the range, we can return the result
+                //result.d = d; //result.j = i; //return result;
+                return i;
+            }
+            i = i + excess_lite::node_length;
+
+            //2. Chunkwise scan in chunks of 15 bits
+            int64_t d_i = excess_lite::data.table[louds].e - delta;
+            //uint8_t b_size = excess_lite::chunk_length;
+            uint8_t prev_off = off ;
+            const uint64_t* prev_word=word;;
+
+            uint64_t nchunks = (limit - i)/ excess_lite::chunk_length;
+            uint64_t it;
+            for (it=0;it<nchunks;++it) {
+                prev_word = word; prev_off = off;
+
+                louds = sdsl::bits::read_int_and_move(word, off, excess_lite::chunk_length);
+                if(d_i + excess_lite::data.table[louds].m <= d) {
+                    word=prev_word; off=prev_off;
+                    // i not increaset yet, so skipped.
+                    break;
+                }
+                d_i = d_i + excess_lite::data.table[louds].e;
+                i += excess_lite::chunk_length;
+            }
+
+            //3. Block-wise scan of the last (just 1,2, or 3 iterations) checking within the next 5-bit louds signatures.
+            //   both if the previous scan found a match (and the loop break was done)
+            //     or if the chunk-wise loop found no matches.
+
+            /* i is the starting bit-offset to start  */
+            uint64_t j = 0;
+            while(1){
+                louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+                if(d_i + excess_lite::data.table[louds].m <= d) {
+                    return i+j;  //either i+5 or i+10.
+                }
+                d_i = d_i + excess_lite::data.table[louds].e;
+                j += excess_lite::node_length;
+            }
+            return limit;  //shoud not reach this.
+        }
+
+
+        static void copy_subtreeFARI_ALONE(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
+            auto brj = fwdblock_delta_FARI(&src, p_src, 0, -1, src.size()); //the position is br.j
+            auto e_src = brj + 5; //is the last position + 1
+            tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+
+            p_tgt += e_src-p_src;
+            p_src = e_src;
+        }
+/**********************************************************************************************************************/
+
+        static void copy_subtreeFARI_ALL_IN_ONE(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
+            //auto brj = fwdblock_delta_FARI(&src, p_src, 0, -1, src.size()); //the position is br.j
+
+            // static uint64_t  fwdblock_delta_FARI(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+            /*  {*/
+            uint16_t louds;
+            uint64_t i=p_src;
+            uint8_t delta=0;
+            int64_t d=-1;
+            uint64_t limit = src.size();
+            uint64_t last_louds_to_copy;  //pos of louds signature where fwdsearchends;
+
+            //1. Simulate the scan of the node starting from i with offset delta
+            uint64_t w_i = i >> 6;
+            uint8_t off = i & 0x3F;
+            const uint64_t* word = &(src.data()[w_i]); /* OJO*/
+
+
+             //* ESTO SE PUEDE PONER PARA MIRAR PRIMERO LA SIGUIENTE SIGNATURA, PERO REALMENTE NO ES NECESARIO.
+             //* SÓLO MEJORARÍA EN EL ÚLTIMO NIVEL...
+             //*
+            //1. Reads a 5-bit louds from current bit "i"  (is is multiple of 5)
+            louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+            //The minimum of a node in DFUDS is 1 or at the last position
+            auto m = std::min(1, excess_lite::data.table[louds].e - delta);
+            if(m <= d) {
+                auto e_src = i + 5;   //is the last position + 1
+                tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                p_tgt += e_src-p_src;
+                p_src = e_src;
+                return;
+            }
+            i = i + excess_lite::node_length;
+
+            //2. Chunkwise scan in chunks of 15 bits
+            int64_t d_i = excess_lite::data.table[louds].e - delta;
+            uint8_t b_size = excess_lite::chunk_length;
+            uint8_t prev_off = off ;
+            const uint64_t* prev_word=word;;
+
+            uint64_t nchunks = (limit - i)/ b_size;
+            uint64_t it;
+            for (it=0;it<nchunks;++it) {
+                prev_word = word; prev_off = off;
+                louds = sdsl::bits::read_int_and_move(word, off, b_size);
+                if(d_i + excess_lite::data.table[louds].m <= d) {
+                    word=prev_word; off=prev_off;
+                    // i not increaset yet, so skipped.
+                    break;
+                }
+                d_i = d_i + excess_lite::data.table[louds].e;
+                i += b_size;
+            }
+
+            //3. Block-wise scan of the last (just 1,2, or 3 iterations) checking within the next 5-bit louds signatures.
+            //   both if the previous scan found a match (and the loop break was done)
+            //     or if the chunk-wise loop found no matches.
+
+            /* i is the starting bit-offset to start  */
+            uint64_t j = 0;
+            while(1){
+                louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+                if(d_i + excess_lite::data.table[louds].m <= d) {
+                    last_louds_to_copy =  i+j;  //either i+5 or i+10.
+                    break;
+                }
+                d_i = d_i + excess_lite::data.table[louds].e;
+                j += excess_lite::node_length;
+            }
+
+            auto e_src = last_louds_to_copy + 5;   //is the last position + 1
+            tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+
+            p_tgt += e_src-p_src;
+            p_src = e_src;
+        }
+
+
+       static void copy_subtreeFARI_ALL_IN_ONE_v2(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
+            //auto brj = fwdblock_delta_FARI(&src, p_src, 0, -1, src.size()); //the position is br.j
+
+          //  constexpr uint64_t NCHUNKSBUFF = 1L<<23;  //1MByte  (so that holds in L1-L2)
+            //constexpr uint64_t NCHUNKSBUFF = 1L<<26;  //8MByte (holds in L3)
+            constexpr uint64_t NCHUNKSBUFF = 1L<<8;  //64 chunks of 15bits each
+            // static uint64_t  fwdblock_delta_FARI(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+            /*  {*/
+            uint16_t louds;
+            uint64_t i=p_src;
+            uint8_t delta=0;
+            int64_t d=-1;
+            uint64_t limit = src.size();
+            uint64_t last_louds_to_copy;  //pos of louds signature where fwdsearchends;
+
+            //1. Simulate the scan of the node starting from i with offset delta
+            uint64_t w_i = i >> 6;
+            uint8_t off = i & 0x3F;
+            const uint64_t* word = &(src.data()[w_i]); /* OJO*/
+
+
+             //* ESTO SE PUEDE PONER PARA MIRAR PRIMERO LA SIGUIENTE SIGNATURA, PERO REALMENTE NO ES NECESARIO.
+             //* SÓLO MEJORARÍA EN EL ÚLTIMO NIVEL...
+             //*
+            //1. Reads a 5-bit louds from current bit "i"  (is is multiple of 5)
+            louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+            //The minimum of a node in DFUDS is 1 or at the last position
+            auto m = std::min(1, excess_lite::data.table[louds].e - delta);
+            if(m <= d) {
+                auto e_src = i + 5;   //is the last position + 1
+                tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                p_tgt += e_src-p_src;
+                p_src = e_src;
+                return;
+            }
+            i = i + excess_lite::node_length;
+
+            //2. Chunkwise scan in chunks of 15 bits
+            int64_t d_i = excess_lite::data.table[louds].e - delta;
+            constexpr uint8_t b_size = excess_lite::chunk_length;
+            uint8_t prev_off = off ;
+            const uint64_t* prev_word=word;;
+
+            uint64_t nchunks = (limit - i)/ b_size;
+            uint64_t nit2;
+            while (nchunks >0) {
+                bool broke = false;
+                nit2 = (NCHUNKSBUFF>nchunks) ? nchunks: NCHUNKSBUFF;
+                for (auto k=0;k<nit2; ++k) {
+                    prev_word = word; prev_off = off;
+                    louds = sdsl::bits::read_int_and_move(word, off, b_size);
+                    if(d_i + excess_lite::data.table[louds].m <= d) {
+                        word=prev_word; off=prev_off;
+                        // i not increaset yet, so skipped.
+                        broke = true;
+                        break;
+                    }
+                    d_i = d_i + excess_lite::data.table[louds].e;
+                    i += b_size;
+                }
+                nchunks -= nit2;
+
+                //COPIAR BUFFER ACTUAL !!!
+                if (!broke) {
+                    auto e_src = i; // + 5;   //is the last position + 1
+                    tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                    p_tgt += e_src-p_src;
+                    p_src = e_src;
+                }
+                else {
+                    break;
+                }
+            }
+
+            //3. Block-wise scan of the last (just 1,2, or 3 iterations) checking within the next 5-bit louds signatures.
+            //   both if the previous scan found a match (and the loop break was done)
+            //     or if the chunk-wise loop found no matches.
+
+            /* i is the starting bit-offset to start  */
+            uint64_t j = 0;
+            while(1){
+                louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+                if(d_i + excess_lite::data.table[louds].m <= d) {
+                    last_louds_to_copy =  i+j;  //either i+5 or i+10.
+                    break;
+                }
+                d_i = d_i + excess_lite::data.table[louds].e;
+                j += excess_lite::node_length;
+            }
+
+            auto e_src = last_louds_to_copy + 5;   //is the last position + 1
+            tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+
+            p_tgt += e_src-p_src;
+            p_src = e_src;
+        }
+
+       static void copy_subtreeFARI_ALL_IN_ONE_v3(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
+            //auto brj = fwdblock_delta_FARI(&src, p_src, 0, -1, src.size()); //the position is br.j
+
+          //  constexpr uint64_t NCHUNKSBUFF = 1L<<23;  //1MByte  (so that holds in L1-L2)
+            //constexpr uint64_t NCHUNKSBUFF = 1L<<26;  //8MByte (holds in L3)
+            constexpr uint64_t NCHUNKSBUFF = 1L<<8;  //64 chunks of 15bits each
+            // static uint64_t  fwdblock_delta_FARI(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+            /*  {*/
+            uint16_t louds;
+            uint64_t i=p_src;
+            uint8_t delta=0;
+            int64_t d=-1;
+            uint64_t limit = src.size();
+            uint64_t last_louds_to_copy;  //pos of louds signature where fwdsearchends;
+
+            //1. Simulate the scan of the node starting from i with offset delta
+            uint64_t w_i = i >> 6;
+            uint8_t off = i & 0x3F;
+            const uint64_t* word = &(src.data()[w_i]); /* OJO*/
+
+
+             //* ESTO SE PUEDE PONER PARA MIRAR PRIMERO LA SIGUIENTE SIGNATURA, PERO REALMENTE NO ES NECESARIO.
+             //* SÓLO MEJORARÍA EN EL ÚLTIMO NIVEL...
+             //*
+            //1. Reads a 5-bit louds from current bit "i"  (is is multiple of 5)
+            louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+            //The minimum of a node in DFUDS is 1 or at the last position
+            auto m = std::min(1, excess_lite::data.table[louds].e - delta);
+            if(m <= d) {
+                auto e_src = i + 5;   //is the last position + 1
+                tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                p_tgt += e_src-p_src;
+                p_src = e_src;
+                return;
+            }
+            i = i + excess_lite::node_length;
+
+            //2. Chunkwise scan in chunks of 15 bits
+            int64_t d_i = excess_lite::data.table[louds].e - delta;
+            constexpr uint8_t b_size = excess_lite::chunk_length;
+            uint8_t prev_off = off ;
+            const uint64_t* prev_word=word;;
+
+            uint64_t nchunks = (limit - i)/ b_size;
+            uint64_t nit2;
+            while (nchunks >0) {
+                bool found = false;
+                nit2 = (NCHUNKSBUFF>nchunks) ? nchunks: NCHUNKSBUFF;
+
+                prev_word = word; prev_off = off;
+                for (auto k=0;k<nit2; ++k) {
+                    louds = sdsl::bits::read_int_and_move(word, off, b_size);
+                    found |= (d_i + excess_lite::data.table[louds].m <= d);
+                    d_i = d_i + excess_lite::data.table[louds].e;
+                }
+
+                if (!found) {   //
+                    i += nit2*b_size;
+                    auto e_src = i; // + 5;   //is the last position + 1
+                    tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                    p_tgt += e_src-p_src;
+                    p_src = e_src;
+                    nchunks -= nit2;
+                    continue;
+                }
+
+                word=prev_word; off=prev_off;
+
+                for (auto k=0;k<nit2; ++k) {
+                    prev_word = word; prev_off = off;
+                    louds = sdsl::bits::read_int_and_move(word, off, b_size);
+                    if(d_i + excess_lite::data.table[louds].m <= d) {
+                        word=prev_word; off=prev_off;
+                        // i not increaset yet, so skipped.
+                        found = true;
+                        break;
+                    }
+                    d_i = d_i + excess_lite::data.table[louds].e;
+                    i += b_size;
+                }
+                nchunks -= nit2;
+
+                //COPIAR BUFFER ACTUAL !!!
+                if (!found) {
+                    auto e_src = i; // + 5;   //is the last position + 1
+                    tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                    p_tgt += e_src-p_src;
+                    p_src = e_src;
+                }
+                else {
+                    break;
+                }
+            }
+
+            //3. Block-wise scan of the last (just 1,2, or 3 iterations) checking within the next 5-bit louds signatures.
+            //   both if the previous scan found a match (and the loop break was done)
+            //     or if the chunk-wise loop found no matches.
+
+            /* i is the starting bit-offset to start  */
+            uint64_t j = 0;
+            while(1){
+                louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+                if(d_i + excess_lite::data.table[louds].m <= d) {
+                    last_louds_to_copy =  i+j;  //either i+5 or i+10.
+                    break;
+                }
+                d_i = d_i + excess_lite::data.table[louds].e;
+                j += excess_lite::node_length;
+            }
+
+            auto e_src = last_louds_to_copy + 5;   //is the last position + 1
+            tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+
+            p_tgt += e_src-p_src;
+            p_src = e_src;
+        }
+
+/**********************************************************************************************************************/
+
+        static void copy_subtreeFARI_ALL_IN_ONE_v30(bitmap &tgt, uint64_t &p_tgt, const bitmap &src, uint64_t &p_src) {
+             //auto brj = fwdblock_delta_FARI(&src, p_src, 0, -1, src.size()); //the position is br.j
+
+          //  constexpr uint64_t NCHUNKSBUFF = 1L<<23;  //1MByte  (so that holds in L1-L2)
+            //constexpr uint64_t NCHUNKSBUFF = 1L<<26;  //8MByte (holds in L3)
+            constexpr uint64_t NCHUNKSBUFF = 1L<<8;  //64 chunks of 15bits each
+            // static uint64_t  fwdblock_delta_FARI(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit) {
+            /*  {*/
+            uint16_t louds;
+            uint64_t i=p_src;
+            uint8_t delta=0;
+            int64_t d=-1;
+            uint64_t limit = src.size();
+            uint64_t last_louds_to_copy;  //pos of louds signature where fwdsearchends;
+
+            //1. Simulate the scan of the node starting from i with offset delta
+            uint64_t w_i = i >> 6;
+            uint8_t off = i & 0x3F;
+            const uint64_t* word = &(src.data()[w_i]); /* OJO*/
+
+
+             //* ESTO SE PUEDE PONER PARA MIRAR PRIMERO LA SIGUIENTE SIGNATURA, PERO REALMENTE NO ES NECESARIO.
+             //* SÓLO MEJORARÍA EN EL ÚLTIMO NIVEL...
+             /*
+            //1. Reads a 5-bit louds from current bit "i"  (is is multiple of 5)
+            louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+            //The minimum of a node in DFUDS is 1 or at the last position
+            auto m = std::min(1, excess_lite::data.table[louds].e - delta);
+            if(m <= d) {
+                auto e_src = i + 5;   //is the last position + 1
+                tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                p_tgt += e_src-p_src;
+                p_src = e_src;
+                return;
+            }
+            i = i + excess_lite::node_length;*/
+
+            //2. Chunkwise scan in chunks of 15 bits
+            //int64_t d_i = excess_lite::data.table[louds].e - delta;
+            int64_t d_i = 0;
+            constexpr uint8_t b_size = excess_lite::chunk_length;
+            uint8_t prev_off = off ;
+            const uint64_t* prev_word=word;;
+
+            uint64_t nchunks = (limit - i)/ b_size;
+            uint64_t nit2, k;
+            bool found = (nchunks == 0);
+
+            while (!found) {
+                nit2 = (NCHUNKSBUFF>nchunks) ? nchunks: NCHUNKSBUFF;
+
+                for (k=0;k<nit2; ++k) {
+                    louds = sdsl::bits::read_int_and_move(word, off, b_size);
+                    found |= (d_i + excess_lite::data.table[louds].m <= d);
+                    k+= (found <<20);
+                    d_i = d_i + excess_lite::data.table[louds].e;
+                }
+
+                if (!found) {   //
+                    i += nit2*b_size;
+                    auto e_src = i; // + 5;   //is the last position + 1
+                    tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                    p_tgt += e_src-p_src;
+                    p_src = e_src;
+                    nchunks -= nit2;
+                    continue;
+                }
+                nit2 = k - (1 << 20)-1;
+                i += nit2*b_size;
+                d_i = d_i - excess_lite::data.table[louds].e;
+
+
+                //COPIAR BUFFER ACTUAL !!!
+                auto e_src = i; // + 5;   //is the last position + 1
+                tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+                p_tgt += e_src-p_src;
+                p_src = e_src;
+
+                word= &(src.data()[i >> 6]);
+                off= i & 0x3F;
+
+            }
+
+            //3. Block-wise scan of the last (just 1,2, or 3 iterations) checking within the next 5-bit louds signatures.
+            //   both if the previous scan found a match (and the loop break was done)
+            //     or if the chunk-wise loop found no matches.
+
+            /* i is the starting bit-offset to start  */
+            uint64_t j = 0;
+            while(1){
+                louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
+                if(d_i + excess_lite::data.table[louds].m <= d) {
+                    last_louds_to_copy =  i+j;  //either i+5 or i+10.
+                    break;
+                }
+                d_i = d_i + excess_lite::data.table[louds].e;
+                j += excess_lite::node_length;
+            }
+
+            auto e_src = last_louds_to_copy + 5;   //is the last position + 1
+            tgt.copy_bits(p_tgt, src, p_src, e_src-p_src);
+
+            p_tgt += e_src-p_src;
+            p_src = e_src;
+        }
+
+/**********************************************************************************************************************/
+
+
+
+        static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask;
             sign_a = read_louds(a, p_a);
             sign_b = read_louds(b, p_b);
@@ -59,10 +536,20 @@ namespace cds {
                     mask = (1 << c);
                     if (sign & mask) {
                         if (!(sign_b & mask)) {
-                            copy_subtree(tgt, p_tgt, a, p_a);
-                        } else if (!(sign_a & mask)) {
-                            copy_subtree(tgt, p_tgt, b, p_b);
-                        } else {
+//                           copy_subtree(tgt, p_tgt, a, p_a);
+//                            copy_subtreeFARI_ALONE(tgt, p_tgt, a, p_a);
+//                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, a, p_a);
+                            copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+//                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
+//                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
+                        }else if (!(sign_a & mask)) {
+//                            copy_subtree(tgt, p_tgt, b, p_b);
+//                            copy_subtreeFARI_ALONE(tgt, p_tgt, b, p_b);
+//                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, b, p_b);
+                            copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+                            //                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
+//                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
+                        }else{
                             rec_merge(tgt, p_tgt, a, p_a, b, p_b);
                         }
                     }
@@ -2142,7 +2629,8 @@ namespace cds {
             auto bv = bitmap(a.bv.size() + b.bv.size());
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
-            rec_msum(bv, k, a, i, b, j);
+            //rec_msum(bv, k, a, i, b, j);
+            rec_merge(bv, k, a.bv, i, b.bv, j);
             bv.resize(k);
             r = Matrix(bv, a.dimensions, a.b);
         }
