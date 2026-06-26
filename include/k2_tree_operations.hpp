@@ -526,7 +526,7 @@ namespace cds {
             }else if (!(sign_a & 2)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
-                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+                rec_merge_v1(tgt, p_tgt, a, p_a, b, p_b);
             }
         }
 
@@ -536,7 +536,7 @@ namespace cds {
             }else if (!(sign_a & 4)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
-                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+                rec_merge_v1(tgt, p_tgt, a, p_a, b, p_b);
             }
         }
 
@@ -546,7 +546,7 @@ namespace cds {
             }else if (!(sign_a & 8)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
-                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+                rec_merge_v1(tgt, p_tgt, a, p_a, b, p_b);
             }
         }
 
@@ -556,7 +556,7 @@ namespace cds {
             }else if (!(sign_a & 16)) {
                 copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
             }else{
-                rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+                rec_merge_v1(tgt, p_tgt, a, p_a, b, p_b);
             }
         }
 
@@ -661,7 +661,7 @@ namespace cds {
 
         /**********************************************************************************************************************/
 
-        static void rec_merge_v0(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+        static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask, c;
             sign_a = read_louds(a, p_a);
             sign_b = read_louds(b, p_b);
@@ -691,14 +691,14 @@ namespace cds {
                         //                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
                     }else{
-                        rec_merge_v0(tgt, p_tgt, a, p_a, b, p_b);
+                        rec_merge(tgt, p_tgt, a, p_a, b, p_b);
                     }
                     sign &= ~mask;
                 }
             }
         }
 
-        static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
+        static void rec_merge_v1(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
             uint8_t sign_a, sign_b, sign, mask, c;
             sign_a = read_louds(a, p_a);
             sign_b = read_louds(b, p_b);
