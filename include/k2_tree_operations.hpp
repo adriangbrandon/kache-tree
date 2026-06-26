@@ -456,9 +456,8 @@ namespace cds {
 
             uint64_t nchunks = (limit - i)/ b_size;
             uint64_t nit2, k;
-            bool found = (nchunks == 0);
-
-            while (!found && nchunks > 0) {
+            while (nchunks >0) {
+                bool found = false;
                 nit2 = (NCHUNKSBUFF>nchunks) ? nchunks: NCHUNKSBUFF;
 
                 for (k=0;k<nit2; ++k) {
@@ -490,6 +489,7 @@ namespace cds {
 
                 word= &(src.data()[i >> 6]);
                 off= i & 0x3F;
+                nchunks = 0;
 
             }
 
