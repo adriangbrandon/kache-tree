@@ -431,7 +431,7 @@ namespace cds {
 
              //* ESTO SE PUEDE PONER PARA MIRAR PRIMERO LA SIGUIENTE SIGNATURA, PERO REALMENTE NO ES NECESARIO.
              //* SÓLO MEJORARÍA EN EL ÚLTIMO NIVEL...
-             /*
+
             //1. Reads a 5-bit louds from current bit "i"  (is is multiple of 5)
             louds = sdsl::bits::read_int_and_move(word, off, excess_lite::node_length);
             //The minimum of a node in DFUDS is 1 or at the last position
@@ -443,11 +443,11 @@ namespace cds {
                 p_src = e_src;
                 return;
             }
-            i = i + excess_lite::node_length;*/
+            i = i + excess_lite::node_length;
 
             //2. Chunkwise scan in chunks of 15 bits
-            //int64_t d_i = excess_lite::data.table[louds].e - delta;
-            int64_t d_i = 0;
+            int64_t d_i = excess_lite::data.table[louds].e - delta;
+            //int64_t d_i = 0;
             constexpr uint8_t b_size = excess_lite::chunk_length;
             uint8_t prev_off = off ;
             const uint64_t* prev_word=word;;
