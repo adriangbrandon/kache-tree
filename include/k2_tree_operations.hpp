@@ -700,6 +700,7 @@ namespace cds {
 
         }
 
+
         typedef struct {
             bool res = false;
             uint64_t p_a = 0;
@@ -719,7 +720,6 @@ namespace cds {
                 sign = sign_a & sign_b;
                 ans.p_a = p_a + 5; ans.p_b = p_b + 5;
                 if (sign) {
-                    check_resize(p_tgt+5, tgt);
                     add_sign(tgt, p_tgt, sign);
                     p_tgt += 5; //next signature
                     ans.res = true;
@@ -2678,7 +2678,7 @@ namespace cds {
 
         template<class Matrix>
         static void op_and(Matrix &r, Matrix &a, Matrix &b) {
-            bitmap bv(5);
+            auto bv = bitmap(std::min(a.bv.size(), b.bv.size()));
             sdsl::bits::write_int(bv.data(), 6, 0, 5);
             uint64_t i = 5, j = 5, k = 5;
             rec_and_opt(bv, k, a, i, b, j);
