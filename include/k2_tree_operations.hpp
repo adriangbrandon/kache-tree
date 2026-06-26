@@ -535,18 +535,18 @@ namespace cds {
                     c = sdsl::bits::lo(sign);
                     mask = (1 << c);
                     if (!(sign_b & mask)) {
-                        //                           copy_subtree(tgt, p_tgt, a, p_a);
+                                                   copy_subtree(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALONE(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, a, p_a);
                         //copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
-                                                   copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
+                              //                     copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
                             //                        copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
                     }else if (!(sign_a & mask)) {
-                        //                            copy_subtree(tgt, p_tgt, b, p_b);
+                        copy_subtree(tgt, p_tgt, b, p_b);
                         //                            copy_subtreeFARI_ALONE(tgt, p_tgt, b, p_b);
                         //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, b, p_b);
                         //copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
-                                                    copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, b, p_b);
+                              //                      copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, b, p_b);
                             //                        copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, b, p_b);
                     }else{
                         rec_merge(tgt, p_tgt, a, p_a, b, p_b);
