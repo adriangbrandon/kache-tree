@@ -708,11 +708,29 @@ namespace cds {
             p_a += 5;
             p_b += 5;
             p_tgt += 5;
-            if (!(sign & 0x1)) {
+            switch (sign) {
+                case 2: child_sign_1(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 4: child_sign_2(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 6: child_sign_3(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 8: child_sign_4(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 10: child_sign_5(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 12: child_sign_6(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 14: child_sign_7(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 16: child_sign_8(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 18: child_sign_9(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 20: child_sign_10(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 22: child_sign_11(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 24: child_sign_12(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 26: child_sign_13(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 28: child_sign_14(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                case 30: child_sign_15(sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b); break;
+                default: break;
+            }
+            /*if (!(sign & 0x1)) {
                 //If the node is not the last internal node
                 sign = sign >> 1;
                 get_child_sign_functions()[sign](sign_a, sign_b, tgt, p_tgt, a, p_a, b, p_b);
-            }
+            }*/
         }
 
 
