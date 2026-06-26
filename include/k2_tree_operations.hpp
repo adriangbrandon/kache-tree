@@ -519,19 +519,41 @@ namespace cds {
 
 
         static void rec_merge(bitmap &tgt, uint64_t &p_tgt, const bitmap &a, uint64_t &p_a, const bitmap &b, uint64_t &p_b) {
-            uint8_t sign_a, sign_b, sign, mask;
+            uint8_t sign_a, sign_b, sign, mask, c;
             sign_a = read_louds(a, p_a);
             sign_b = read_louds(b, p_b);
             sign = sign_a | sign_b;
             add_sign(tgt, p_tgt, sign);
             //Update to the next signature
-            uint64_t l = p_tgt;
             p_a += 5;
             p_b += 5;
             p_tgt += 5;
             if (!(sign & 0x1)) {
                 //If the node is not the last internal node
-                for (uint8_t c = 1; c <= 4; ++c) {
+                while (sign) {
+                    c = sdsl::bits::lo(sign);
+                    mask = (1 << c);
+                    if (!(sign_b & mask)) {
+                        //                           copy_subtree(tgt, p_tgt, a, p_a);
+                        //                            copy_subtreeFARI_ALONE(tgt, p_tgt, a, p_a);
+                        //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, a, p_a);
+                        copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+                        //                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
+                        //                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
+                    }else if (!(sign_a & mask)) {
+                        //                            copy_subtree(tgt, p_tgt, b, p_b);
+                        //                            copy_subtreeFARI_ALONE(tgt, p_tgt, b, p_b);
+                        //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, b, p_b);
+                        copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+                        //                            copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
+                        //                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
+                    }else{
+                        rec_merge(tgt, p_tgt, a, p_a, b, p_b);
+                    }
+                    sign &= ~mask;
+                }
+
+                /*for (uint8_t c = 1; c <= 4; ++c) {
                     //Check each possible child
                     mask = (1 << c);
                     if (sign & mask) {
@@ -553,9 +575,8 @@ namespace cds {
                             rec_merge(tgt, p_tgt, a, p_a, b, p_b);
                         }
                     }
-                }
+                }*/
             }
-            l = p_tgt - l; //number of bits copied
         }
 
 
