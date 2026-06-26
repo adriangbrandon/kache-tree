@@ -330,7 +330,7 @@ namespace cds {
             int64_t d_i = excess_lite::data.table[louds].e - delta;
             constexpr uint8_t b_size = excess_lite::chunk_length;
             uint8_t prev_off = off ;
-            const uint64_t* prev_word=word;;
+            const uint64_t* prev_word=word;
 
             uint64_t nchunks = (limit - i)/ b_size;
             uint64_t nit2;
@@ -339,6 +339,7 @@ namespace cds {
                 nit2 = (NCHUNKSBUFF>nchunks) ? nchunks: NCHUNKSBUFF;
 
                 prev_word = word; prev_off = off;
+                int64_t prev_d_i = d_i;  // save d_i before first pass
                 for (auto k=0;k<nit2; ++k) {
                     louds = sdsl::bits::read_int_and_move(word, off, b_size);
                     found |= (d_i + excess_lite::data.table[louds].m <= d);
@@ -356,6 +357,7 @@ namespace cds {
                 }
 
                 word=prev_word; off=prev_off;
+                d_i = prev_d_i;  // restore d_i before second pass
 
                 for (auto k=0;k<nit2; ++k) {
                     prev_word = word; prev_off = off;
@@ -456,7 +458,7 @@ namespace cds {
             uint64_t nit2, k;
             bool found = (nchunks == 0);
 
-            while (!found) {
+            while (!found && nchunks > 0) {
                 nit2 = (NCHUNKSBUFF>nchunks) ? nchunks: NCHUNKSBUFF;
 
                 for (k=0;k<nit2; ++k) {
@@ -475,7 +477,7 @@ namespace cds {
                     nchunks -= nit2;
                     continue;
                 }
-                nit2 = k - (1 << 20)-1;
+                nit2 = k - (1 << 20)-1;  // k = k_match + (1<<20), so nit2 = k_match (chunks before match)
                 i += nit2*b_size;
                 d_i = d_i - excess_lite::data.table[louds].e;
 
@@ -536,16 +538,16 @@ namespace cds {
                         //                           copy_subtree(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALONE(tgt, p_tgt, a, p_a);
                         //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, a, p_a);
-                        copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
-                         //                           copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
-                        //                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
+                        //copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, a, p_a);
+                           //                         copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
+                                                    copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
                     }else if (!(sign_a & mask)) {
                         //                            copy_subtree(tgt, p_tgt, b, p_b);
                         //                            copy_subtreeFARI_ALONE(tgt, p_tgt, b, p_b);
                         //                            copy_subtreeFARI_ALL_IN_ONE(tgt, p_tgt, b, p_b);
-                        copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
-                         //                           copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, a, p_a);
-                        //                            copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, a, p_a);
+                        //copy_subtreeFARI_ALL_IN_ONE_v2(tgt, p_tgt, b, p_b);
+                            //                        copy_subtreeFARI_ALL_IN_ONE_v3(tgt, p_tgt, b, p_b);
+                                                    copy_subtreeFARI_ALL_IN_ONE_v30(tgt, p_tgt, b, p_b);
                     }else{
                         rec_merge(tgt, p_tgt, a, p_a, b, p_b);
                     }
