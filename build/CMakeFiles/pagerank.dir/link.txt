@@ -1,1 +1,0 @@
-/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -DNDEBUG -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g -rdynamic CMakeFiles/pagerank.dir/lib/rmM_tree_algorithm_lite.cpp.o CMakeFiles/pagerank.dir/src/pagerank.cpp.o -o pagerank   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

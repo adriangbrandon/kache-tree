@@ -1,1 +1,0 @@
-/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -DNDEBUG -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g -rdynamic "CMakeFiles/test-bv.dir/lib/rmM_tree_algorithm_lite.cpp.o" "CMakeFiles/test-bv.dir/src/test-bv.cpp.o" -o test-bv   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

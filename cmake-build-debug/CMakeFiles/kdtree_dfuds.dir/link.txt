@@ -1,1 +1,0 @@
-/usr/bin/c++ -g CMakeFiles/kdtree_dfuds.dir/main.cpp.o -o kdtree_dfuds 
