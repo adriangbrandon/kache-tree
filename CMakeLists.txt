@@ -173,6 +173,8 @@ add_executable(pagerank ${srcs} src/pagerank.cpp)
 target_link_libraries(pagerank sdsl divsufsort divsufsort64)
 
 add_executable(webgraph2pair src/webgraph2pair.cpp)
+add_executable(webgraph2edf src/webgraph2edf.cpp)
+add_executable(pairs2edf src/pairs2edf.cpp)
 
 add_executable(clos-matrices ${srcs} src/synthetic/clos_matrices.cpp)
 target_link_libraries(clos-matrices sdsl divsufsort divsufsort64)

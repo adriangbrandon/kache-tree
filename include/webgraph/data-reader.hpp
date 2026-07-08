@@ -58,13 +58,13 @@ namespace dataset_reader{
             }
             adjacency_lists.resize(number_nodes, std::vector<int64_t>());
             uint64_t id = 0, number_ones = 0;
-            for(uint64_t i = 0; i < len_lists && id < number_nodes; i++){
+            for(uint64_t i = 0; i < len_lists; i++){
                 if(data[i]<0){
                     id++;
                 }else{
                     if(data[i]-1 < number_nodes){
                         number_ones++;
-                        adjacency_lists[id].push_back(data[i]-1);
+                        adjacency_lists[id-1].push_back(data[i]-1);
                     }
                 }
             }

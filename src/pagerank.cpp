@@ -136,13 +136,17 @@ int main(int argc, char **argv) {
         if (outd[i] == 0) dnr += (y[i] = 1.0 / (double)N);
         else              y[i] = (1.0 / (double)N) / outd[i];
     }
-
     // ----------- main iteration ----------------------------------------------
     int iter = 0;
     double delta = 11 + eps;   // ensure we don't stop before the first iteration
     while (iter < maxiter && delta >= eps) {
         std::vector<double> z;
         op::mult_vec(z, A, y);                 // z = M * y  (z is (re)sized to N)
+
+        /*for (uint64_t i = 0; i < 100; ++i) {
+            std::cout << iter << " " << z[i] << std::endl;
+        }
+        exit(0);*/
 
         double teleport = (dnr * dampf + 1 - dampf) / (double)N;
         dnr = delta = 0;

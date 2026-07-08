@@ -22,9 +22,9 @@ int main(int argc, char **argv) {
 
     std::ofstream out(util::file::remove_extension(webgraph) + ".pairs");
     uint32_t c;
-    for (uint32_t r = 1; r <= adjacency_lists.size(); ++r) {
-        for (size_t i = 0; i < adjacency_lists[r-1].size(); ++i) {
-            c = adjacency_lists[r-1][i]+1;
+    for (uint32_t r = 0; r <= adjacency_lists.size(); ++r) {
+        for (size_t i = 0; i < adjacency_lists[r].size(); ++i) {
+            c = adjacency_lists[r][i];
             out.write((char*) &r, sizeof(uint32_t));
             out.write((char*) &c, sizeof(uint32_t));
         }
