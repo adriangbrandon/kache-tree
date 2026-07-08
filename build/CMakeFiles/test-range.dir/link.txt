@@ -1,0 +1,1 @@
+/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -DNDEBUG -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g -rdynamic "CMakeFiles/test-range.dir/lib/rmM_tree_algorithm_lite.cpp.o" "CMakeFiles/test-range.dir/src/test-range.cpp.o" -o test-range   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

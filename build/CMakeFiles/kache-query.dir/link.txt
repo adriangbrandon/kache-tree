@@ -1,0 +1,1 @@
+/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -DNDEBUG -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g -rdynamic "CMakeFiles/kache-query.dir/lib/rmM_tree_algorithm_lite.cpp.o" "CMakeFiles/kache-query.dir/src/kache-query.cpp.o" -o kache-query   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 nfa/libnfa.a 

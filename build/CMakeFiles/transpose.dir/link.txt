@@ -1,0 +1,1 @@
+/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -DNDEBUG -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g -rdynamic CMakeFiles/transpose.dir/lib/rmM_tree_algorithm_lite.cpp.o CMakeFiles/transpose.dir/src/transpose.cpp.o -o transpose   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

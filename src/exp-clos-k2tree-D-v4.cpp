@@ -110,7 +110,9 @@ int main(int argc, char **argv) {
     }
     auto t2 =  std::chrono::high_resolution_clock::now();
     auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(t2-t1).count();
-    std::cerr << space << ";" << ns / (double) ((nmatrices)*NANO_TO_MILLI) << std::endl;
+    //std::cerr << space << ";" << ns / (double) ((nmatrices)*NANO_TO_MILLI) << std::endl;
+    //    std::cerr << space << ";" << ns / (double) ((nmatrices)*NANO_TO_MILLI) << std::endl;
+    std::cerr << space/(nmatrices) << ";" << ns / (double) ((nmatrices)*NANO_TO_MILLI) << std::endl;
     std::cout << " done. [" << sum << "]" << std::endl;
 
 

@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 2.8.7)
+#cmake_minimum_required(VERSION 3.6)
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/CMakeModules")
 include(AppendCompilerFlags)
 set(CMAKE_OSX_ARCHITECTURES x86_64)
@@ -113,6 +114,9 @@ target_link_libraries(exp-mult-vec-k2tree-D sdsl divsufsort divsufsort64)
 add_executable(exp-clos-k2tree-D-v4 ${srcs} src/exp-clos-k2tree-D-v4.cpp)
 target_link_libraries(exp-clos-k2tree-D-v4 sdsl divsufsort divsufsort64)
 
+add_executable(exp-clos-k2tree-D-v4-ntimes ${srcs} src/exp-clos-k2tree-D-v4-ntimes.cpp)
+target_link_libraries(exp-clos-k2tree-D-v4-ntimes sdsl divsufsort divsufsort64)
+
 add_executable(exp-and-k2tree-D ${srcs} src/exp-and-k2tree-D.cpp)
 target_link_libraries(exp-and-k2tree-D sdsl divsufsort divsufsort64)
 
@@ -124,6 +128,8 @@ target_link_libraries(exp-mult-k2tree-D-pio-rrr sdsl divsufsort divsufsort64)
 
 add_executable(exp-mult-k2tree-D-pio-sd ${srcs} src/exp-mult-k2tree-D-pio-sd.cpp)
 target_link_libraries(exp-mult-k2tree-D-pio-sd sdsl divsufsort divsufsort64)
+
+
 
 add_executable(generate src/generate.cpp)
 
@@ -144,6 +150,21 @@ target_link_libraries(prepare-range-row-queries sdsl divsufsort divsufsort64)
 
 add_executable(exp-range-row-queries ${srcs} src/exp-range-row-queries.cpp)
 target_link_libraries(exp-range-row-queries sdsl divsufsort divsufsort64)
+
+add_executable(exp-mult-k2tree-D-v4-alternateDirs ${srcs} src/exp-mult-k2tree-D-v4-alternateDirs.cpp)
+target_link_libraries(exp-mult-k2tree-D-v4-alternateDirs sdsl divsufsort divsufsort64)
+
+add_executable(exp-sum-k2tree-D-alternateDirs ${srcs} src/exp-sum-k2tree-D-alternateDirs.cpp)
+target_link_libraries(exp-sum-k2tree-D-alternateDirs sdsl divsufsort divsufsort64)
+
+add_executable(exp-and-k2tree-D-alternateDirs ${srcs} src/exp-and-k2tree-D-alternateDirs.cpp)
+target_link_libraries(exp-and-k2tree-D-alternateDirs sdsl divsufsort divsufsort64)
+
+add_executable(generate-synthetic ${srcs} src/generate-synthetic.cpp)
+target_link_libraries(generate-synthetic sdsl divsufsort divsufsort64)
+
+add_executable(generate-syntheticN ${srcs} src/generate-syntheticN.cpp)
+target_link_libraries(generate-syntheticN sdsl divsufsort divsufsort64)
 
 add_executable(transpose ${srcs} src/transpose.cpp)
 target_link_libraries(transpose sdsl divsufsort divsufsort64)

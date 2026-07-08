@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/adrian/include -I/mnt/kdtree-dfuds/include
+CXX_INCLUDES = -I/home/adrian/include -I/home/adrian/HDD3TB/kache-data/kache-tree/include -I/home/adrian/HDD3TB/kache-data/kache-tree/nfa/include
 
-CXX_FLAGS =  -fpermissive -std=c++11 -Wall -Wextra  -O3 -DNDEBUG
+CXX_FLAGS =  -fpermissive -std=c++11 -Wall -Wextra  -msse4.2 -O3 -DNDEBUG -msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g
 
