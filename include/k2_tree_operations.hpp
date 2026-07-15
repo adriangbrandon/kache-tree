@@ -2659,6 +2659,23 @@ namespace cds {
         }
 
         template<class Matrix>
+        static void clos0(Matrix &r, Matrix &a, bool pos) {
+            uint64_t elems = a.get_elems();
+            if (elems == 0) r = Matrix(a); // can only be pos, A not to destroy
+            Matrix p, m;
+            mult5(p, a, a);
+            sum(r, a, p);
+            while (r.get_elems() != elems)
+            {   elems = r.get_elems();
+                sdsl::util::clear(p);
+                mult5(p, r, r);
+                sum(m, r, p);
+                sdsl::util::clear(r);
+                r = std::move(m);
+            }
+        }
+
+        template<class Matrix>
         static void mult_vec(std::vector<double> &r, Matrix &a, std::vector<double> &b) {
             r = std::vector<double>(a.dimensions, 0.0);
             if (a.get_elems() == 0) return;

@@ -8,7 +8,7 @@ project(Kdtree-DFUDS)
 set(CMAKE_PROJECT_NAME "Kdtree-DFUDS")
 
 #Change to "Debug" when you need it
-set(CMAKE_BUILD_TYPE "Release")
+set(CMAKE_BUILD_TYPE "Debug")
 
 # C++11 compiler Check
 if(NOT CMAKE_CXX_COMPILER_VERSION) # work around for cmake versions smaller than 2.8.10
@@ -116,6 +116,9 @@ target_link_libraries(exp-clos-k2tree-D-v4 sdsl divsufsort divsufsort64)
 
 add_executable(exp-clos-k2tree-D-v4-ntimes ${srcs} src/exp-clos-k2tree-D-v4-ntimes.cpp)
 target_link_libraries(exp-clos-k2tree-D-v4-ntimes sdsl divsufsort divsufsort64)
+
+add_executable(exp-clos-slow-k2tree-D-v4-ntimes ${srcs} src/exp-clos-slow-k2tree-D-v4-ntimes.cpp)
+target_link_libraries(exp-clos-slow-k2tree-D-v4-ntimes sdsl divsufsort divsufsort64)
 
 add_executable(exp-and-k2tree-D ${srcs} src/exp-and-k2tree-D.cpp)
 target_link_libraries(exp-and-k2tree-D sdsl divsufsort divsufsort64)
