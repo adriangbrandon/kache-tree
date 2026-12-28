@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Adrián Gómez Brandón and contributors
+
 //
 // Created by adrian on 17/4/25.
 //
@@ -493,40 +496,6 @@ namespace cds {
 
 
         /*
-        size_type fwdsearch20(size_type i, int64_t d, size_type delta = 1) const {
-            auto node = i / excess_lite::node_length;
-            auto k = node / m_b;
-            auto limit = std::min((k+1) * m_b * excess_lite::node_length, m_ptr_bv_louds->size());
-            auto r = fwdblock20_delta(m_ptr_bv_louds, i, delta, d, limit);
-            if(r.d == d) {
-                return r.j;
-            }
-            auto v = leafnum(k); //position in the tree of the leaf
-            //auto l = depth(v);
-            auto l = m_h;
-            int64_t d_i = r.d;
-            while(v + 1 < lmnd(l) && d_i + m_tree[v+1].m > d) {
-                if (is_left_child(v)) {
-                    d_i += m_tree[v+1].e;
-                }
-                v = parent(v);
-                --l;
-            }
-            if (v+1 == lmnd(l)) return m_n*excess_lite::node_length;
-            v = v + 1;
-            while (!is_leaf(v)) { //v is an internal node
-                if (d_i + m_tree[left_child(v)].m <= d) {
-                    v = left_child(v);
-                }else {
-                    d_i += m_tree[left_child(v)].e;
-                    v = right_child(v);
-                }
-            }
-            k = numleaf(v);
-            r = fwdblock20_delta(m_ptr_bv_louds, k * m_b * excess_lite::node_length, 0, d - d_i,
-                (k+1) * m_b * excess_lite::node_length);
-            return r.j;
-        }
 */
 
         /**
@@ -613,11 +582,9 @@ namespace cds {
             //print();
         };
 
-        // VER LOAD / SAVE DE RANK/SELECT AQUI https://github.com/adriangbrandon/cltj/blob/master/include/trie/cltj_compact_trie.hpp
-
 
         //returns the number of points in the louds of the leaves of the tree
-        size_type get_elems() {
+        size_type get_elems() const {
             return m_elems;
         }
 

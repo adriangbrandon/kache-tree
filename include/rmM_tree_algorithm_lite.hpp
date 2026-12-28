@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Adrián Gómez Brandón and contributors
+
 //
 // Created by adrian on 16/4/25.
 //
@@ -29,7 +32,6 @@ namespace cds {
     * The position in the DFUDS representation of the LOUDS signature is always in the lat bit.
     */
     block_result fwdblock_delta(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit);
-    block_result fwdblock20_delta(const bitmap *bv, uint64_t i, uint8_t delta, int64_t d, uint64_t limit);
 
     /**
      * @param bv Bitvector with LOUDS signatures

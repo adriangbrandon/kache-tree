@@ -1,186 +1,89 @@
-cmake_minimum_required(VERSION 2.8.7)
-#cmake_minimum_required(VERSION 3.6)
-set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/CMakeModules")
-include(AppendCompilerFlags)
-set(CMAKE_OSX_ARCHITECTURES x86_64)
+cmake_minimum_required(VERSION 3.10)
+project(kache-tree CXX)
 
-project(Kdtree-DFUDS)
-set(CMAKE_PROJECT_NAME "Kdtree-DFUDS")
+# Kache-tree is the top-level project unless it is included with add_subdirectory()
+set(KACHE_IS_MAIN OFF)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    set(KACHE_IS_MAIN ON)
+endif()
 
-#Change to "Debug" when you need it
-set(CMAKE_BUILD_TYPE "Debug")
+option(KACHE_BUILD_EXAMPLES    "Build the examples"                  ${KACHE_IS_MAIN})
+option(KACHE_BUILD_TESTS       "Build the tests"                     ${KACHE_IS_MAIN})
+option(KACHE_BUILD_EXPERIMENTS "Build the tools and the experiments" ${KACHE_IS_MAIN})
+option(KACHE_BUILD_DEV         "Build the old manual tests"          OFF)
 
-# C++11 compiler Check
-if(NOT CMAKE_CXX_COMPILER_VERSION) # work around for cmake versions smaller than 2.8.10
-    execute_process(COMMAND ${CMAKE_CXX_COMPILER} -dumpversion OUTPUT_VARIABLE CMAKE_CXX_COMPILER_VERSION)
+set(KACHE_RMM co CACHE STRING "Default rmM-tree: co (cache-oblivious) or lite (level-order)")
+set_property(CACHE KACHE_RMM PROPERTY STRINGS co lite)
+if(NOT KACHE_RMM MATCHES "^(co|lite)$")
+    message(FATAL_ERROR "KACHE_RMM must be co or lite")
 endif()
-if(CMAKE_CXX_COMPILER MATCHES ".*clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-    set(CMAKE_COMPILER_IS_CLANGXX 1)
+message(STATUS "Default rmM-tree: ${KACHE_RMM}")
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
 endif()
-if( (CMAKE_COMPILER_IS_GNUCXX AND ${CMAKE_CXX_COMPILER_VERSION} VERSION_LESS 4.7) OR
-(CMAKE_COMPILER_IS_CLANGXX AND ${CMAKE_CXX_COMPILER_VERSION} VERSION_LESS 3.2))
-    message(FATAL_ERROR "Your C++ compiler does not support C++11. Please install g++ 4.7 (or greater) or clang 3.2 (or greater)")
-else()
-    message(STATUS "Compiler is recent enough to support C++11.")
+if(NOT CMAKE_CXX_STANDARD)
+    set(CMAKE_CXX_STANDARD 11)
 endif()
-if( CMAKE_COMPILER_IS_GNUCXX )
-    append_cxx_compiler_flags("-fpermissive -std=c++11 -Wall -Wextra " "GCC" CMAKE_CXX_FLAGS)
-    append_cxx_compiler_flags("-msse4.2 -O3 -ffast-math -funroll-loops -fno-omit-frame-pointer -g" "GCC" CMAKE_CXX_FLAGS_RELEASE)
-else()
-    append_cxx_compiler_flags("-fpermissive -std=c++11" "CLANG" CMAKE_CXX_FLAGS)
-    append_cxx_compiler_flags("-stdlib=libc++" "CLANG" CMAKE_CXX_FLAGS)
-    append_cxx_compiler_flags("-msse4.2 -O3  -ffast-math -funroll-loops -DNDEBUG" "CLANG" CMAKE_CXX_FLAGS_RELEASE)
+
+# Dependencies. By default sdsl-lite is installed in the home directory;
+# use -DSDSL_ROOT=<prefix> for any other location.
+set(SDSL_ROOT "$ENV{HOME}" CACHE PATH "Prefix where sdsl-lite is installed")
+find_path(SDSL_INCLUDE_DIR sdsl/bit_vectors.hpp HINTS ${SDSL_ROOT}/include)
+find_library(SDSL_LIBRARY sdsl HINTS ${SDSL_ROOT}/lib)
+find_library(DIVSUFSORT_LIBRARY divsufsort HINTS ${SDSL_ROOT}/lib)
+find_library(DIVSUFSORT64_LIBRARY divsufsort64 HINTS ${SDSL_ROOT}/lib)
+if(NOT SDSL_INCLUDE_DIR OR NOT SDSL_LIBRARY OR NOT DIVSUFSORT_LIBRARY OR NOT DIVSUFSORT64_LIBRARY)
+    message(FATAL_ERROR "sdsl-lite not found. Install it (see README.md) or set -DSDSL_ROOT=<prefix>")
 endif()
-include(CheckSSE)
-FindSSE ()
-if( SSE4_2_FOUND )
-    if( CMAKE_COMPILER_IS_GNUCXX )
-        append_cxx_compiler_flags("-msse4.2" "GCC" CMAKE_CXX_FLAGS)
-    else()
-        append_cxx_compiler_flags("-msse4.2" "CLANG" CMAKE_CXX_FLAGS)
+
+# Library
+add_library(kache STATIC lib/rmM_tree_algorithm_lite.cpp)
+target_include_directories(kache PUBLIC include)
+target_include_directories(kache SYSTEM PUBLIC ${SDSL_INCLUDE_DIR})
+target_link_libraries(kache PUBLIC ${SDSL_LIBRARY} ${DIVSUFSORT_LIBRARY} ${DIVSUFSORT64_LIBRARY})
+target_compile_features(kache PUBLIC cxx_std_11)
+target_compile_options(kache PUBLIC $<$<CONFIG:Release>:-O3 -ffast-math -funroll-loops>)
+if(KACHE_RMM STREQUAL "lite")
+    target_compile_definitions(kache PUBLIC KACHE_RMM_LITE)
+endif()
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
+    target_compile_options(kache PUBLIC -msse4.2)
+endif()
+
+# One executable per source file, named after it
+function(kache_executables)
+    foreach(src ${ARGN})
+        get_filename_component(name ${src} NAME_WE)
+        add_executable(${name} ${src})
+        target_link_libraries(${name} PRIVATE kache)
+    endforeach()
+endfunction()
+
+if(KACHE_BUILD_EXAMPLES)
+    kache_executables(examples/multiply.cpp examples/graph.cpp)
+endif()
+
+if(KACHE_BUILD_TESTS)
+    enable_testing()
+    kache_executables(tests/check-operations.cpp)
+    foreach(size 1 2 5 8 16 60 100 128 200)
+        foreach(rmm co lite)
+            add_test(NAME check-operations-${rmm}-${size} COMMAND check-operations ${rmm} ${size})
+        endforeach()
+    endforeach()
+    if(KACHE_BUILD_EXAMPLES)
+        add_test(NAME example-multiply COMMAND multiply)
+        add_test(NAME example-graph COMMAND graph ${CMAKE_CURRENT_SOURCE_DIR}/examples/data/graph.txt)
     endif()
-    message(STATUS "CPU does support SSE4.2.")
-else()
-    message(STATUS "CPU does NOT support SSE4.2")
 endif()
 
-set(srcs #lib/rmM_tree_algorithm.cpp
-         lib/rmM_tree_algorithm_lite.cpp
-         # include/rmM_tree_algorithm.hpp
-         #include/k2_tree_operations.hpp
-)
+if(KACHE_BUILD_EXPERIMENTS)
+    file(GLOB kache_srcs CONFIGURE_DEPENDS src/tools/*.cpp src/experiments/*.cpp)
+    kache_executables(${kache_srcs})
+endif()
 
-include_directories(~/include
-        ${CMAKE_HOME_DIRECTORY}/include
-        ${CMAKE_HOME_DIRECTORY}/nfa/include)
-
-add_subdirectory(nfa)
-
-link_directories(~/lib)
-
-#BENCH EXECUTABLES
-add_executable(main ${srcs} src/main.cpp)
-target_link_libraries(main sdsl divsufsort divsufsort64)
-
-add_executable(test-bv ${srcs} src/test-bv.cpp)
-target_link_libraries(test-bv sdsl divsufsort divsufsort64)
-
-
-add_executable(test-k2tree ${srcs} src/test-k2tree.cpp)
-target_link_libraries(test-k2tree sdsl divsufsort divsufsort64)
-
-add_executable(test-sum ${srcs} src/test-sum.cpp)
-target_link_libraries(test-sum sdsl divsufsort divsufsort64)
-
-add_executable(test-mult ${srcs} src/test-mult.cpp)
-target_link_libraries(test-mult sdsl divsufsort divsufsort64)
-
-add_executable(test-operations ${srcs} src/test-operations.cpp)
-target_link_libraries(test-operations sdsl divsufsort divsufsort64)
-
-add_executable(build-k2tree ${srcs} src/build-k2tree.cpp)
-target_link_libraries(build-k2tree sdsl divsufsort divsufsort64)
-
-add_executable(build-k2tree-pio-rrr ${srcs} src/build-k2tree-pio-rrr.cpp)
-target_link_libraries(build-k2tree-pio-rrr sdsl divsufsort divsufsort64)
-
-add_executable(build-k2tree-pio-sd ${srcs} src/build-k2tree-pio-sd.cpp)
-target_link_libraries(build-k2tree-pio-sd sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree ${srcs} src/exp-mult-k2tree.cpp)
-target_link_libraries(exp-mult-k2tree sdsl divsufsort divsufsort64)
-
-add_executable(exp-sum-k2tree ${srcs} src/exp-sum-k2tree.cpp)
-target_link_libraries(exp-sum-k2tree sdsl divsufsort divsufsort64)
-
-add_executable(read_pairs ${srcs} src/read_pairs.cpp)
-target_link_libraries(read_pairs sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree-D ${srcs} src/exp-mult-k2tree-D.cpp)
-target_link_libraries(exp-mult-k2tree-D sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree-D-v2 ${srcs} src/exp-mult-k2tree-D-v2.cpp)
-target_link_libraries(exp-mult-k2tree-D-v2 sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree-D-v3 ${srcs} src/exp-mult-k2tree-D-v3.cpp)
-target_link_libraries(exp-mult-k2tree-D-v3 sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree-D-v4 ${srcs} src/exp-mult-k2tree-D-v4.cpp)
-target_link_libraries(exp-mult-k2tree-D-v4 sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-vec-k2tree-D ${srcs} src/exp-mult-vec-k2tree-D.cpp)
-target_link_libraries(exp-mult-vec-k2tree-D sdsl divsufsort divsufsort64)
-
-add_executable(exp-clos-k2tree-D-v4 ${srcs} src/exp-clos-k2tree-D-v4.cpp)
-target_link_libraries(exp-clos-k2tree-D-v4 sdsl divsufsort divsufsort64)
-
-add_executable(exp-clos-k2tree-D-v4-ntimes ${srcs} src/exp-clos-k2tree-D-v4-ntimes.cpp)
-target_link_libraries(exp-clos-k2tree-D-v4-ntimes sdsl divsufsort divsufsort64)
-
-add_executable(exp-clos-slow-k2tree-D-v4-ntimes ${srcs} src/exp-clos-slow-k2tree-D-v4-ntimes.cpp)
-target_link_libraries(exp-clos-slow-k2tree-D-v4-ntimes sdsl divsufsort divsufsort64)
-
-add_executable(exp-and-k2tree-D ${srcs} src/exp-and-k2tree-D.cpp)
-target_link_libraries(exp-and-k2tree-D sdsl divsufsort divsufsort64)
-
-add_executable(exp-sum-k2tree-D ${srcs} src/exp-sum-k2tree-D.cpp)
-target_link_libraries(exp-sum-k2tree-D sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree-D-pio-rrr ${srcs} src/exp-mult-k2tree-D-pio-rrr.cpp)
-target_link_libraries(exp-mult-k2tree-D-pio-rrr sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree-D-pio-sd ${srcs} src/exp-mult-k2tree-D-pio-sd.cpp)
-target_link_libraries(exp-mult-k2tree-D-pio-sd sdsl divsufsort divsufsort64)
-
-
-
-add_executable(generate src/generate.cpp)
-
-add_executable(test-pioneers ${srcs} src/test-pioneers.cpp)
-target_link_libraries(test-pioneers sdsl divsufsort divsufsort64)
-
-add_executable(test-range ${srcs} src/test-range.cpp)
-target_link_libraries(test-range sdsl divsufsort divsufsort64)
-
-add_executable(prepare-range-queries ${srcs} src/prepare-range-queries.cpp)
-target_link_libraries(prepare-range-queries sdsl divsufsort divsufsort64)
-
-add_executable(exp-range-queries ${srcs} src/exp-range-queries.cpp)
-target_link_libraries(exp-range-queries sdsl divsufsort divsufsort64)
-
-add_executable(prepare-range-row-queries ${srcs} src/prepare-range-row-queries.cpp)
-target_link_libraries(prepare-range-row-queries sdsl divsufsort divsufsort64)
-
-add_executable(exp-range-row-queries ${srcs} src/exp-range-row-queries.cpp)
-target_link_libraries(exp-range-row-queries sdsl divsufsort divsufsort64)
-
-add_executable(exp-mult-k2tree-D-v4-alternateDirs ${srcs} src/exp-mult-k2tree-D-v4-alternateDirs.cpp)
-target_link_libraries(exp-mult-k2tree-D-v4-alternateDirs sdsl divsufsort divsufsort64)
-
-add_executable(exp-sum-k2tree-D-alternateDirs ${srcs} src/exp-sum-k2tree-D-alternateDirs.cpp)
-target_link_libraries(exp-sum-k2tree-D-alternateDirs sdsl divsufsort divsufsort64)
-
-add_executable(exp-and-k2tree-D-alternateDirs ${srcs} src/exp-and-k2tree-D-alternateDirs.cpp)
-target_link_libraries(exp-and-k2tree-D-alternateDirs sdsl divsufsort divsufsort64)
-
-add_executable(generate-synthetic ${srcs} src/generate-synthetic.cpp)
-target_link_libraries(generate-synthetic sdsl divsufsort divsufsort64)
-
-add_executable(generate-syntheticN ${srcs} src/generate-syntheticN.cpp)
-target_link_libraries(generate-syntheticN sdsl divsufsort divsufsort64)
-
-add_executable(transpose ${srcs} src/transpose.cpp)
-target_link_libraries(transpose sdsl divsufsort divsufsort64)
-
-add_executable(pagerank ${srcs} src/pagerank.cpp)
-target_link_libraries(pagerank sdsl divsufsort divsufsort64)
-
-add_executable(webgraph2pair src/webgraph2pair.cpp)
-add_executable(webgraph2edf src/webgraph2edf.cpp)
-add_executable(pairs2edf src/pairs2edf.cpp)
-
-add_executable(clos-matrices ${srcs} src/synthetic/clos_matrices.cpp)
-target_link_libraries(clos-matrices sdsl divsufsort divsufsort64)
-
-add_executable(kache-query ${srcs} src/kache-query.cpp)
-target_link_libraries(kache-query sdsl divsufsort divsufsort64 nfa)
+if(KACHE_BUILD_DEV)
+    file(GLOB kache_dev_srcs CONFIGURE_DEPENDS src/dev/*.cpp)
+    kache_executables(${kache_dev_srcs})
+endif()
