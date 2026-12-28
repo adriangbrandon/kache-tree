@@ -1,6 +1,8 @@
-/cmake-build-asan-debug/
-/cmake-build-debug/
-/cmake-build-release/
+/build/
+/build-*/
+/cmake-build-*/
 /exp/
-.idea
-/build/ø
+/exp-*/
+.idea/
+.DS_Store
+/data/

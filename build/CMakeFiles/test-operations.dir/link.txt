@@ -1,1 +1,0 @@
-/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -O3 -DNDEBUG -rdynamic "CMakeFiles/test-operations.dir/lib/rmM_tree_algorithm_lite.cpp.o" "CMakeFiles/test-operations.dir/src/test-operations.cpp.o" -o test-operations   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

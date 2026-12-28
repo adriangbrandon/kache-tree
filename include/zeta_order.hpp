@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Adrián Gómez Brandón and contributors
+
 //
 // Created by adrian on 25/06/17.
 //

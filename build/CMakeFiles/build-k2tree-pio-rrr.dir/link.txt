@@ -1,1 +1,0 @@
-/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -O3 -DNDEBUG -rdynamic "CMakeFiles/build-k2tree-pio-rrr.dir/lib/rmM_tree_algorithm_lite.cpp.o" "CMakeFiles/build-k2tree-pio-rrr.dir/src/build-k2tree-pio-rrr.cpp.o" -o build-k2tree-pio-rrr   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

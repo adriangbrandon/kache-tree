@@ -1,1 +1,0 @@
-/usr/bin/c++  -fpermissive -std=c++11 -Wall -Wextra  -O3 -DNDEBUG -rdynamic CMakeFiles/main.dir/lib/rmM_tree_algorithm_lite.cpp.o CMakeFiles/main.dir/src/main.cpp.o -o main   -L/home/adrian/lib  -Wl,-rpath,/home/adrian/lib -lsdsl -ldivsufsort -ldivsufsort64 

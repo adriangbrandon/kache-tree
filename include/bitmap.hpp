@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Adrián Gómez Brandón and contributors
+
 //
 // Created by adrian on 23/4/25.
 //
@@ -200,6 +203,7 @@ namespace cds {
         //! Assignment operator
         bitmap &operator=(const bitmap &p) {
             if (this != &p) {
+                std::free(m_data);
                 copy(p);
             }
             return *this;
@@ -290,6 +294,7 @@ namespace cds {
         {
             sdsl::read_member(m_size, in);
             m_capacity = ((m_size + 63) >> 6) << 6;
+            std::free(m_data);
             m_data = (uint64_t*) std::malloc((((m_size + 63) >> 6)+1) * sizeof(uint64_t));
             in.read((char*) m_data, ((m_size+63)/64)*sizeof(uint64_t));
         }
