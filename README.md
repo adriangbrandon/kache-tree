@@ -1,8 +1,6 @@
 # Kache-tree: Cache-Oblivious Compressed Boolean Matrices
 
-A compact, cache-friendly representation of sparse boolean matrices (graphs, binary relations) in C++11.
-The matrix is stored as a quadtree laid out in depth-first order, and the operations work directly on that
-representation, without decompressing it.
+A compact, cache-oblivious representation of sparse boolean matrices (graphs, binary relations) in C++11.
 
 | Operation | Call |
 |---|---|
